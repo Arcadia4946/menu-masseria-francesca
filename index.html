@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Masseria Francesca — Menù Digitale</title>
   <meta name="description" content="Menù fissi, piatti alla carta e informazioni a Crispiano (TA).">
-  <link rel="icon" href="./img/logo.jpg?v=20">
+  <link rel="icon" href="./img/logo.jpg?v=22">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Masseria Francesca — Menù Digitale">
   <meta property="og:description" content="Menù fissi, piatti alla carta e informazioni a Crispiano (TA).">
-  <meta property="og:image" content="https://arcadia4946.github.io/menu-masseria-francesca/img/logo.jpg?v=20">
+  <meta property="og:image" content="https://arcadia4946.github.io/menu-masseria-francesca/img/logo.jpg?v=22">
   <meta property="og:url" content="https://arcadia4946.github.io/menu-masseria-francesca/">
   <style>
     :root {
@@ -34,6 +34,9 @@
       background: radial-gradient(circle at top, #f8f5ee 0%, var(--bg) 65%);
       color: var(--ink);
       padding-bottom: 88px;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
     }
     header {
       background: linear-gradient(160deg, var(--forest) 0%, #19241d 100%);
@@ -659,7 +662,7 @@
   </div>
 
   <script>
-    const VERSION = "20";
+    const VERSION = "22";
     const LOGO_URL = `./img/logo.jpg?v=${VERSION}`;
     const MENU_FISSI_FILE = "./data/menu-fissi.json";
     const PHONE_DISPLAY = "+39 329 384 8270";
@@ -683,6 +686,15 @@
     let view = "info";
     let cart = JSON.parse(localStorage.getItem("mf_cart_v1") || "{}");
 
+    document.addEventListener("contextmenu", e => e.preventDefault());
+    document.addEventListener("dragstart", e => e.preventDefault());
+    document.addEventListener("keydown", e => {
+      const k = (e.key || "").toLowerCase();
+      if ((e.ctrlKey || e.metaKey) && ["s", "u", "p"].includes(k)) {
+        e.preventDefault();
+      }
+    });
+
     function slugify(text) {
       return "sec-" + String(text || "")
         .toLowerCase()
@@ -699,6 +711,43 @@
       return Number(n || 0).toFixed(2).replace(".", ",") + " €";
     }
 
+    function inferAllergens(item, sectionName) {
+      const hay = `${sectionName || ""} ${item?.nome || ""} ${item?.descrizione || ""}`.toLowerCase();
+      const found = [];
+
+      const rules = [
+        { label: "Glutine", re: /\b(pasta|paccheri|ravioli|lasagne|spaghetti|rigatoni|penne|tagliatelle|orecchiette|gnocchi|pane|focaccia|pizza|impasto|impasti|frittura|fritto|impanat\w*|crosta|farro|orzo|biscott\w*|torta|crostata|panzerott\w*|calzone)\b/ },
+        { label: "Latte", re: /\b(mozzarella|burrata|burratina|ricotta|stracciatella|formaggio|parmigiano|pecorino|grana|caciocavallo|provola|scamorza|panna|burro|besciamella|latticini|yogurt|gelato|mascarpone)\b/ },
+        { label: "Uova", re: /\b(uova|uovo|carbonara|frittata|maionese|zabaione|tiramisu|tiramisù|pan di spagna|sfoglia)\b/ },
+        { label: "Pesce", re: /\b(orata|branzino|spigola|tonno|salmone|alici|acciughe|sarde|baccala|baccalà|stoccafisso|sgombro|spada|triglia|pesce)\b/ },
+        { label: "Crostacei", re: /\b(gamberi|gamberetti|mazzancolle|scampi|astice|aragosta|granchio|crostacei)\b/ },
+        { label: "Molluschi", re: /\b(polpo|seppia|seppie|calamari|totani|cozze|vongole|lupini di mare|ostriche|lumache|molluschi)\b/ },
+        { label: "Frutta a guscio", re: /\b(mandorle|noci|nocciole|pistacchi|pinoli|anacardi|noci pecan|frutta secca|frutta a guscio)\b/ },
+        { label: "Arachidi", re: /\b(arachidi|noccioline|burro d'arachidi)\b/ },
+        { label: "Soia", re: /\b(soia|salsa di soia|tofu|edamame)\b/ },
+        { label: "Sedano", re: /\b(sedano)\b/ },
+        { label: "Senape", re: /\b(senape|mostarda)\b/ },
+        { label: "Sesamo", re: /\b(sesamo|tahina)\b/ },
+        { label: "Solfiti", re: /\b(vino|prosecco|spumante|aceto|sfumat\w* al vino|solfiti)\b/ },
+        { label: "Lupini", re: /\b(lupini)\b/ }
+      ];
+
+      for (const r of rules) {
+        if (r.re.test(hay)) found.push(r.label);
+      }
+
+      if (found.length) {
+        return `${found.join(", ")} (possibili tracce in cucina)`;
+      }
+
+      const isDrink = /\b(bevande|bibite|acqua|birra|caff[eè]|amaro|liquore|cocktail|drink|succhi|t[eè])\b/.test(hay);
+      if (isDrink) {
+        return "Nessun allergene noto (salvo solfiti se indicato)";
+      }
+
+      return "Da verificare con il personale";
+    }
+
     function formatAllergens(item, sectionName) {
       const val = item?.allergeni;
       if (Array.isArray(val)) {
@@ -707,13 +756,7 @@
       } else if (typeof val === "string" && val.trim()) {
         return val.trim();
       }
-
-      const hay = `${sectionName || ""} ${item?.nome || ""} ${item?.descrizione || ""}`.toLowerCase();
-      const isDrink = /\b(bevande|bibite|acqua|vino|birra|caff[eè]|amaro|liquore|cocktail|drink|succhi|t[eè])\b/.test(hay);
-      if (isDrink) {
-        return "Nessun allergene noto (salvo solfiti se indicato) — verificare in sala";
-      }
-      return "Da verificare con il personale";
+      return inferAllergens(item, sectionName);
     }
 
     function parseFixedMenuCourses(desc) {
