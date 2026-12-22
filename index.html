@@ -19,6 +19,7 @@
       --danger-ink: #8a352a;
     }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -90,7 +91,7 @@
       display: flex;
       justify-content: center;
       gap: 8px;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
       flex-wrap: wrap;
     }
     .zone-btn {
@@ -109,36 +110,66 @@
       color: #fff;
       box-shadow: 0 4px 12px rgba(154, 119, 73, .22);
     }
+    .jump-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 2px 14px;
+      margin-bottom: 6px;
+      scrollbar-width: thin;
+    }
+    .jump-chip {
+      flex: 0 0 auto;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--forest);
+      background: var(--card);
+      border: 1px solid var(--gold-soft);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+    .jump-chip:hover {
+      border-color: var(--gold);
+      background: var(--paper);
+    }
     .card {
       background: var(--card);
       border: 1px solid var(--line);
       border-radius: 16px;
       padding: 20px;
-      margin-bottom: 16px;
+      margin-bottom: 22px;
       box-shadow: 0 8px 24px rgba(29, 36, 32, .05);
     }
-    .menu-frame {
-      border: 1px solid var(--gold-soft);
-      border-radius: 12px;
-      padding: 18px 16px;
-      background: var(--paper);
+    .macro-card {
+      border-top: 4px solid var(--gold);
+      scroll-margin-top: 72px;
     }
-    .sec-title {
-      margin: 22px 0 10px;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 19px;
-      font-weight: 600;
-      color: var(--forest);
+    .macro-header {
       display: flex;
       align-items: center;
-      gap: 10px;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 6px;
+      border-bottom: 1px solid var(--line);
     }
-    .sec-title:first-child { margin-top: 2px; }
-    .sec-title::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: linear-gradient(90deg, var(--gold), transparent);
+    .sec-title {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 21px;
+      font-weight: 600;
+      color: var(--forest);
+    }
+    .macro-count {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold);
+      background: var(--paper);
+      border: 1px solid var(--gold-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
     }
     .item {
       display: flex;
@@ -199,7 +230,7 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      background: var(--card);
+      background: var(--paper);
       border: 1px solid var(--line);
       border-radius: 999px;
       padding: 2px 6px;
@@ -223,7 +254,7 @@
       border-left: 4px solid var(--gold);
       padding: 12px 14px;
       border-radius: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
       font-size: 14px;
       color: #4f3d23;
     }
@@ -237,8 +268,8 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 112px;
-      height: 112px;
+      width: 116px;
+      height: 116px;
       border-radius: 50%;
       border: 2px solid var(--gold);
       background: var(--paper);
@@ -257,17 +288,12 @@
       color: var(--forest);
       letter-spacing: .06em;
     }
-    .info-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      margin-bottom: 18px;
-    }
     .info-box-item {
       background: var(--paper);
       border: 1px solid var(--line);
       border-radius: 12px;
-      padding: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
     }
     .info-box-item strong {
       display: block;
@@ -277,13 +303,36 @@
       color: var(--gold);
       margin-bottom: 6px;
     }
+    .social-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .social-btn {
+      flex: 1 1 170px;
+      text-align: center;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--gold);
+      background: var(--paper);
+      color: var(--forest);
+    }
+    .social-btn.primary {
+      background: var(--forest);
+      color: #fff;
+      border-color: var(--forest);
+    }
     .map-frame {
       width: 100%;
       height: 300px;
       border: 1px solid var(--line);
       border-radius: 12px;
       overflow: hidden;
-      margin-top: 10px;
+      margin-top: 8px;
     }
     .map-frame iframe {
       width: 100%;
@@ -292,7 +341,7 @@
     }
     .map-link {
       display: inline-block;
-      margin-top: 12px;
+      margin-top: 10px;
       color: var(--forest);
       font-weight: 700;
       text-decoration: none;
@@ -384,10 +433,15 @@
   </div>
 
   <script>
-    const VERSION = "2";
+    const VERSION = "4";
     const LOGO_URL = "./img/logo.png";
+    const PHONE_DISPLAY = "+39 388 452 9867";
+    const PHONE_HREF = "tel:+393884529867";
     const ADDRESS_TEXT = "Contrada Cigliano, 137/A — 74012 Crispiano (TA)";
     const MAPS_QUERY = encodeURIComponent("Contrada Cigliano 137/A, Crispiano TA");
+    const GOOGLE_REVIEWS_URL = `https://www.google.com/maps/search/?api=1&query=${MAPS_QUERY}`;
+    const INSTAGRAM_URL = "https://www.instagram.com/masseriafrancesca.crispiano/";
+    const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61596512617934";
 
     const SOURCES = [
       { key: "ristorante", file: "./data/ristorante.json" },
@@ -399,6 +453,13 @@
     let activeZone = "ristorante";
     let view = "info";
     let cart = JSON.parse(localStorage.getItem("mf_cart_v1") || "{}");
+
+    function slugify(text) {
+      return "sec-" + String(text || "")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "");
+    }
 
     function formatEur(n) {
       return Number(n || 0).toFixed(2).replace(".", ",") + " €";
@@ -501,19 +562,17 @@
               </p>
             </div>
 
-            <div class="info-grid">
-              <div class="info-box-item">
-                <strong>Contatti</strong>
-                <div>Telefono: <a href="tel:+390990000000" style="color:var(--ink);">Inserisci numero</a></div>
-                <div>Email: <a href="mailto:info@masseriafrancesca.it" style="color:var(--ink);">info@masseriafrancesca.it</a></div>
-              </div>
-              <div class="info-box-item">
-                <strong>Indirizzo</strong>
-                <div>${ADDRESS_TEXT}</div>
-              </div>
+            <div class="info-box-item">
+              <strong>Telefono</strong>
+              <a href="${PHONE_HREF}" style="color:var(--ink);font-size:17px;font-weight:700;text-decoration:none;">${PHONE_DISPLAY}</a>
             </div>
 
-            <h3 class="sec-title">Dove siamo</h3>
+            <div class="social-links">
+              <a class="social-btn primary" href="${GOOGLE_REVIEWS_URL}" target="_blank" rel="noopener">Recensioni Google</a>
+              <a class="social-btn" href="${INSTAGRAM_URL}" target="_blank" rel="noopener">Instagram</a>
+              <a class="social-btn" href="${FACEBOOK_URL}" target="_blank" rel="noopener">Facebook</a>
+            </div>
+
             <div class="map-frame">
               <iframe
                 loading="lazy"
@@ -522,9 +581,14 @@
                 title="Mappa Masseria Francesca">
               </iframe>
             </div>
-            <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=${MAPS_QUERY}" target="_blank" rel="noopener">
-              Apri su Google Maps
-            </a>
+
+            <div class="info-box-item" style="margin-top:14px;margin-bottom:4px;">
+              <strong>Indirizzo</strong>
+              <div>${ADDRESS_TEXT}</div>
+              <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=${MAPS_QUERY}" target="_blank" rel="noopener">
+                Apri indicazioni su Google Maps
+              </a>
+            </div>
           </div>`;
         return;
       }
@@ -559,39 +623,48 @@
         return;
       }
 
-      const sectionsHtml = (currentZone.sezioni || []).map(sec => `
-        <h3 class="sec-title">${sec.nome}</h3>
-        ${(sec.piatti || []).map(p => {
-          const k = `${activeZone}:${p.id}`;
-          const qty = cart[k]?.qty || 0;
-          const isOff = p.disponibile === false;
-          return `
-            <div class="item ${isOff ? "off" : ""}">
-              ${p.foto ? `<img src="${p.foto}" alt="${p.nome}">` : ""}
-              <div class="meta">
-                <div class="dish-name">${p.nome}${isOff ? '<span class="badge-off">Esaurito</span>' : ""}</div>
-                ${p.descrizione ? `<div class="desc">${p.descrizione}</div>` : ""}
-              </div>
-              <div class="controls">
-                <div class="price">${formatEur(p.prezzo)}</div>
-                <div class="qty">
-                  <button onclick='changeQty("${activeZone}", ${JSON.stringify(p).replace(/'/g, "&#39;")}, -1)' ${isOff ? "disabled" : ""}>−</button>
-                  <span>${qty}</span>
-                  <button onclick='changeQty("${activeZone}", ${JSON.stringify(p).replace(/'/g, "&#39;")}, 1)' ${isOff ? "disabled" : ""}>+</button>
-                </div>
-              </div>
-            </div>`;
-        }).join("")}
-      `).join("");
+      const sections = currentZone.sezioni || [];
+      const jumpHtml = sections
+        .map(sec => `<a class="jump-chip" href="#${slugify(sec.nome)}">${sec.nome}</a>`)
+        .join("");
+
+      const sectionsHtml = sections.map(sec => {
+        const dishes = sec.piatti || [];
+        return `
+          <section id="${slugify(sec.nome)}" class="card macro-card">
+            <div class="macro-header">
+              <h3 class="sec-title">${sec.nome}</h3>
+              <span class="macro-count">${dishes.length} ${dishes.length === 1 ? "voce" : "voci"}</span>
+            </div>
+            ${dishes.map(p => {
+              const k = `${activeZone}:${p.id}`;
+              const qty = cart[k]?.qty || 0;
+              const isOff = p.disponibile === false;
+              return `
+                <div class="item ${isOff ? "off" : ""}">
+                  ${p.foto ? `<img src="${p.foto}" alt="${p.nome}">` : ""}
+                  <div class="meta">
+                    <div class="dish-name">${p.nome}${isOff ? '<span class="badge-off">Esaurito</span>' : ""}</div>
+                    ${p.descrizione ? `<div class="desc">${p.descrizione}</div>` : ""}
+                  </div>
+                  <div class="controls">
+                    <div class="price">${formatEur(p.prezzo)}</div>
+                    <div class="qty">
+                      <button onclick='changeQty("${activeZone}", ${JSON.stringify(p).replace(/'/g, "&#39;")}, -1)' ${isOff ? "disabled" : ""}>−</button>
+                      <span>${qty}</span>
+                      <button onclick='changeQty("${activeZone}", ${JSON.stringify(p).replace(/'/g, "&#39;")}, 1)' ${isOff ? "disabled" : ""}>+</button>
+                    </div>
+                  </div>
+                </div>`;
+            }).join("")}
+          </section>`;
+      }).join("");
 
       app.innerHTML = `
         <div class="zone-tabs">${zoneButtons}</div>
-        <div class="card">
-          <div class="menu-frame">
-            ${currentZone.avviso ? `<div class="notice">${currentZone.avviso}</div>` : ""}
-            ${sectionsHtml}
-          </div>
-        </div>`;
+        ${jumpHtml ? `<div class="jump-bar">${jumpHtml}</div>` : ""}
+        ${currentZone.avviso ? `<div class="notice">${currentZone.avviso}</div>` : ""}
+        ${sectionsHtml}`;
     }
 
     init();
