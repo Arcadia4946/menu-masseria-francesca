@@ -843,6 +843,23 @@
       }
     }
   </style>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'granted'
+    });
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-QH5JYQ7RY8"></script>
+  <script>
+    gtag('js', new Date());
+    gtag('config', 'G-QH5JYQ7RY8', {
+      send_page_view: true
+    });
+  </script>
 </head>
 <body>
   <header>
@@ -1543,7 +1560,19 @@
     window.addEventListener("scroll", updateActiveSubsecHeader, { passive: true });
     window.addEventListener("resize", syncStickyHeights);
 
+    function trackMenuEvent(name, params = {}) {
+      try {
+        if (typeof window.gtag === "function") {
+          window.gtag("event", name, {
+            menu_url: "https://arcadia4946.github.io/menu-masseria-francesca/",
+            ...params
+          });
+        }
+      } catch {}
+    }
+
     function setView(next) {
+      trackMenuEvent("view_tab", { tab: next });
       view = next;
       document.body.classList.toggle("view-info", next === "info");
       ["info", "menu", "ordine"].forEach(v => {
@@ -1618,7 +1647,14 @@
     function openSectionPage(index) {
       const pager = document.querySelector(".section-pager");
       const prevScrollLeft = pager ? pager.scrollLeft : 0;
-      activeSectionIndex = Math.max(0, index);
+      const safeIndex = Math.max(0, index);
+      const targetSec = buildZoneSections(activeZone)[safeIndex];
+      trackMenuEvent("view_menu_section", {
+        zone: activeZone,
+        section_index: safeIndex,
+        section_name: targetSec ? formatTastingSectionTitle(targetSec.nome) : ""
+      });
+      activeSectionIndex = safeIndex;
       render();
       syncStickyHeights();
       const nextPager = document.querySelector(".section-pager");
@@ -1632,6 +1668,14 @@
       const key = `${zoneKey}:${item.id}`;
       const current = cart[key]?.qty || 0;
       const nextQty = current + delta;
+      if (delta > 0) {
+        trackMenuEvent("add_to_order", {
+          zone: zoneKey,
+          item_id: item.id,
+          item_name: item.nome,
+          price: Number(item.prezzo) || 0
+        });
+      }
       if (nextQty <= 0) {
         delete cart[key];
       } else {
@@ -1681,20 +1725,20 @@
             <div class="phone-card">
               <div class="phone-meta">
                 <div class="phone-label">Prenotazioni &amp; Informazioni</div>
-                <a class="phone-number" href="${infoData.telefonoHref}">${infoData.telefonoDisplay}</a>
+                <a class="phone-number" href="${infoData.telefonoHref}" onclick="trackMenuEvent('outbound_click',{target:'phone'})">${infoData.telefonoDisplay}</a>
               </div>
               <div class="phone-actions">
-                <a class="phone-call-btn" href="${infoData.telefonoHref}">Chiama ora</a>
-                <a class="phone-wa-btn" href="${infoData.whatsappUrl}" target="_blank" rel="noopener">WhatsApp</a>
+                <a class="phone-call-btn" href="${infoData.telefonoHref}" onclick="trackMenuEvent('outbound_click',{target:'phone'})">Chiama ora</a>
+                <a class="phone-wa-btn" href="${infoData.whatsappUrl}" onclick="trackMenuEvent('outbound_click',{target:'whatsapp'})" target="_blank" rel="noopener">WhatsApp</a>
               </div>
             </div>
 
             <div class="social-links">
-              <a class="social-btn" href="${infoData.instagramUrl}" target="_blank" rel="noopener">Instagram</a>
-              <a class="social-btn" href="${infoData.facebookUrl}" target="_blank" rel="noopener">Facebook</a>
+              <a class="social-btn" href="${infoData.instagramUrl}" onclick="trackMenuEvent('outbound_click',{target:'instagram'})" target="_blank" rel="noopener">Instagram</a>
+              <a class="social-btn" href="${infoData.facebookUrl}" onclick="trackMenuEvent('outbound_click',{target:'facebook'})" target="_blank" rel="noopener">Facebook</a>
             </div>
             <div class="review-cta-wrap">
-              <a class="social-btn primary" href="${infoData.googleReviewsUrl}" target="_blank" rel="noopener">Lascia una recensione</a>
+              <a class="social-btn primary" href="${infoData.googleReviewsUrl}" onclick="trackMenuEvent('outbound_click',{target:'google_review'})" target="_blank" rel="noopener">Lascia una recensione</a>
             </div>
 
             <div class="location-card">
@@ -1750,7 +1794,7 @@
 
       const zoneButtons = SOURCES
         .filter(s => zones[s.key]?.attiva)
-        .map(s => `<button class="zone-btn ${activeZone === s.key ? "active" : ""}" onclick="activeZone='${s.key}';activeSectionIndex=0;render();centerActiveSectionTab(false);">${zones[s.key].titolo}</button>`)
+        .map(s => `<button class="zone-btn ${activeZone === s.key ? "active" : ""}" onclick="trackMenuEvent('select_zone',{zone:'${s.key}'});activeZone='${s.key}';activeSectionIndex=0;render();centerActiveSectionTab(false);">${zones[s.key].titolo}</button>`)
         .join("");
 
       const currentZone = zones[activeZone];
