@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Masseria Francesca — Menù Digitale</title>
   <meta name="description" content="Menù degustazione, piatti alla carta e informazioni a Crispiano (TA).">
-  <link rel="icon" href="./logo-albero.png?v=56">
+  <link rel="icon" href="./logo-albero.png?v=57">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Masseria Francesca — Menù Digitale">
   <meta property="og:description" content="Menù degustazione, piatti alla carta e informazioni a Crispiano (TA).">
-  <meta property="og:image" content="https://arcadia4946.github.io/menu-masseria-francesca/logo-albero.png?v=56">
+  <meta property="og:image" content="https://arcadia4946.github.io/menu-masseria-francesca/logo-albero.png?v=57">
   <meta property="og:url" content="https://arcadia4946.github.io/menu-masseria-francesca/">
   <style>
     :root {
@@ -252,7 +252,6 @@
       font-size: 18px;
       font-weight: 700;
       color: var(--forest);
-      scroll-margin-top: calc(var(--nav-h) + var(--pager-h) + 16px);
     }
     .item {
       display: flex;
@@ -839,7 +838,7 @@
   </div>
 
   <script>
-    const VERSION = "56";
+    const VERSION = "57";
     const LOGO_URL = `./logo-albero.png?v=${VERSION}`;
     const MENU_FISSI_FILE = "./data/menu-fissi.json";
     const INFO_FILE = "./data/info.json";
@@ -919,7 +918,6 @@
     let zones = {};
     let activeZone = "ristorante";
     let activeSectionIndex = 0;
-    let activeSubTab = "";
     let pagerAnimId = 0;
     let view = "info";
     let cart = (() => {
@@ -963,10 +961,6 @@
     function isWineItem(item) {
       const hay = `${item?.nome || ""} ${item?.descrizione || ""}`.toLowerCase();
       return /\bvino\b|\bcalice\b|\bprosecco\b|\bbollicine\b|\bprimitivo\b|\bnegroamaro\b|\bchardonnay\b/.test(hay);
-    }
-
-    function sectionHasWines(sec) {
-      return Array.isArray(sec?.piatti) && sec.piatti.some(isWineItem);
     }
 
     function formatTastingSectionTitle(name) {
@@ -1249,6 +1243,38 @@
       });
     }
 
+    function splitWineSection(sections) {
+      const hasExplicitWineSection = sections.some(s => slugify(s.nome) === "sec-vini");
+      if (hasExplicitWineSection) return sections;
+
+      const collectedWines = [];
+      const out = [];
+
+      for (const sec of sections) {
+        if (!isDrinksSection(sec.nome)) {
+          out.push(sec);
+          continue;
+        }
+        const items = Array.isArray(sec.piatti) ? sec.piatti : [];
+        const wines = items.filter(isWineItem).map(p => {
+          const copy = { ...p };
+          delete copy.subsezione;
+          return copy;
+        });
+        const remaining = items.filter(p => !isWineItem(p));
+        collectedWines.push(...wines);
+        out.push({ ...sec, piatti: remaining });
+        if (wines.length) {
+          out.push({ nome: "Vini", piatti: wines });
+        }
+      }
+
+      if (collectedWines.length && !out.some(s => slugify(s.nome) === "sec-vini")) {
+        out.push({ nome: "Vini", piatti: collectedWines });
+      }
+      return out;
+    }
+
     function saveCart() {
       try {
         localStorage.setItem("mf_cart_v1", JSON.stringify(cart));
@@ -1293,7 +1319,7 @@
             ...(fixedMenusData?.attiva && Array.isArray(fixedMenusData.sezioni) ? fixedMenusData.sezioni : []),
             ...filtered
           ];
-      return applyMenuCustomizations(base);
+      return splitWineSection(applyMenuCustomizations(base));
     }
 
     async function fetchJsonWithTimeout(url, timeoutMs = 6000) {
@@ -1394,22 +1420,14 @@
       pagerAnimId = requestAnimationFrame(step);
     }
 
-    function openSectionPage(index, subTab = "") {
+    function openSectionPage(index) {
       const pager = document.querySelector(".section-pager");
       const prevScrollLeft = pager ? pager.scrollLeft : 0;
       activeSectionIndex = Math.max(0, index);
-      activeSubTab = subTab;
       render();
       const nextPager = document.querySelector(".section-pager");
       if (nextPager) nextPager.scrollLeft = prevScrollLeft;
       centerActiveSectionTab(true);
-
-      if (subTab === "vini") {
-        requestAnimationFrame(() => {
-          const anchor = document.getElementById("sec-vini-anchor");
-          if (anchor) anchor.scrollIntoView({ behavior: "smooth", block: "start" });
-        });
-      }
     }
 
     function changeQty(zoneKey, item, delta) {
@@ -1535,7 +1553,7 @@
 
       const zoneButtons = SOURCES
         .filter(s => zones[s.key]?.attiva)
-        .map(s => `<button class="zone-btn ${activeZone === s.key ? "active" : ""}" onclick="activeZone='${s.key}';activeSectionIndex=0;activeSubTab='';render();centerActiveSectionTab(false);">${zones[s.key].titolo}</button>`)
+        .map(s => `<button class="zone-btn ${activeZone === s.key ? "active" : ""}" onclick="activeZone='${s.key}';activeSectionIndex=0;render();centerActiveSectionTab(false);">${zones[s.key].titolo}</button>`)
         .join("");
 
       const currentZone = zones[activeZone];
@@ -1554,37 +1572,22 @@
       const sec = sections[activeSectionIndex];
       const fixedIdx = sections.findIndex(s => isTastingMenuSection(s.nome));
       const isFixedMenuPage = isTastingMenuSection(sec.nome);
-      const isDrinksPage = isDrinksSection(sec.nome);
       const sectionTitle = formatTastingSectionTitle(sec.nome);
       const dishes = sec.piatti || [];
 
-      const pagerButtons = [];
-      sections.forEach((s, idx) => {
-        const isFixed = isTastingMenuSection(s.nome);
-        const label = formatTastingSectionTitle(s.nome);
-        const isActive = idx === activeSectionIndex && !(isDrinksSection(s.nome) && activeSubTab === "vini");
-        pagerButtons.push(`
-          <button
-            type="button"
-            class="sec-page-btn ${isFixed ? "fixed-tab" : ""} ${isActive ? "active" : ""}"
-            onclick="openSectionPage(${idx}, '')"
-          >${label}</button>
-        `);
-        if (isDrinksSection(s.nome) && sectionHasWines(s)) {
-          const isWineActive = idx === activeSectionIndex && activeSubTab === "vini";
-          pagerButtons.push(`
-            <button
-              type="button"
-              class="sec-page-btn ${isWineActive ? "active" : ""}"
-              onclick="openSectionPage(${idx}, 'vini')"
-            >Vini</button>
-          `);
-        }
-      });
-
       const pagerHtml = `
         <div class="section-pager" role="navigation" aria-label="Pagine del menù">
-          ${pagerButtons.join("")}
+          ${sections.map((s, idx) => {
+            const isFixed = isTastingMenuSection(s.nome);
+            const label = formatTastingSectionTitle(s.nome);
+            return `
+              <button
+                type="button"
+                class="sec-page-btn ${isFixed ? "fixed-tab" : ""} ${idx === activeSectionIndex ? "active" : ""}"
+                onclick="openSectionPage(${idx})"
+              >${label}</button>
+            `;
+          }).join("")}
         </div>`;
 
       const spotlightHtml = (!isFixedMenuPage && fixedIdx !== -1)
@@ -1594,12 +1597,11 @@
               <strong>Menù Degustazione di mare e terra</strong>
               <span>Percorsi completi con bevande incluse</span>
             </div>
-            <button type="button" class="fixed-spotlight-btn" onclick="openSectionPage(${fixedIdx}, '')">Scopri i menù</button>
+            <button type="button" class="fixed-spotlight-btn" onclick="openSectionPage(${fixedIdx})">Scopri i menù</button>
           </div>`
         : "";
 
       let lastSubsec = "";
-      let wineHeaderInserted = false;
       const dishesHtml = dishes.map(p => {
         const k = `${activeZone}:${p.id}`;
         const qty = cart[k]?.qty || 0;
@@ -1647,13 +1649,8 @@
           : "";
         if (p.subsezione) lastSubsec = p.subsezione;
 
-        const wineAnchorHeader = (isDrinksPage && !wineHeaderInserted && isWineItem(p))
-          ? ((wineHeaderInserted = true), `<div id="sec-vini-anchor" class="subsec-header">Vini</div>`)
-          : "";
-
         return `
           ${subsecHeader}
-          ${wineAnchorHeader}
           <div class="item ${isOff ? "off" : ""}">
             ${p.foto ? `<img src="${p.foto}" alt="${p.nome}">` : ""}
             <div class="meta">
