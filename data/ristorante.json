@@ -22,14 +22,6 @@
           "prezzo": 15.0,
           "disponibile": true,
           "foto": ""
-        },
-        {
-          "id": "ant-3",
-          "nome": "Impepata di Cozze Tarantine",
-          "descrizione": "",
-          "prezzo": 12.0,
-          "disponibile": true,
-          "foto": ""
         }
       ]
     },
@@ -38,8 +30,8 @@
       "piatti": [
         {
           "id": "pri-1",
-          "nome": "Paccheri alla Pescatora (senza cozze)",
-          "descrizione": "Con frutti di mare, crostacei selezionati e pomodorini freschi.",
+          "nome": "Paccheri alla Pescatora",
+          "descrizione": "Con frutti di mare, crostacei selezionati e pomodorini freschi. — Senza cozze",
           "prezzo": 16.0,
           "disponibile": true,
           "foto": ""
@@ -56,9 +48,30 @@
           "id": "pri-3",
           "nome": "Orecchiette alle Cime di Rapa",
           "descrizione": "",
-          "prezzo": 12.0,
+          "prezzo": 10.0,
           "disponibile": true,
           "foto": ""
+        },
+        {
+          "id": "cavatelli-funghi-salsiccia",
+          "nome": "Cavatelli funghi e salsiccia",
+          "descrizione": "Pasta fresca pugliese con funghi e salsiccia",
+          "prezzo": 10.0,
+          "disponibile": true
+        },
+        {
+          "id": "risotto-alla-pescatora",
+          "nome": "Risotto alla pescatora (minimo 2 porzioni)",
+          "descrizione": "Preparato al momento con frutti di mare selezionati",
+          "prezzo": 18.0,
+          "disponibile": true
+        },
+        {
+          "id": "lasagna-al-forno-masseria",
+          "nome": "Lasagna al forno della masseria",
+          "descrizione": "Sfoglia all'uovo con ragù tradizionale, latticini locali e sugo di pomodoro",
+          "prezzo": 12.0,
+          "disponibile": true
         }
       ]
     },
@@ -88,6 +101,27 @@
           "prezzo": 18.0,
           "disponibile": true,
           "foto": ""
+        },
+        {
+          "id": "cotoletta-pollo-patatine-fritte",
+          "nome": "Cotoletta di pollo e patatine fritte",
+          "descrizione": "",
+          "prezzo": 8.0,
+          "disponibile": true
+        },
+        {
+          "id": "filetto-orata-crosta-zucchine",
+          "nome": "Filetto di orata in crosta di zucchine",
+          "descrizione": "Filetto di orata gratinato con zucchine croccanti",
+          "prezzo": 15.0,
+          "disponibile": true
+        },
+        {
+          "id": "tartare-gambero-rosa",
+          "nome": "Tartare di gambero rosa",
+          "descrizione": "Gambero rosa fresco condito a crudo",
+          "prezzo": 12.0,
+          "disponibile": true
         }
       ]
     },
@@ -106,9 +140,30 @@
           "id": "con-2",
           "nome": "Insalata Mista di Stagione",
           "descrizione": "",
-          "prezzo": 5.0,
+          "prezzo": 4.0,
           "disponibile": true,
           "foto": ""
+        },
+        {
+          "id": "patatine-fritte-std",
+          "nome": "Patatine fritte",
+          "descrizione": "Dorate e croccanti",
+          "prezzo": 5.0,
+          "disponibile": true
+        },
+        {
+          "id": "polpette-della-nonna-al-sugo",
+          "nome": "Polpette della nonna al sugo",
+          "descrizione": "Ricetta tradizionale della casa in salsa di pomodoro",
+          "prezzo": 10.0,
+          "disponibile": true
+        },
+        {
+          "id": "polpette-con-cipolla",
+          "nome": "Polpette con cipolla",
+          "descrizione": "Cotte lentamente con cipolla dolce stufata",
+          "prezzo": 10.0,
+          "disponibile": true
         }
       ]
     },
@@ -119,9 +174,16 @@
           "id": "des-1",
           "nome": "Dolce della Casa",
           "descrizione": "",
-          "prezzo": 6.0,
+          "prezzo": 5.0,
           "disponibile": true,
           "foto": ""
+        },
+        {
+          "id": "frutta-std",
+          "nome": "Frutta",
+          "descrizione": "Selezione di frutta fresca di stagione",
+          "prezzo": 6.0,
+          "disponibile": true
         }
       ]
     },
@@ -137,12 +199,71 @@
           "foto": ""
         },
         {
+          "id": "bibite-lattina-vetro-33",
+          "nome": "Bibite in lattina/vetro 0,33 cl",
+          "descrizione": "Bibite analcoliche assortite",
+          "prezzo": 3.0,
+          "disponibile": true
+        },
+        {
           "id": "bev-2",
-          "nome": "Calice di Vino Locale",
+          "nome": "Calice di Vino",
           "descrizione": "",
           "prezzo": 5.0,
           "disponibile": true,
           "foto": ""
+        },
+        {
+          "id": "birra-peroni-66",
+          "nome": "Birra Peroni 66 cl",
+          "descrizione": "Birra chiara in bottiglia",
+          "prezzo": 4.5,
+          "disponibile": true
+        },
+        {
+          "id": "peroni-nastro-azzurro-33",
+          "nome": "Peroni Nastro Azzurro 33 cl",
+          "descrizione": "Birra premium lager in bottiglia",
+          "prezzo": 3.0,
+          "disponibile": true
+        },
+        {
+          "id": "vino-della-casa-500",
+          "nome": "Vino della casa 500 ml",
+          "descrizione": "Vino della casa in caraffa",
+          "prezzo": 8.0,
+          "disponibile": true
+        },
+        {
+          "id": "caffe-espresso",
+          "nome": "Caffè espresso",
+          "descrizione": "Caffè espresso della casa",
+          "prezzo": 1.5,
+          "disponibile": true
+        },
+        {
+          "id": "grappa-std",
+          "nome": "Grappa",
+          "descrizione": "Grappa bianca o barricata",
+          "prezzo": 5.0,
+          "disponibile": true,
+          "subsezione": "Whiskey, Grappa e Amari"
+        },
+        {
+          "id": "whiskey-std",
+          "nome": "Whiskey",
+          "descrizione": "Servito liscio o con ghiaccio",
+          "prezzo": 5.0,
+          "disponibile": true,
+          "subsezione": "Whiskey, Grappa e Amari"
+        },
+        {
+          "id": "amari-std",
+          "nome": "Amari",
+          "descrizione": "Selezione di amari della casa",
+          "prezzo": 3.0,
+          "disponibile": true,
+          "subsezione": "Whiskey, Grappa e Amari"
         }
       ]
     }
