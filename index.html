@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Masseria Francesca — Menu Digitale</title>
-  <meta name="description" content="Menu fissi, piatti alla carta e informazioni a Crispiano (TA).">
-  <link rel="icon" href="./img/logo.jpg?v=16">
+  <title>Masseria Francesca — Menù Digitale</title>
+  <meta name="description" content="Menù fissi, piatti alla carta e informazioni a Crispiano (TA).">
+  <link rel="icon" href="./img/logo.jpg?v=17">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Masseria Francesca — Menu Digitale">
-  <meta property="og:description" content="Menu fissi, piatti alla carta e informazioni a Crispiano (TA).">
-  <meta property="og:image" content="https://arcadia4946.github.io/menu-masseria-francesca/img/logo.jpg?v=16">
+  <meta property="og:title" content="Masseria Francesca — Menù Digitale">
+  <meta property="og:description" content="Menù fissi, piatti alla carta e informazioni a Crispiano (TA).">
+  <meta property="og:image" content="https://arcadia4946.github.io/menu-masseria-francesca/img/logo.jpg?v=17">
   <meta property="og:url" content="https://arcadia4946.github.io/menu-masseria-francesca/">
   <style>
     :root {
@@ -579,7 +579,7 @@
 
   <nav>
     <button id="tab-info" class="active" onclick="setView('info')">Info</button>
-    <button id="tab-menu" onclick="setView('menu')">Menu</button>
+    <button id="tab-menu" onclick="setView('menu')">Menù</button>
     <button id="tab-ordine" onclick="setView('ordine')">Ordine (<span id="cart-count">0</span>)</button>
   </nav>
 
@@ -598,7 +598,7 @@
   </div>
 
   <script>
-    const VERSION = "16";
+    const VERSION = "17";
     const LOGO_URL = `./img/logo.jpg?v=${VERSION}`;
     const MENU_FISSI_FILE = "./data/menu-fissi.json";
     const PHONE_DISPLAY = "+39 329 384 8270";
@@ -625,6 +625,11 @@
     function slugify(text) {
       return "sec-" + String(text || "")
         .toLowerCase()
+        .replace(/[àáâä]/g, "a")
+        .replace(/[èéêë]/g, "e")
+        .replace(/[ìíîï]/g, "i")
+        .replace(/[òóôö]/g, "o")
+        .replace(/[ùúûü]/g, "u")
         .replace(/[^a-z0-9]+/g, "-")
         .replace(/^-|-$/g, "");
     }
@@ -648,11 +653,11 @@
       const text = String(desc || "").trim();
       if (!text) return [];
       const labels = [
-        { key: "antipasto", re: /antipasto\s*:\s*/i, label: "Antipasto" },
-        { key: "primo",     re: /primo(?:\s+piatto)?\s*:\s*/i, label: "Primo piatto" },
-        { key: "secondo",   re: /secondo(?:\s+piatto)?\s*:\s*/i, label: "Secondo piatto" },
-        { key: "dolce",     re: /dolce\s*:\s*/i, label: "Dolce" },
-        { key: "bevande",   re: /bevande(?:\s+incluse)?\s*:\s*/i, label: "Bevande incluse" }
+        { re: /antipasto\s*:\s*/i, label: "Antipasto" },
+        { re: /primo(?:\s+piatto)?\s*:\s*/i, label: "Primo piatto" },
+        { re: /secondo(?:\s+piatto)?\s*:\s*/i, label: "Secondo piatto" },
+        { re: /dolce\s*:\s*/i, label: "Dolce" },
+        { re: /bevande(?:\s+incluse)?\s*:\s*/i, label: "Bevande incluse" }
       ];
       const hits = [];
       for (const l of labels) {
@@ -901,7 +906,7 @@
       const dishes = sec.piatti || [];
 
       const pagerHtml = `
-        <div class="section-pager" role="navigation" aria-label="Pagine del menu">
+        <div class="section-pager" role="navigation" aria-label="Pagine del menù">
           ${sections.map((s, idx) => `
             <button
               type="button"
@@ -963,7 +968,7 @@
 
       app.innerHTML = `
         <div class="zone-tabs">${zoneButtons}</div>
-        <p class="menu-summary">Coperto 2€</p>
+        <p class="menu-summary">Coperto: 2,00 €</p>
         ${pagerHtml}
         ${currentZone.avviso ? `<div class="notice">${currentZone.avviso}</div>` : ""}
         <section class="card page-card">
