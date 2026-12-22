@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Masseria Francesca — Menù Digitale</title>
   <meta name="description" content="Menù fissi, piatti alla carta e informazioni a Crispiano (TA).">
-  <link rel="icon" href="./img/logo.jpg?v=26">
+  <link rel="icon" href="./img/logo.jpg?v=28">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Masseria Francesca — Menù Digitale">
   <meta property="og:description" content="Menù fissi, piatti alla carta e informazioni a Crispiano (TA).">
-  <meta property="og:image" content="https://arcadia4946.github.io/menu-masseria-francesca/img/logo.jpg?v=26">
+  <meta property="og:image" content="https://arcadia4946.github.io/menu-masseria-francesca/img/logo.jpg?v=28">
   <meta property="og:url" content="https://arcadia4946.github.io/menu-masseria-francesca/">
   <style>
     :root {
@@ -230,6 +230,17 @@
       font-weight: 600;
       color: var(--forest);
     }
+    .subsec-header {
+      margin: 22px 0 6px;
+      padding: 8px 12px;
+      border-left: 4px solid var(--gold);
+      background: #fbf7ef;
+      border-radius: 8px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--forest);
+    }
     .item {
       display: flex;
       justify-content: space-between;
@@ -342,12 +353,38 @@
       letter-spacing: .1em;
       text-transform: uppercase;
       color: var(--forest);
-      margin-bottom: 5px;
+      margin-bottom: 6px;
     }
     .course-text {
       font-size: 15.5px;
       line-height: 1.6;
       color: var(--ink);
+    }
+    .alt-divider {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 9px 0;
+    }
+    .alt-divider::before,
+    .alt-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--gold-soft);
+    }
+    .alt-chip {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--forest);
+      color: #f9f6ef;
+      border: 1px solid var(--gold);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      white-space: nowrap;
     }
     .fixed-menu-footer {
       display: flex;
@@ -662,7 +699,7 @@
   </div>
 
   <script>
-    const VERSION = "26";
+    const VERSION = "28";
     const LOGO_URL = `./img/logo.jpg?v=${VERSION}`;
     const MENU_FISSI_FILE = "./data/menu-fissi.json";
     const PHONE_DISPLAY = "+39 329 384 8270";
@@ -678,6 +715,33 @@
       { key: "ristorante", file: "./data/ristorante.json" },
       { key: "pizzeria",   file: "./data/pizzeria.json" },
       { key: "piscina",    file: "./data/piscina.json" }
+    ];
+
+    const EXTRA_SPIRITS = [
+      {
+        id: "amari-std",
+        nome: "Amari",
+        descrizione: "Selezione di amari della casa",
+        prezzo: 3.00,
+        disponibile: true,
+        subsezione: "Whiskey, Grappa e Amari"
+      },
+      {
+        id: "whiskey-std",
+        nome: "Whiskey",
+        descrizione: "Servito liscio o con ghiaccio",
+        prezzo: 5.00,
+        disponibile: true,
+        subsezione: "Whiskey, Grappa e Amari"
+      },
+      {
+        id: "grappa-std",
+        nome: "Grappa",
+        descrizione: "Grappa bianca o barricata",
+        prezzo: 5.00,
+        disponibile: true,
+        subsezione: "Whiskey, Grappa e Amari"
+      }
     ];
 
     let fixedMenusData = null;
@@ -712,6 +776,39 @@
       return Number(n || 0).toFixed(2).replace(".", ",") + " €";
     }
 
+    function toSentenceCaseDish(text) {
+      const clean = String(text || "").replace(/\s+/g, " ").trim();
+      if (!clean) return "";
+      return clean
+        .split(/(\s*[,;/]\s*)/)
+        .map(part => {
+          if (/^\s*[,;/]\s*$/.test(part)) return part;
+          const trimmed = part.trim();
+          if (!trimmed) return "";
+          const lower = trimmed.toLowerCase();
+          return lower.charAt(0).toUpperCase() + lower.slice(1);
+        })
+        .join("");
+    }
+
+    function renderCourseContent(content) {
+      const raw = String(content || "").trim();
+      if (!raw) return "";
+      const parts = raw.split(/\s*(?:in\s+alternativa(?:\s+a)?|oppure)\s*/i);
+      if (parts.length === 1) {
+        return toSentenceCaseDish(raw);
+      }
+      return parts
+        .map((part, idx) => {
+          const formatted = toSentenceCaseDish(part);
+          if (idx === 0) return `<div>${formatted}</div>`;
+          return `
+            <div class="alt-divider"><span class="alt-chip">In alternativa</span></div>
+            <div>${formatted}</div>`;
+        })
+        .join("");
+    }
+
     function inferAllergens(item, sectionName) {
       const hay = `${sectionName || ""} ${item?.nome || ""} ${item?.descrizione || ""}`.toLowerCase();
       const found = [];
@@ -741,7 +838,7 @@
         return `${found.join(", ")} (possibili tracce in cucina)`;
       }
 
-      const isDrink = /\b(bevande|bibite|acqua|birra|caff[eè]|amaro|liquore|cocktail|drink|succhi|t[eè])\b/.test(hay);
+      const isDrink = /\b(bevande|bibite|acqua|birra|caff[eè]|amaro|amari|liquore|whiskey|whisky|grappa|cocktail|drink|succhi|t[eè])\b/.test(hay);
       if (isDrink) {
         return "Nessun allergene noto (salvo solfiti se indicato)";
       }
@@ -788,6 +885,29 @@
       });
     }
 
+    function applyDrinksCustomizations(sections) {
+      return sections.map(sec => {
+        const isDrinks = slugify(sec.nome).includes("bevande");
+        if (!isDrinks) return sec;
+
+        const cleanedItems = (sec.piatti || []).map(p => {
+          const isWineGlass = /calice\s+di\s+vino/i.test(`${p.nome || ""} ${p.descrizione || ""}`);
+          if (!isWineGlass) return p;
+          return {
+            ...p,
+            nome: String(p.nome || "").replace(/\s*\blocale\b/gi, "").replace(/\s{2,}/g, " ").trim(),
+            descrizione: String(p.descrizione || "").replace(/\s*\blocale\b/gi, "").replace(/\s{2,}/g, " ").trim()
+          };
+        });
+
+        const hasSpirits = cleanedItems.some(p => /\b(whiskey|whisky|grappa|amari)\b/i.test(p.nome || ""));
+        return {
+          ...sec,
+          piatti: hasSpirits ? cleanedItems : [...cleanedItems, ...EXTRA_SPIRITS]
+        };
+      });
+    }
+
     function saveCart() {
       localStorage.setItem("mf_cart_v1", JSON.stringify(cart));
       updateTotals();
@@ -824,12 +944,13 @@
       const raw = Array.isArray(z.sezioni) ? z.sezioni : [];
       const filtered = raw.filter(s => slugify(s.nome) !== "sec-coperto");
       const hasMenuFissiInZone = filtered.some(s => slugify(s.nome) === "sec-menu-fissi");
-      if (hasMenuFissiInZone) return [...filtered];
-
-      const fixedSections = fixedMenusData?.attiva && Array.isArray(fixedMenusData.sezioni)
-        ? fixedMenusData.sezioni
-        : [];
-      return [...fixedSections, ...filtered];
+      const base = hasMenuFissiInZone
+        ? [...filtered]
+        : [
+            ...(fixedMenusData?.attiva && Array.isArray(fixedMenusData.sezioni) ? fixedMenusData.sezioni : []),
+            ...filtered
+          ];
+      return applyDrinksCustomizations(base);
     }
 
     async function init() {
@@ -1033,6 +1154,7 @@
           </div>`
         : "";
 
+      let lastSubsec = "";
       const dishesHtml = dishes.map(p => {
         const k = `${activeZone}:${p.id}`;
         const qty = cart[k]?.qty || 0;
@@ -1052,7 +1174,7 @@
               <div class="fixed-menu-top">
                 <div>
                   <div class="fixed-kicker">Menù Degustazione</div>
-                  <div class="fixed-menu-title">${p.nome}${isOff ? '<span class="badge-off">Esaurito</span>' : ""}</div>
+                  <div class="fixed-menu-title">${toSentenceCaseDish(p.nome)}${isOff ? '<span class="badge-off">Esaurito</span>' : ""}</div>
                 </div>
                 <div class="fixed-price-pill">${formatEur(p.prezzo)} / persona</div>
               </div>
@@ -1062,7 +1184,7 @@
                   return `
                     <div class="course-row ${isLastOdd ? "full-span" : ""}">
                       <div class="course-label">${c.label}</div>
-                      <div class="course-text">${c.content}</div>
+                      <div class="course-text">${renderCourseContent(c.content)}</div>
                     </div>
                   `;
                 }).join("")}
@@ -1074,7 +1196,13 @@
             </div>`;
         }
 
+        const subsecHeader = (p.subsezione && p.subsezione !== lastSubsec)
+          ? `<div class="subsec-header">${p.subsezione}</div>`
+          : "";
+        if (p.subsezione) lastSubsec = p.subsezione;
+
         return `
+          ${subsecHeader}
           <div class="item ${isOff ? "off" : ""}">
             ${p.foto ? `<img src="${p.foto}" alt="${p.nome}">` : ""}
             <div class="meta">
