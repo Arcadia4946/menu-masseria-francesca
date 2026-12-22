@@ -33,7 +33,11 @@
       scroll-behavior: smooth;
       scroll-padding-top: calc(var(--header-h) + var(--nav-h) + var(--pager-h) + 12px);
     }
+    html {
+      overflow-x: clip;
+    }
     body {
+      overflow-x: clip;
       margin: 0;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       background: radial-gradient(circle at top, #f8f5ee 0%, var(--bg) 65%);
@@ -147,13 +151,19 @@
       display: flex;
       gap: 8px;
       overflow-x: auto;
-      padding: 10px 14px;
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
+      padding: 10px max(14px, calc(50% - 396px));
       margin-bottom: 16px;
       background: var(--paper);
       opacity: 1;
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      box-shadow: 0 6px 18px rgba(29, 36, 32, .12);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      border-left: 0;
+      border-right: 0;
+      border-radius: 0;
+      box-shadow: 0 6px 18px rgba(29, 36, 32, .10);
       scrollbar-width: none;
       -webkit-overflow-scrolling: touch;
       scroll-behavior: auto;
@@ -813,6 +823,9 @@
     }
     .muted { color: var(--muted); font-size: 14px; }
     @media (max-width: 600px) {
+      .section-pager {
+        padding: 10px 14px;
+      }
       nav { justify-content: center; gap: 6px; padding: 8px 10px; }
       nav button { padding: 8px 12px; font-size: 13px; }
       .location-head { grid-template-columns: 1fr; justify-items: center; text-align: center; }
