@@ -187,8 +187,8 @@
     }
     .fixed-spotlight {
       position: sticky;
-      top: calc(var(--header-h) + var(--nav-h) + var(--pager-h) + var(--spotlight-active-h, 0px));
-      z-index: 22;
+      top: calc(var(--header-h) + var(--nav-h) + var(--pager-h));
+      z-index: 24;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -255,7 +255,7 @@
     }
     .subsec-header {
       position: sticky;
-      top: calc(var(--header-h) + var(--nav-h) + var(--pager-h));
+      top: calc(var(--header-h) + var(--nav-h) + var(--pager-h) + var(--spotlight-active-h, 0px));
       z-index: 20;
       margin: 22px 0 6px;
       padding: 9px 14px;
@@ -1510,8 +1510,9 @@
       if (pagerEl) {
         document.documentElement.style.setProperty("--pager-h", pagerEl.getBoundingClientRect().height + "px");
       }
-      const spotlightH = spotlightEl ? (spotlightEl.getBoundingClientRect().height + 16) : 0;
-      document.documentElement.style.setProperty("--spotlight-h", (spotlightEl ? spotlightEl.getBoundingClientRect().height : 64) + "px");
+      const spotlightRect = spotlightEl ? spotlightEl.getBoundingClientRect() : null;
+      const spotlightH = spotlightRect ? (spotlightRect.height + 16) : 0;
+      document.documentElement.style.setProperty("--spotlight-h", (spotlightRect ? spotlightRect.height : 64) + "px");
       document.documentElement.style.setProperty("--spotlight-active-h", spotlightH + "px");
       updateActiveSubsecHeader();
     }
@@ -1865,7 +1866,7 @@
 
       app.innerHTML = `
         <div class="zone-tabs">${zoneButtons}</div>
-        <p class="menu-summary">Servizio 2€</p>
+        <p class="menu-summary">Servizio: 2,00€</p>
         ${pagerHtml}
         ${spotlightHtml}
         ${currentZone.avviso ? `<div class="notice">${currentZone.avviso}</div>` : ""}
