@@ -1,3 +1,10 @@
+Aggiornato `index.html` alla **`VERSION = "42"`** con le tre modifiche richieste:
+
+1. **La riga delle categorie (`Antipasti`, `Primi`, `Secondi`, ecc.) ora scorre con la pagina:** rimosso `position: sticky; top: var(--nav-h); z-index: 22;` da `.section-pager` (in v41 era stato riattivato).
+2. **Titoli dei Menù di Terra e di Mare più in evidenza:** su `.fixed-menu-title` ho impostato `font-family: Georgia, "Times New Roman", serif; font-size: 23px; font-weight: 700; color: var(--forest);` (lasciando le singole portate e il footer invariati).
+3. **Scritta "In alternativa" dorata:** su `.alt-chip` e `.alt-chip.featured` ho impostato `color: var(--gold); border-color: var(--gold); background: #fbf8f1;`.
+
+```html
 <!doctype html>
 <html lang="it">
 <head>
@@ -5,11 +12,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Masseria Francesca — Menù Digitale</title>
   <meta name="description" content="Menù fissi, piatti alla carta e informazioni a Crispiano (TA).">
-  <link rel="icon" href="./logo.jpg?v=41">
+  <link rel="icon" href="./logo.jpg?v=42">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Masseria Francesca — Menù Digitale">
   <meta property="og:description" content="Menù fissi, piatti alla carta e informazioni a Crispiano (TA).">
-  <meta property="og:image" content="https://arcadia4946.github.io/menu-masseria-francesca/logo.jpg?v=41">
+  <meta property="og:image" content="https://arcadia4946.github.io/menu-masseria-francesca/logo.jpg?v=42">
   <meta property="og:url" content="https://arcadia4946.github.io/menu-masseria-francesca/">
   <style>
     :root {
@@ -133,9 +140,7 @@
       margin: 0 0 12px;
     }
     .section-pager {
-      position: sticky;
-      top: var(--nav-h);
-      z-index: 22;
+      position: static;
       display: flex;
       gap: 8px;
       overflow-x: auto;
@@ -320,10 +325,11 @@
       flex-wrap: wrap;
     }
     .fixed-menu-title {
-      font-family: inherit;
-      font-size: 18px;
-      font-weight: 400;
-      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 23px;
+      font-weight: 700;
+      letter-spacing: .02em;
+      color: var(--forest);
     }
     .course-grid {
       display: grid;
@@ -375,16 +381,16 @@
       content: "";
       flex: 1;
       height: 1px;
-      background: var(--line);
+      background: var(--gold-soft);
     }
     .alt-chip,
     .alt-chip.featured {
       display: inline-block;
       padding: 2px 10px;
       border-radius: 999px;
-      background: var(--card);
-      color: var(--ink);
-      border: 1px solid var(--line);
+      background: #fbf8f1;
+      color: var(--gold);
+      border: 1px solid var(--gold);
       font-family: inherit;
       font-size: 13px;
       font-weight: 400;
@@ -762,7 +768,7 @@
   </div>
 
   <script>
-    const VERSION = "41";
+    const VERSION = "42";
     const LOGO_URL = `./logo-albero.png?v=${VERSION}`;
     const LOGO_FALLBACK_URL = `./logo.jpg?v=${VERSION}`;
     const MENU_FISSI_FILE = "./data/menu-fissi.json";
@@ -1407,3 +1413,4 @@
   </script>
 </body>
 </html>
+```
