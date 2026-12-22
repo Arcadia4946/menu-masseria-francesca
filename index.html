@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Masseria Francesca — Menù Digitale</title>
   <meta name="description" content="Menù degustazione, piatti alla carta e informazioni a Crispiano (TA).">
-  <link rel="icon" href="./logo.jpg?v=49">
+  <link rel="icon" href="./logo-albero.png?v=50">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Masseria Francesca — Menù Digitale">
   <meta property="og:description" content="Menù degustazione, piatti alla carta e informazioni a Crispiano (TA).">
-  <meta property="og:image" content="https://arcadia4946.github.io/menu-masseria-francesca/logo.jpg?v=49">
+  <meta property="og:image" content="https://arcadia4946.github.io/menu-masseria-francesca/logo-albero.png?v=50">
   <meta property="og:url" content="https://arcadia4946.github.io/menu-masseria-francesca/">
   <style>
     :root {
@@ -777,7 +777,7 @@
   </div>
 
   <script>
-    const VERSION = "49";
+    const VERSION = "50";
     const LOGO_URL = `./logo-albero.png?v=${VERSION}`;
     const LOGO_FALLBACK_URL = `./logo.jpg?v=${VERSION}`;
     const MENU_FISSI_FILE = "./data/menu-fissi.json";
@@ -847,7 +847,13 @@
     let activeSectionIndex = 0;
     let pagerAnimId = 0;
     let view = "info";
-    let cart = JSON.parse(localStorage.getItem("mf_cart_v1") || "{}");
+    let cart = (() => {
+      try {
+        return JSON.parse(localStorage.getItem("mf_cart_v1") || "{}");
+      } catch {
+        return {};
+      }
+    })();
 
     document.addEventListener("contextmenu", e => e.preventDefault());
     document.addEventListener("dragstart", e => e.preventDefault());
@@ -1082,22 +1088,24 @@
     }
 
     function saveCart() {
-      localStorage.setItem("mf_cart_v1", JSON.stringify(cart));
+      try {
+        localStorage.setItem("mf_cart_v1", JSON.stringify(cart));
+      } catch {}
       updateTotals();
     }
 
     function updateTotals() {
-      const rows = Object.values(cart);
-      const totalQty = rows.reduce((acc, row) => acc + row.qty, 0);
-      const totalEur = rows.reduce((acc, row) => acc + row.prezzo * row.qty, 0);
+      const rows = Object.values(cart || {});
+      const totalQty = rows.reduce((acc, row) => acc + (Number(row.qty) || 0), 0);
+      const totalEur = rows.reduce((acc, row) => acc + (Number(row.prezzo) || 0) * (Number(row.qty) || 0), 0);
       document.getElementById("cart-count").textContent = totalQty;
       document.getElementById("bar-total").textContent = formatEur(totalEur);
     }
 
     function cleanInactiveCartItems() {
       let changed = false;
-      for (const [id, row] of Object.entries(cart)) {
-        if (row.zoneKey === "coperto") {
+      for (const [id, row] of Object.entries(cart || {})) {
+        if (!row || row.zoneKey === "coperto") {
           delete cart[id];
           changed = true;
           continue;
@@ -1126,53 +1134,55 @@
       return applyMenuCustomizations(base);
     }
 
-    async function init() {
-      const [infoRes, fixedRes, ...zoneResults] = await Promise.all([
-        (async () => {
-          try {
-            const res = await fetch(`${INFO_FILE}?v=${VERSION}`, { cache: "no-store" });
-            return res.ok ? await res.json() : null;
-          } catch {
-            return null;
-          }
-        })(),
-        (async () => {
-          try {
-            const res = await fetch(`${MENU_FISSI_FILE}?v=${VERSION}`, { cache: "no-store" });
-            return res.ok ? await res.json() : null;
-          } catch {
-            return null;
-          }
-        })(),
-        ...SOURCES.map(async s => {
-          try {
-            const res = await fetch(`${s.file}?v=${VERSION}`, { cache: "no-store" });
-            if (!res.ok) return null;
-            return { key: s.key, data: await res.json() };
-          } catch {
-            return null;
-          }
-        })
-      ]);
-
-      if (infoRes && typeof infoRes === "object") {
-        infoData = {
-          ...DEFAULT_INFO,
-          ...infoRes,
-          orari: Array.isArray(infoRes.orari) && infoRes.orari.length ? infoRes.orari : DEFAULT_INFO.orari
-        };
+    async function fetchJsonWithTimeout(url, timeoutMs = 6000) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const res = await fetch(`${url}?v=${VERSION}`, {
+          cache: "no-store",
+          signal: controller.signal
+        });
+        return res.ok ? await res.json() : null;
+      } catch {
+        return null;
+      } finally {
+        clearTimeout(timer);
       }
-      fixedMenusData = fixedRes;
-      zoneResults.forEach(r => {
-        if (r && r.data) zones[r.key] = r.data;
-      });
+    }
 
-      const firstActive = SOURCES.find(s => zones[s.key]?.attiva);
-      if (firstActive) activeZone = firstActive.key;
+    async function init() {
+      try {
+        const [infoRes, fixedRes, ...zoneResults] = await Promise.all([
+          fetchJsonWithTimeout(INFO_FILE),
+          fetchJsonWithTimeout(MENU_FISSI_FILE),
+          ...SOURCES.map(async s => {
+            const data = await fetchJsonWithTimeout(s.file);
+            return data ? { key: s.key, data } : null;
+          })
+        ]);
 
-      cleanInactiveCartItems();
-      updateTotals();
-      render();
+        if (infoRes && typeof infoRes === "object") {
+          infoData = {
+            ...DEFAULT_INFO,
+            ...infoRes,
+            orari: Array.isArray(infoRes.orari) && infoRes.orari.length ? infoRes.orari : DEFAULT_INFO.orari
+          };
+        }
+        fixedMenusData = fixedRes;
+        zoneResults.forEach(r => {
+          if (r && r.data) zones[r.key] = r.data;
+        });
+
+        const firstActive = SOURCES.find(s => zones[s.key]?.attiva);
+        if (firstActive) activeZone = firstActive.key;
+
+        cleanInactiveCartItems();
+      } catch (err) {
+        console.error("Errore init:", err);
+      } finally {
+        updateTotals();
+        render();
+      }
     }
 
     function setView(next) {
@@ -1257,4 +1267,222 @@
       const app = document.getElementById("app");
 
       if (view === "info") {
-        const mapsQuery = encodeURIComponent(infoData.mapsQuery || DEFAULT_INFO.mapsQuery
+        const mapsQuery = encodeURIComponent(infoData.mapsQuery || DEFAULT_INFO.mapsQuery);
+        const hoursPillsHtml = (infoData.orari || [])
+          .map(r => `<span class="hours-pill"><strong>${r.giorni || ""}:</strong> ${r.fascia || ""}</span>`)
+          .join("");
+
+        app.innerHTML = `
+          <div class="card info-box">
+            <div class="info-hero">
+              <div class="logo-wrap">
+                <img
+                  src="${LOGO_URL}"
+                  alt="Logo albero Masseria Francesca"
+                  onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${LOGO_FALLBACK_URL}';this.style.objectFit='cover';}else{this.style.display='none';this.nextElementSibling.style.display='block';}">
+                <span class="logo-fallback" style="display:none;">MF</span>
+              </div>
+              <p class="info-tagline">${infoData.tagline}</p>
+              <div class="info-story">
+                <p>${infoData.descrizione}</p>
+              </div>
+            </div>
+
+            <div class="hours-card">
+              <div class="hours-title">${infoData.orariTitolo}</div>
+              <div class="hours-list">${hoursPillsHtml}</div>
+            </div>
+
+            <div class="phone-card">
+              <div class="phone-meta">
+                <div class="phone-label">Prenotazioni &amp; Informazioni</div>
+                <a class="phone-number" href="${infoData.telefonoHref}">${infoData.telefonoDisplay}</a>
+              </div>
+              <div class="phone-actions">
+                <a class="phone-call-btn" href="${infoData.telefonoHref}">Chiama ora</a>
+                <a class="phone-wa-btn" href="${infoData.whatsappUrl}" target="_blank" rel="noopener">WhatsApp</a>
+              </div>
+            </div>
+
+            <div class="social-links">
+              <a class="social-btn" href="${infoData.instagramUrl}" target="_blank" rel="noopener">Instagram</a>
+              <a class="social-btn" href="${infoData.facebookUrl}" target="_blank" rel="noopener">Facebook</a>
+            </div>
+            <div class="review-cta-wrap">
+              <a class="social-btn primary" href="${infoData.googleReviewsUrl}" target="_blank" rel="noopener">Lascia una recensione</a>
+            </div>
+
+            <div class="location-card">
+              <div class="location-head">
+                <div>
+                  <span class="location-badge">Dove siamo</span>
+                  <div class="location-address">${infoData.indirizzo}</div>
+                </div>
+                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=${mapsQuery}" target="_blank" rel="noopener">
+                  Indicazioni Maps
+                </a>
+              </div>
+              <div class="map-frame">
+                <iframe
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  src="https://maps.google.com/maps?q=${mapsQuery}&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                  title="Masseria Francesca">
+                </iframe>
+              </div>
+            </div>
+          </div>`;
+        return;
+      }
+
+      if (view === "ordine") {
+        const rows = Object.values(cart);
+        const total = rows.reduce((s, r) => s + r.prezzo * r.qty, 0);
+        app.innerHTML = `
+          <div class="card waiter-box">
+            <h2>Riepilogo</h2>
+            ${rows.length === 0
+              ? '<p class="muted">Nessun piatto selezionato al momento.</p>'
+              : rows.map(r => `
+                <div class="waiter-row">
+                  <div><strong>${r.qty}×</strong> ${r.nome}</div>
+                  <strong>${formatEur(r.prezzo * r.qty)}</strong>
+                </div>`).join("")}
+            <p style="margin-top:16px;font-size:20px;"><strong>Totale stimato: ${formatEur(total)}</strong></p>
+            <button class="btn-outline" onclick="cart={};saveCart();render();">Svuota ordine</button>
+          </div>`;
+        return;
+      }
+
+      const zoneButtons = SOURCES
+        .filter(s => zones[s.key]?.attiva)
+        .map(s => `<button class="zone-btn ${activeZone === s.key ? "active" : ""}" onclick="activeZone='${s.key}';activeSectionIndex=0;render();centerActiveSectionTab(false);">${zones[s.key].titolo}</button>`)
+        .join("");
+
+      const currentZone = zones[activeZone];
+      if (!currentZone || !currentZone.attiva) {
+        app.innerHTML = `<div class="card"><div class="notice">Nessuna sezione attiva al momento.</div></div>`;
+        return;
+      }
+
+      const sections = buildZoneSections(activeZone);
+      if (!sections.length) {
+        app.innerHTML = `<div class="card"><div class="notice">Nessuna sezione disponibile al momento.</div></div>`;
+        return;
+      }
+
+      if (activeSectionIndex >= sections.length) activeSectionIndex = 0;
+      const sec = sections[activeSectionIndex];
+      const fixedIdx = sections.findIndex(s => isTastingMenuSection(s.nome));
+      const isFixedMenuPage = isTastingMenuSection(sec.nome);
+      const sectionTitle = formatTastingSectionTitle(sec.nome);
+      const dishes = sec.piatti || [];
+
+      const pagerHtml = `
+        <div class="section-pager" role="navigation" aria-label="Pagine del menù">
+          ${sections.map((s, idx) => {
+            const isFixed = isTastingMenuSection(s.nome);
+            const label = formatTastingSectionTitle(s.nome);
+            return `
+              <button
+                type="button"
+                class="sec-page-btn ${isFixed ? "fixed-tab" : ""} ${idx === activeSectionIndex ? "active" : ""}"
+                onclick="openSectionPage(${idx})"
+              >${label}</button>
+            `;
+          }).join("")}
+        </div>`;
+
+      const spotlightHtml = (!isFixedMenuPage && fixedIdx !== -1)
+        ? `
+          <div class="fixed-spotlight">
+            <div>
+              <strong>Menù Degustazione di mare e terra</strong>
+              <span>Percorsi completi con bevande incluse</span>
+            </div>
+            <button type="button" class="fixed-spotlight-btn" onclick="openSectionPage(${fixedIdx})">Scopri i menù</button>
+          </div>`
+        : "";
+
+      let lastSubsec = "";
+      const dishesHtml = dishes.map(p => {
+        const k = `${activeZone}:${p.id}`;
+        const qty = cart[k]?.qty || 0;
+        const isOff = p.disponibile === false;
+        const allergensText = formatAllergens(p, sec.nome);
+        const qtyControl = `
+          <div class="qty">
+            <button onclick='changeQty("${activeZone}", ${JSON.stringify(p).replace(/'/g, "&#39;")}, -1)' ${isOff ? "disabled" : ""}>−</button>
+            <span>${qty}</span>
+            <button onclick='changeQty("${activeZone}", ${JSON.stringify(p).replace(/'/g, "&#39;")}, 1)' ${isOff ? "disabled" : ""}>+</button>
+          </div>`;
+
+        if (isFixedMenuPage) {
+          const courses = parseFixedMenuCourses(p.descrizione);
+          const highlightedLabels = getFixedMenuAltLabels(p.nome);
+          return `
+            <div class="item fixed-menu-card ${isOff ? "off" : ""}">
+              <div class="fixed-menu-top">
+                <div class="fixed-menu-title">${formatTastingCardTitle(p.nome)}${isOff ? '<span class="badge-off">Esaurito</span>' : ""}</div>
+              </div>
+              <div class="course-flow">
+                ${courses.map(c => {
+                  const hasAlt = /(?:in\s+alternativa|oppure)/i.test(c.content || "");
+                  const isHighlighted = hasAlt && highlightedLabels.has(c.label);
+                  return `
+                    <div class="course-row">
+                      <div class="course-label">${c.label}</div>
+                      <div class="course-text">${renderCourseContent(c.content, isHighlighted)}</div>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+              <div class="fixed-menu-footer">
+                <div class="allergens" style="margin-top:0;"><strong>Allergeni:</strong> ${allergensText}</div>
+                <div class="controls">
+                  <div class="price">${formatEur(p.prezzo)}</div>
+                  ${qtyControl}
+                </div>
+              </div>
+            </div>`;
+        }
+
+        const subsecHeader = (p.subsezione && p.subsezione !== lastSubsec)
+          ? `<div class="subsec-header">${p.subsezione}</div>`
+          : "";
+        if (p.subsezione) lastSubsec = p.subsezione;
+
+        return `
+          ${subsecHeader}
+          <div class="item ${isOff ? "off" : ""}">
+            ${p.foto ? `<img src="${p.foto}" alt="${p.nome}">` : ""}
+            <div class="meta">
+              <div class="dish-name">${p.nome}${isOff ? '<span class="badge-off">Esaurito</span>' : ""}</div>
+              ${p.descrizione ? `<div class="desc">${p.descrizione}</div>` : ""}
+              <div class="allergens"><strong>Allergeni:</strong> ${allergensText}</div>
+            </div>
+            <div class="controls">
+              <div class="price">${formatEur(p.prezzo)}</div>
+              ${qtyControl}
+            </div>
+          </div>`;
+      }).join("");
+
+      app.innerHTML = `
+        <div class="zone-tabs">${zoneButtons}</div>
+        <p class="menu-summary">Coperto: 2,00 €</p>
+        ${pagerHtml}
+        ${spotlightHtml}
+        ${currentZone.avviso ? `<div class="notice">${currentZone.avviso}</div>` : ""}
+        <section class="card page-card">
+          <div class="page-header">
+            <h3 class="sec-title">${sectionTitle}</h3>
+          </div>
+          ${dishesHtml}
+        </section>`;
+    }
+
+    init();
+  </script>
+</body>
+</html>
