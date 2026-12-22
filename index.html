@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Masseria Francesca — Menù Digitale</title>
   <meta name="description" content="Menù fissi, piatti alla carta e informazioni a Crispiano (TA).">
-  <link rel="icon" href="./logo.jpg?v=39">
+  <link rel="icon" href="./logo.jpg?v=40">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Masseria Francesca — Menù Digitale">
   <meta property="og:description" content="Menù fissi, piatti alla carta e informazioni a Crispiano (TA).">
-  <meta property="og:image" content="https://arcadia4946.github.io/menu-masseria-francesca/logo.jpg?v=39">
+  <meta property="og:image" content="https://arcadia4946.github.io/menu-masseria-francesca/logo.jpg?v=40">
   <meta property="og:url" content="https://arcadia4946.github.io/menu-masseria-francesca/">
   <style>
     :root {
@@ -286,21 +286,24 @@
     .fixed-menu-card {
       flex-direction: column;
       align-items: stretch;
-      background: linear-gradient(180deg, #fffefa 0%, #f8f3e8 100%);
-      border: 1.5px solid var(--gold);
-      border-top: 5px solid var(--forest);
+      background: var(--card);
+      border: 1px solid var(--line);
       border-radius: 16px;
       padding: 20px;
       margin: 14px 0;
-      border-bottom: 1.5px solid var(--gold) !important;
-      box-shadow: 0 10px 26px rgba(39, 56, 46, .08);
+      border-bottom: 1px solid var(--line) !important;
+      box-shadow: none;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-weight: 400;
+      color: var(--ink);
     }
     .fixed-kicker {
-      font-size: 11.5px;
-      font-weight: 800;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-      color: var(--gold);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 400;
+      letter-spacing: normal;
+      text-transform: none;
+      color: var(--ink);
       margin-bottom: 4px;
     }
     .fixed-menu-top {
@@ -310,24 +313,25 @@
       gap: 14px;
       padding-bottom: 14px;
       margin-bottom: 14px;
-      border-bottom: 1px solid var(--gold-soft);
+      border-bottom: 1px solid var(--line);
       flex-wrap: wrap;
     }
     .fixed-menu-title {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 24px;
-      font-weight: 700;
-      color: var(--forest);
+      font-family: inherit;
+      font-size: 18px;
+      font-weight: 400;
+      color: var(--ink);
     }
     .fixed-price-pill {
-      background: var(--forest);
-      color: #f9f6ef;
-      padding: 8px 16px;
+      font-family: inherit;
+      background: var(--card);
+      color: var(--ink);
+      padding: 6px 14px;
       border-radius: 999px;
-      font-weight: 700;
-      font-size: 18px;
-      border: 1.5px solid var(--gold);
-      box-shadow: 0 4px 12px rgba(39, 56, 46, .16);
+      font-weight: 400;
+      font-size: 15px;
+      border: 1px solid var(--line);
+      box-shadow: none;
     }
     .course-grid {
       display: grid;
@@ -337,29 +341,34 @@
     .course-row {
       background: var(--card);
       border: 1px solid var(--line);
-      border-left: 3px solid var(--gold);
       border-radius: 12px;
       padding: 13px 15px;
+      font-weight: 400;
+      color: var(--ink);
     }
-    .course-row.alt-highlight {
+    .course-row.alt-highlight,
+    .course-row.full-span {
       background: var(--card);
-      border: 1.5px solid var(--gold);
-      border-left: 4px solid var(--forest);
+      border: 1px solid var(--line);
+      font-weight: 400;
+      color: var(--ink);
     }
     .course-row.full-span {
       grid-column: 1 / -1;
-      background: #fbf8f1;
     }
     .course-label {
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      color: var(--forest);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 400;
+      letter-spacing: normal;
+      text-transform: none;
+      color: var(--ink);
       margin-bottom: 6px;
     }
     .course-text {
-      font-size: 15.5px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 400;
       line-height: 1.6;
       color: var(--ink);
     }
@@ -374,27 +383,22 @@
       content: "";
       flex: 1;
       height: 1px;
-      background: var(--gold-soft);
+      background: var(--line);
     }
-    .alt-chip {
-      display: inline-block;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: var(--forest);
-      color: #f9f6ef;
-      border: 1px solid var(--gold);
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
+    .alt-chip,
     .alt-chip.featured {
-      background: var(--gold);
-      color: #fff;
-      border-color: var(--forest);
-      padding: 3px 12px;
-      font-size: 11.5px;
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--card);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: normal;
+      text-transform: none;
+      white-space: nowrap;
     }
     .fixed-menu-footer {
       display: flex;
@@ -404,22 +408,22 @@
       flex-wrap: wrap;
       margin-top: 16px;
       padding-top: 14px;
-      border-top: 1px solid var(--gold-soft);
+      border-top: 1px solid var(--line);
     }
     .allergens {
       margin-top: 8px;
-      color: #5a4830;
+      color: #6b4b23;
       font-size: 14px;
       line-height: 1.42;
-      background: #fbf7ef;
-      border: 1px solid #eadec6;
+      background: #fbf5e8;
+      border: 1px solid #e4cfa8;
       border-radius: 8px;
       padding: 6px 11px;
       display: inline-block;
     }
     .allergens strong {
-      font-weight: 700;
-      color: var(--forest);
+      font-weight: 600;
+      color: #6b4b23;
     }
     .price {
       font-weight: 700;
@@ -477,18 +481,17 @@
       justify-content: center;
       width: min(260px, 100%);
       aspect-ratio: 1 / 1;
-      border-radius: 18px;
-      border: 2px solid var(--gold);
-      background: radial-gradient(circle, #ffffff 0%, var(--paper) 100%);
-      padding: 14px;
-      overflow: hidden;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      overflow: visible;
       margin-bottom: 14px;
     }
     .logo-wrap img {
       width: 100%;
       height: 100%;
       object-fit: contain;
-      filter: drop-shadow(0 4px 10px rgba(29, 36, 32, .12));
+      filter: none;
     }
     .logo-fallback {
       font-family: Georgia, "Times New Roman", serif;
@@ -767,7 +770,7 @@
   </div>
 
   <script>
-    const VERSION = "39";
+    const VERSION = "40";
     const LOGO_URL = `./logo-albero.png?v=${VERSION}`;
     const LOGO_FALLBACK_URL = `./logo.jpg?v=${VERSION}`;
     const MENU_FISSI_FILE = "./data/menu-fissi.json";
@@ -903,7 +906,7 @@
           if (idx === 0) return `<div>${formatted}</div>`;
           return `
             <div class="alt-divider"><span class="${chipClass}">${chipLabel}</span></div>
-            <div style="${highlightAlt ? "font-weight:700;color:var(--forest);" : ""}">${formatted}</div>`;
+            <div>${formatted}</div>`;
         })
         .join("");
     }
