@@ -827,7 +827,7 @@
     <div class="card"><div class="notice">Caricamento in corso…</div></div>
   </main>
 
-  <div class="total-bar">
+  <div id="total-bar" class="total-bar" style="display:none;">
     <div class="total-bar-inner">
       <div>
         <div class="muted" style="color:#e6cf9e;font-size:12px;">Totale stimato</div>
@@ -880,115 +880,6 @@
       { id: "grappa-std", nome: "Grappa", descrizione: "Grappa bianca o barricata", prezzo: 5.00, disponibile: true, subsezione: "Whiskey, Grappa e Amari" },
       { id: "whiskey-std", nome: "Whiskey", descrizione: "Servito liscio o con ghiaccio", prezzo: 5.00, disponibile: true, subsezione: "Whiskey, Grappa e Amari" },
       { id: "amari-std", nome: "Amari", descrizione: "Selezione di amari della casa", prezzo: 3.00, disponibile: true, subsezione: "Whiskey, Grappa e Amari" }
-    ];
-
-    const EXTRA_WINES = [
-      {
-        id: "vino-elfo-frizzante-bianco-750",
-        nome: "Elfo Frizzante Salento IGP Bianco (750 ml · ca. 11,5% vol.)",
-        descrizione: "Fresco, floreale e di pronta beva; ideale per aperitivi, fritture e antipasti leggeri.",
-        prezzo: 17.00,
-        disponibile: true,
-        subsezione: "Bianchi e Bollicine"
-      },
-      {
-        id: "vino-poggio-maru-vermentino-2025",
-        nome: "Poggio Marù Vermentino IGP Puglia (2025 · ca. 12,5% vol.)",
-        descrizione: "Secco, sapido e minerale con note di agrumi e fiori bianchi; perfetto con crudi, pesce e primi di mare.",
-        prezzo: 17.00,
-        disponibile: true,
-        subsezione: "Bianchi e Bollicine"
-      },
-      {
-        id: "vino-elfo-chardonnay-bianco-750",
-        nome: "Elfo Chardonnay Salento IGP Bianco (750 ml · ca. 12,5% vol.)",
-        descrizione: "Morbido e armonico con sentori di mela gialla, pera e agrumi; accompagna antipasti, mare e carni bianche.",
-        prezzo: 17.00,
-        disponibile: true,
-        subsezione: "Bianchi e Bollicine"
-      },
-
-      {
-        id: "vino-poggio-maru-primitivo-rosato-2025",
-        nome: "Poggio Marù Primitivo Salento IGP Rosato (2025 · ca. 12,5% vol.)",
-        descrizione: "Fresco e fruttato con note di piccoli frutti rossi e frutto della passione; versatile a tutto pasto.",
-        prezzo: 17.00,
-        disponibile: true,
-        subsezione: "Rosati"
-      },
-      {
-        id: "vino-poggio-maru-susumaniello-rosato-2025",
-        nome: "Poggio Marù Susumaniello IGP Puglia Rosato (2025 · ca. 12,5% vol.)",
-        descrizione: "Profumi di melograno e ciliegia con sorso sapido e vivace; ottimo su antipasti, pizza e cucina estiva.",
-        prezzo: 17.00,
-        disponibile: true,
-        subsezione: "Rosati"
-      },
-      {
-        id: "vino-elfo-negroamaro-rosato-750",
-        nome: "Elfo Negroamaro Salento IGP Rosato (750 ml · ca. 12,5% vol.)",
-        descrizione: "Fragranze di ciliegia fresca e lampone, leggero ed equilibrato; indicato per aperitivi e piatti saporiti ma non invadenti.",
-        prezzo: 17.00,
-        disponibile: true,
-        subsezione: "Rosati"
-      },
-      {
-        id: "vino-elfo-susumaniello-rosato-750",
-        nome: "Elfo Susumaniello Salento IGP Rosato (750 ml · ca. 12,5% vol.)",
-        descrizione: "Fruttato e scattante con buona freschezza; ideale con primi leggeri, carni bianche e formaggi freschi.",
-        prezzo: 17.00,
-        disponibile: true,
-        subsezione: "Rosati"
-      },
-
-      {
-        id: "vino-poggio-maru-negroamaro-2025",
-        nome: "Poggio Marù Negroamaro Salento IGP (2025 · 13,5% vol.)",
-        descrizione: "Strutturato e speziato con note di frutti rossi, caffè e liquirizia; si abbina a primi piatti, pizza e carni bianche.",
-        prezzo: 17.00,
-        disponibile: true,
-        subsezione: "Rossi"
-      },
-      {
-        id: "vino-elfo-negroamaro-rosso-750",
-        nome: "Elfo Negroamaro Salento IGP Rosso (750 ml · ca. 13%–13,5% vol.)",
-        descrizione: "Rubino armonico con sentori di frutti rossi maturi e spezie dolci; adatto a sughi di terra e carni alla griglia.",
-        prezzo: 17.00,
-        disponibile: true,
-        subsezione: "Rossi"
-      },
-      {
-        id: "vino-poggio-maru-nero-di-troia-2024",
-        nome: "Poggio Marù Nero di Troia Puglia IGP (2024 · 13% vol.)",
-        descrizione: "Intenso e avvolgente con prugna, pepe nero e tabacco; perfetto con primi di carne, agnello e formaggi stagionati.",
-        prezzo: 17.00,
-        disponibile: true,
-        subsezione: "Rossi"
-      },
-      {
-        id: "vino-elfo-primitivo-rosso-750",
-        nome: "Elfo Primitivo Salento IGP Rosso (750 ml · ca. 14% vol.)",
-        descrizione: "Caldo e morbido con confettura di frutti rossi e spezie; compagno ideale per arrosti, grigliate e stagionati.",
-        prezzo: 17.00,
-        disponibile: true,
-        subsezione: "Rossi"
-      },
-      {
-        id: "vino-poggio-maru-susumaniello-rosso-2024",
-        nome: "Poggio Marù Susumaniello IGP Puglia Rosso (2024 · 13,5% vol.)",
-        descrizione: "Profondo e morbido con amarena, bosco e leggere spezie; valorizza brasati, carni rosse e piatti della tradizione.",
-        prezzo: 17.00,
-        disponibile: true,
-        subsezione: "Rossi"
-      },
-      {
-        id: "vino-elfo-susumaniello-rosso-750",
-        nome: "Elfo Susumaniello Salento IGP Rosso (750 ml · ca. 13,5%–14% vol.)",
-        descrizione: "Ricco e bilanciato con note di piccoli frutti neri e sottobosco; ottimo con secondi strutturati.",
-        prezzo: 17.00,
-        disponibile: true,
-        subsezione: "Rossi"
-      }
     ];
 
     const EXTRA_PRIMI = [
@@ -1353,22 +1244,34 @@
     }
 
     function splitWineSection(sections) {
+      const hasExplicitWineSection = sections.some(s => slugify(s.nome) === "sec-vini");
+      if (hasExplicitWineSection) return sections;
+
+      const collectedWines = [];
       const out = [];
 
       for (const sec of sections) {
-        if (slugify(sec.nome) === "sec-vini") {
-          continue;
-        }
         if (!isDrinksSection(sec.nome)) {
           out.push(sec);
           continue;
         }
         const items = Array.isArray(sec.piatti) ? sec.piatti : [];
+        const wines = items.filter(isWineItem).map(p => {
+          const copy = { ...p };
+          delete copy.subsezione;
+          return copy;
+        });
         const remaining = items.filter(p => !isWineItem(p));
+        collectedWines.push(...wines);
         out.push({ ...sec, piatti: remaining });
+        if (wines.length) {
+          out.push({ nome: "Vini", piatti: wines });
+        }
       }
 
-      out.push({ nome: "Vini", piatti: EXTRA_WINES });
+      if (collectedWines.length && !out.some(s => slugify(s.nome) === "sec-vini")) {
+        out.push({ nome: "Vini", piatti: collectedWines });
+      }
       return out;
     }
 
@@ -1470,11 +1373,18 @@
       }
     }
 
+    function syncTotalBar() {
+      const bar = document.getElementById("total-bar");
+      if (!bar) return;
+      bar.style.display = (view === "menu" || view === "ordine") ? "" : "none";
+    }
+
     function setView(next) {
       view = next;
       ["info", "menu", "ordine"].forEach(v => {
         document.getElementById("tab-" + v).classList.toggle("active", v === next);
       });
+      syncTotalBar();
       render();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -1571,6 +1481,7 @@
     }
 
     function render() {
+      syncTotalBar();
       const app = document.getElementById("app");
 
       if (view === "info") {
