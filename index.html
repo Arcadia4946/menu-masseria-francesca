@@ -13,6 +13,7 @@
   <meta property="og:url" content="https://arcadia4946.github.io/menu-masseria-francesca/">
   <style>
     :root {
+      --header-h: 112px;
       --bg: #f3efe6;
       --paper: #fbf9f5;
       --card: #ffffff;
@@ -30,7 +31,7 @@
     * { box-sizing: border-box; }
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: calc(var(--nav-h) + var(--pager-h) + 12px);
+      scroll-padding-top: calc(var(--header-h) + var(--nav-h) + var(--pager-h) + 12px);
     }
     body {
       margin: 0;
@@ -43,9 +44,12 @@
       -webkit-touch-callout: none;
     }
     header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
       background: linear-gradient(160deg, var(--forest) 0%, #19241d 100%);
       color: #f9f6ef;
-      padding: 26px 18px 22px;
+      padding: 18px 18px 16px;
       text-align: center;
       border-bottom: 3px solid var(--gold);
     }
@@ -77,7 +81,7 @@
       background: var(--paper);
       border-bottom: 1px solid var(--line);
       position: sticky;
-      top: 0;
+      top: var(--header-h);
       z-index: 30;
       overflow-x: auto;
       white-space: nowrap;
@@ -138,7 +142,7 @@
     }
     .section-pager {
       position: sticky;
-      top: var(--nav-h);
+      top: calc(var(--header-h) + var(--nav-h));
       z-index: 25;
       display: flex;
       gap: 8px;
@@ -223,7 +227,7 @@
     }
     .page-card {
       border-top: 4px solid var(--gold);
-      scroll-margin-top: calc(var(--nav-h) + var(--pager-h) + 14px);
+      scroll-margin-top: calc(var(--header-h) + var(--nav-h) + var(--pager-h) + 14px);
     }
     .page-header {
       display: flex;
@@ -752,6 +756,8 @@
       text-align: center;
       padding: 12px 4px 4px;
     }
+    body.view-info .total-bar { display: none; }
+    body.view-info { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
     .total-bar {
       position: fixed;
       left: 0;
@@ -1466,16 +1472,32 @@
         console.error("Errore init:", err);
       } finally {
         updateTotals();
+        document.body.classList.toggle("view-info", view === "info");
         render();
+        syncStickyHeights();
+      }
+    }
+    window.addEventListener("resize", syncStickyHeights);
+
+    function syncStickyHeights() {
+      const headerEl = document.querySelector("header");
+      const navEl = document.querySelector("nav");
+      if (headerEl) {
+        document.documentElement.style.setProperty("--header-h", headerEl.getBoundingClientRect().height + "px");
+      }
+      if (navEl) {
+        document.documentElement.style.setProperty("--nav-h", navEl.getBoundingClientRect().height + "px");
       }
     }
 
     function setView(next) {
       view = next;
+      document.body.classList.toggle("view-info", next === "info");
       ["info", "menu", "ordine"].forEach(v => {
         document.getElementById("tab-" + v).classList.toggle("active", v === next);
       });
       render();
+      syncStickyHeights();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -1523,7 +1545,9 @@
       const cardEl = document.querySelector(".page-card");
       const navH = navEl ? navEl.getBoundingClientRect().height : 56;
       const pagerH = pagerEl ? pagerEl.getBoundingClientRect().height : 58;
-      const offset = navH + pagerH + 14;
+      const headerEl = document.querySelector("header");
+      const headerH = headerEl ? headerEl.getBoundingClientRect().height : 0;
+      const offset = headerH + navH + pagerH + 14;
 
       if (!cardEl) {
         window.scrollTo({ top: 0, behavior: "auto" });
