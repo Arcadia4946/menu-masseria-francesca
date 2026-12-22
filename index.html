@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Masseria Francesca — Menù Digitale</title>
   <meta name="description" content="Menù degustazione, piatti alla carta e informazioni a Crispiano (TA).">
-  <link rel="icon" href="./logo-albero.png?v=50">
+  <link rel="icon" href="./logo-albero.png?v=51">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Masseria Francesca — Menù Digitale">
   <meta property="og:description" content="Menù degustazione, piatti alla carta e informazioni a Crispiano (TA).">
-  <meta property="og:image" content="https://arcadia4946.github.io/menu-masseria-francesca/logo-albero.png?v=50">
+  <meta property="og:image" content="https://arcadia4946.github.io/menu-masseria-francesca/logo-albero.png?v=51">
   <meta property="og:url" content="https://arcadia4946.github.io/menu-masseria-francesca/">
   <style>
     :root {
@@ -777,7 +777,7 @@
   </div>
 
   <script>
-    const VERSION = "50";
+    const VERSION = "51";
     const LOGO_URL = `./logo-albero.png?v=${VERSION}`;
     const LOGO_FALLBACK_URL = `./logo.jpg?v=${VERSION}`;
     const MENU_FISSI_FILE = "./data/menu-fissi.json";
@@ -810,7 +810,10 @@
 
     const EXTRA_DRINKS = [
       { id: "birra-peroni-66", nome: "Birra Peroni 66 cl", descrizione: "Birra chiara in bottiglia", prezzo: 4.50, disponibile: true },
-      { id: "peroni-nastro-azzurro-33", nome: "Peroni Nastro Azzurro 33 cl", descrizione: "Birra premium lager in bottiglia", prezzo: 3.00, disponibile: true }
+      { id: "peroni-nastro-azzurro-33", nome: "Peroni Nastro Azzurro 33 cl", descrizione: "Birra premium lager in bottiglia", prezzo: 3.00, disponibile: true },
+      { id: "bibite-lattina-vetro-33", nome: "Bibite in lattina/vetro 0,33 cl", descrizione: "Bibite analcoliche assortite", prezzo: 3.00, disponibile: true },
+      { id: "vino-della-casa-500", nome: "Vino della casa 500 ml", descrizione: "Vino della casa in caraffa", prezzo: 8.00, disponibile: true },
+      { id: "caffe-espresso", nome: "Caffè espresso", descrizione: "Caffè espresso della casa", prezzo: 1.50, disponibile: true }
     ];
 
     const EXTRA_SPIRITS = [
@@ -820,6 +823,7 @@
     ];
 
     const EXTRA_PRIMI = [
+      { id: "orecchiette-cime-di-rapa", nome: "Orecchiette alle cime di rapa", descrizione: "Pasta fresca pugliese con cime di rapa", prezzo: 10.00, disponibile: true },
       { id: "cavatelli-funghi-salsiccia", nome: "Cavatelli funghi e salsiccia", descrizione: "Pasta fresca pugliese con funghi e salsiccia", prezzo: 10.00, disponibile: true },
       { id: "risotto-alla-pescatora", nome: "Risotto alla pescatora (minimo 2 porzioni)", descrizione: "Preparato al momento con frutti di mare selezionati", prezzo: 18.00, disponibile: true },
       { id: "lasagna-al-forno-masseria", nome: "Lasagna al forno della masseria", descrizione: "Ricetta tradizionale cotta al forno", prezzo: 12.00, disponibile: true }
@@ -827,12 +831,15 @@
 
     const EXTRA_SECONDI = [
       { id: "cotoletta-patatine-fritte", nome: "Cotoletta e patatine fritte", descrizione: "Servita con contorno di patatine fritte", prezzo: 8.00, disponibile: true },
+      { id: "cotoletta-pollo-patatine-fritte", nome: "Cotoletta di pollo e patatine fritte", descrizione: "Servita con contorno di patatine fritte", prezzo: 8.00, disponibile: true },
       { id: "tartare-gambero-rosa", nome: "Tartare di gambero rosa", descrizione: "Gambero rosa fresco condito a crudo", prezzo: 12.00, disponibile: true }
     ];
 
     const EXTRA_CONTORNI = [
-      { id: "insalata-std", nome: "Insalata", descrizione: "Insalata fresca di stagione", prezzo: 4.00, disponibile: true },
-      { id: "patatine-fritte-std", nome: "Patatine fritte", descrizione: "Dorate e croccanti", prezzo: 5.00, disponibile: true }
+      { id: "insalata-mista-di-stagione", nome: "Insalata mista di stagione", descrizione: "Insalata fresca di stagione", prezzo: 4.00, disponibile: true },
+      { id: "patatine-fritte-std", nome: "Patatine fritte", descrizione: "Dorate e croccanti", prezzo: 5.00, disponibile: true },
+      { id: "polpette-della-nonna-al-sugo", nome: "Polpette della nonna al sugo", descrizione: "Ricetta tradizionale della casa in salsa di pomodoro", prezzo: 10.00, disponibile: true },
+      { id: "polpette-con-cipolla", nome: "Polpette con cipolla", descrizione: "Cotte lentamente con cipolla dolce stufata", prezzo: 10.00, disponibile: true }
     ];
 
     const EXTRA_DESSERT = [
@@ -955,7 +962,7 @@
       const rules = [
         { label: "Glutine", re: /\b(pasta|paccheri|ravioli|lasagne|spaghetti|rigatoni|penne|tagliatelle|orecchiette|gnocchi|pane|focaccia|pizza|impasto|impasti|frittura|fritto|impanat\w*|crosta|farro|orzo|biscott\w*|torta|crostata|panzerott\w*|calzone|birra)\b/ },
         { label: "Latte", re: /\b(mozzarella|burrata|burratina|ricotta|stracciatella|formaggio|parmigiano|pecorino|grana|caciocavallo|provola|scamorza|panna|burro|besciamella|latticini|yogurt|gelato|mascarpone)\b/ },
-        { label: "Uova", re: /\b(uova|uovo|carbonara|frittata|maionese|zabaione|tiramisu|tiramisù|pan di spagna|sfoglia|cotoletta)\b/ },
+        { label: "Uova", re: /\b(uova|uovo|carbonara|frittata|maionese|zabaione|tiramisu|tiramisù|pan di spagna|sfoglia|cotoletta|polpette)\b/ },
         { label: "Pesce", re: /\b(orata|branzino|spigola|tonno|salmone|alici|acciughe|sarde|baccala|baccalà|stoccafisso|sgombro|spada|triglia|pesce)\b/ },
         { label: "Crostacei", re: /\b(gamberi|gamberetti|gambero|mazzancolle|scampi|astice|aragosta|granchio|crostacei)\b/ },
         { label: "Molluschi", re: /\b(polpo|seppia|seppie|calamari|totani|cozze|vongole|lupini di mare|ostriche|lumache|molluschi|pescatora)\b/ },
@@ -1074,12 +1081,36 @@
             .map(([, v]) => v);
           items = [...nonSpirits, ...orderedSpirits];
         } else if (slug.includes("primi")) {
+          items = items.map(p => {
+            if (/orecchiette\s+alle\s+cime\s+di\s+rapa/i.test(p.nome || "")) {
+              return { ...p, prezzo: 10.00 };
+            }
+            return p;
+          });
           items = mergeUniqueByName(items, EXTRA_PRIMI);
         } else if (slug.includes("secondi")) {
           items = mergeUniqueByName(items, EXTRA_SECONDI);
         } else if (slug.includes("contorni")) {
+          items = items
+            .filter(p => {
+              const name = String(p.nome || "").trim().toLowerCase();
+              return name !== "insalata";
+            })
+            .map(p => {
+              const name = String(p.nome || "").trim().toLowerCase();
+              if (name.includes("insalata mista")) {
+                return { ...p, nome: "Insalata mista di stagione", prezzo: 4.00 };
+              }
+              return p;
+            });
           items = mergeUniqueByName(items, EXTRA_CONTORNI);
         } else if (slug.includes("dessert") || slug.includes("dolci")) {
+          items = items.map(p => {
+            if (/dolce\s+della\s+casa/i.test(p.nome || "")) {
+              return { ...p, prezzo: 5.00 };
+            }
+            return p;
+          });
           items = mergeUniqueByName(items, EXTRA_DESSERT);
         }
 
