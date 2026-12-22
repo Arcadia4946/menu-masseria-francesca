@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Masseria Francesca — Menu Digitale</title>
+  <style>
+    :root { --bg: #f6f4ef; --card: #fff; --ink: #1f2421; --muted: #5e6660; --accent: #2f3e34; --gold: #8c6d46; --line: #e4dfd5; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--ink); }
+    header { background: var(--accent); color: #fff; padding: 18px 16px; text-align: center; }
+    header h1 { margin: 0; font-size: 22px; letter-spacing: .04em; }
+    header p { margin: 4px 0 0; font-size: 13px; opacity: .9; }
+    nav { display: flex; gap: 8px; padding: 10px 12px; background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 10; flex-wrap: wrap; }
+    nav button { border: 1px solid var(--line); background: #fff; color: var(--ink); padding: 8px 12px; border-radius: 8px; font-weight: 600; cursor: pointer; }
+    nav button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    main { max-width: 780px; margin: 0 auto; padding: 16px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+    .zone-tabs { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    .zone-btn { padding: 7px 12px; border-radius: 999px; border: 1px solid var(--gold); background: transparent; color: var(--gold); font-weight: 600; cursor: pointer; }
+    .zone-btn.active { background: var(--gold); color: #fff; }
+    .sec-title { margin: 18px 0 8px; font-size: 14px; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); border-bottom: 1px solid var(--gold); padding-bottom: 4px; }
+    .item { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px dashed var(--line); align-items: center; }
+    .item.off { opacity: .5; }
+    .item img { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; flex-shrink: 0; }
+    .meta { flex: 1; }
+    .price { font-weight: 700; white-space: nowrap; margin-right: 8px; }
+    .qty { display: flex; align-items: center; gap: 6px; }
+    .qty button { width: 30px; height: 30px; border-radius: 6px; border: 1px solid var(--line); background: #f8f7f4; font-weight: 700; cursor: pointer; }
+    .notice { background: #fbf8f1; border-left: 4px solid var(--gold); padding: 10px 12px; border-radius: 6px; margin-bottom: 12px; font-size: 14px; }
+    .waiter-box { font-size: 20px; line-height: 1.5; }
+    .btn-primary { background: var(--accent); color: #fff; border: 0; padding: 10px 14px; border-radius: 8px; font-weight: 600; cursor: pointer; }
+    .muted { color: var(--muted); font-size: 13px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>MASSERIA FRANCESCA</h1>
+    <p>Contrada Cigliano, 137/A • Crispiano (TA)</p>
+  </header>
+
+  <nav>
+    <button id="tab-menu" class="active" onclick="setView('menu')">Menu</button>
+    <button id="tab-ordine" onclick="setView('ordine')">Ordine (<span id="cart-count">0</span>)</button>
+    <button id="tab-info" onclick="setView('info')">Info</button>
+  </nav>
+
+  <main id="app"></main>
+
+  <script>
+    const VERSION = "1";
+    const SOURCES = [
+      { key: "ristorante", file: "./data/ristorante.json" },
+      { key: "pizzeria",   file: "./data/pizzeria.json" },
+      { key: "piscina",    file: "./data/piscina.json" }
+    ];
+
+    let zones = {};
+    let activeZone = "ristorante";
+    let view = "menu";
+    let cart = JSON.parse(localStorage.getItem("mf_cart_v1") || "{}");
+
+    function saveCart() {
+      localStorage.setItem("mf_cart_v1", JSON.stringify(cart));
+      updateBadge();
+    }
+
+    function updateBadge() {
+      const totalQty = Object.values(cart).reduce((acc, row) => acc + row.qty, 0);
+      document.getElementById("cart-count").textContent = totalQty;
+    }
+
+    function cleanInactiveCartItems() {
+      let changed = false;
+      for (const [id, row] of Object.entries(cart)) {
+        const z = zones[row.zoneKey];
+        if (!z || !z.attiva) {
+          delete cart[id];
+          changed = true;
+        }
+      }
+      if (changed) saveCart();
+    }
+
+    async function init() {
+      const results = await Promise.all(
+        SOURCES.map(async s => {
+          try {
+            const res = await fetch(`${s.file}?v=${VERSION}`, { cache: "no-store" });
+            if (!res.ok) return null;
+            return { key: s.key, data: await res.json() };
+          } catch {
+            return null;
+          }
+        })
+      );
+
+      results.forEach(r => {
+        if (r && r.data) zones[r.key] = r.data;
+      });
+
+      const firstActive = SOURCES.find(s => zones[s.key]?.attiva);
+      if (firstActive) activeZone = firstActive.key;
+
+      cleanInactiveCartItems();
+      updateBadge();
+      render();
+    }
+
+    function setView(next) {
+      view = next;
+      ["menu", "ordine", "info"].forEach(v => {
+        document.getElementById("tab-" + v).classList.toggle("active", v === next);
+      });
+      render();
+    }
+
+    function changeQty(zoneKey, item, delta) {
+      if (!zones[zoneKey]?.attiva || item.disponibile === false) return;
+      const key = `${zoneKey}:${item.id}`;
+      const current = cart[key]?.qty || 0;
+      const nextQty = current + delta;
+      if (nextQty <= 0) {
+        delete cart[key];
+      } else {
+        cart[key] = { zoneKey, zoneTitle: zones[zoneKey].titolo, id: item.id, nome: item.nome, prezzo: Number(item.prezzo), qty: nextQty };
+      }
+      saveCart();
+      render();
+    }
+
+    function render() {
+      const app = document.getElementById("app");
+      if (view === "info") {
+        app.innerHTML = `
+          <div class="card">
+            <h2>Masseria Francesca</h2>
+            <p><strong>Indirizzo:</strong> Contrada Cigliano, 137/A — 74012 Crispiano (TA)</p>
+            <p class="muted">Le zone attive del menu vengono aggiornate in tempo reale dalla direzione.</p>
+          </div>`;
+        return;
+      }
+
+      if (view === "ordine") {
+        const rows = Object.values(cart);
+        const total = rows.reduce((s, r) => s + r.prezzo * r.qty, 0);
+        app.innerHTML = `
+          <div class="card waiter-box">
+            <h2>Riepilogo per il cameriere</h2>
+            ${rows.length === 0 ? '<p class="muted">Nessun piatto selezionato al momento.</p>' : rows.map(r => `
+              <div class="item">
+                <div class="meta"><strong>${r.qty}×</strong> ${r.nome} <span class="muted">(${r.zoneTitle})</span></div>
+                <div class="price">${(r.prezzo * r.qty).toFixed(2).replace(".", ",")} €</div>
+              </div>`).join("")}
+            <p style="margin-top:14px;"><strong>Totale stimato: ${total.toFixed(2).replace(".", ",")} €</strong></p>
+            <button class="btn-primary" onclick="cart={};saveCart();render();">Svuota ordine</button>
+          </div>`;
+        return;
+      }
+
+      const zoneButtons = SOURCES
+        .filter(s => zones[s.key]?.attiva)
+        .map(s => `<button class="zone-btn ${activeZone === s.key ? "active" : ""}" onclick="activeZone='${s.key}';render();">${zones[s.key].titolo}</button>`)
+        .join("");
+
+      const currentZone = zones[activeZone];
+      if (!currentZone || !currentZone.attiva) {
+        app.innerHTML = `<div class="card"><div class="notice">Nessuna sezione attiva al momento.</div></div>`;
+        return;
+      }
+
+      const sectionsHtml = (currentZone.sezioni || []).map(sec => `
+        <h3 class="sec-title">${sec.nome}</h3>
+        ${(sec.piatti || []).map(p => {
+          const k = `${activeZone}:${p.id}`;
+          const qty = cart[k]?.qty || 0;
+          const isOff = p.disponibile === false;
+          return `
+            <div class="item ${isOff ? "off" : ""}">
+              ${p.foto ? `<img src="${p.foto}" alt="${p.nome}">` : ""}
+              <div class="meta">
+                <div><strong>${p.nome}</strong> ${isOff ? '<span class="muted">(Esaurito)</span>' : ""}</div>
+                ${p.descrizione ? `<div class="muted">${p.descrizione}</div>` : ""}
+              </div>
+              <div class="price">${Number(p.prezzo).toFixed(2).replace(".", ",")} €</div>
+              <div class="qty">
+                <button onclick='changeQty("${activeZone}", ${JSON.stringify(p).replace(/'/g, "&#39;")}, -1)' ${isOff ? "disabled" : ""}>-</button>
+                <span>${qty}</span>
+                <button onclick='changeQty("${activeZone}", ${JSON.stringify(p).replace(/'/g, "&#39;")}, 1)' ${isOff ? "disabled" : ""}>+</button>
+              </div>
+            </div>`;
+        }).join("")}
+      `).join("");
+
+      app.innerHTML = `
+        <div class="zone-tabs">${zoneButtons}</div>
+        <div class="card">
+          ${currentZone.avviso ? `<div class="notice">${currentZone.avviso}</div>` : ""}
+          ${sectionsHtml}
+        </div>`;
+    }
+
+    init();
+  </script>
+</body>
+</html>
