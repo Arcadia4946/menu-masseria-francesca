@@ -1,0 +1,21 @@
+{
+  "id": "piscina",
+  "titolo": "Piscina",
+  "attiva": false,
+  "avviso": "Area piscina attualmente non attiva.",
+  "sezioni": [
+    {
+      "nome": "Postazioni & Bar",
+      "piatti": [
+        {
+          "id": "pis-1",
+          "nome": "Lettino + Ombrellone (Giornaliero)",
+          "descrizione": "",
+          "prezzo": 15.0,
+          "disponibile": true,
+          "foto": ""
+        }
+      ]
+    }
+  ]
+}
