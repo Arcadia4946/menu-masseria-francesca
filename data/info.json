@@ -9,10 +9,10 @@
   "googleReviewsUrl": "https://g.page/r/Ce9yPVkuAydXEAE/review",
   "instagramUrl": "https://www.instagram.com/masseriafrancesca.crispiano/",
   "facebookUrl": "https://www.facebook.com/profile.php?id=61596512617934",
-  "orariTitolo": "Orari di apertura",
+  "orariTitolo": "Orari",
   "orari": [
-    { "giorni": "Lunedì – Venerdì", "fascia": "19:30 – 00:00" },
-    { "giorni": "Sabato – Domenica", "fascia": "12:30 – 15:00 • 19:30 – 00:00" }
+    { "giorni": "Lun – Dom", "fascia": "19:30 – 00:00" },
+    { "giorni": "Sab – Dom (pranzo)", "fascia": "12:30 – 15:00" }
   ],
-  "orariNota": "Aperti dal lunedì alla domenica a cena (19:30 – mezzanotte); sabato e domenica anche a pranzo (12:30 – 15:00)."
+  "orariNota": ""
 }
