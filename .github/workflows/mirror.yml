@@ -11,13 +11,17 @@ jobs:
       - name: Checkout source repo
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          fetch-depth: 1
           persist-credentials: false
 
-      - name: Push to MasseriaFrancescaMenu
+      - name: Push to MasseriaFrancescaMenu (without workflows)
         env:
           MIRROR_TOKEN: ${{ secrets.MIRROR_TOKEN }}
         run: |
-          git remote remove mirror 2>/dev/null || true
+          rm -rf .github/workflows
+          git config user.name "Mirror Bot"
+          git config user.email "mirror@users.noreply.github.com"
+          git add -A
+          git commit -m "Mirror menu" --allow-empty
           git remote add mirror "https://x-access-token:${MIRROR_TOKEN}@github.com/MasseriaFrancesca/MasseriaFrancescaMenu.git"
           git push --force mirror HEAD:refs/heads/main
