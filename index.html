@@ -27,11 +27,12 @@
       --danger-ink: #8a352a;
       --nav-h: 56px;
       --pager-h: 58px;
+      --spotlight-h: 64px;
     }
     * { box-sizing: border-box; }
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: calc(var(--header-h) + var(--nav-h) + var(--pager-h) + 12px);
+      scroll-padding-top: calc(var(--header-h) + var(--nav-h) + var(--pager-h) + var(--spotlight-h) + 12px);
     }
     body {
       margin: 0;
@@ -185,16 +186,21 @@
       box-shadow: 0 4px 10px rgba(39, 56, 46, .16);
     }
     .fixed-spotlight {
+      position: sticky;
+      top: calc(var(--header-h) + var(--nav-h) + var(--pager-h) + var(--spotlight-active-h, 0px));
+      z-index: 22;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
       flex-wrap: wrap;
-      background: linear-gradient(135deg, #fbf4e4 0%, #f4e8ce 100%);
+      background: #f7efe0;
+      opacity: 1;
       border: 1px solid var(--gold);
       border-radius: 14px;
       padding: 12px 16px;
       margin-bottom: 16px;
+      box-shadow: 0 6px 16px rgba(29, 36, 32, .12);
     }
     .fixed-spotlight strong {
       display: block;
@@ -229,7 +235,7 @@
     .page-card {
       border-top: 4px solid var(--gold);
       overflow: visible;
-      scroll-margin-top: calc(var(--header-h) + var(--nav-h) + var(--pager-h) + 14px);
+      scroll-margin-top: calc(var(--header-h) + var(--nav-h) + var(--pager-h) + var(--spotlight-h) + 14px);
     }
     .page-header {
       display: flex;
@@ -1494,6 +1500,7 @@
       const headerEl = document.querySelector("header");
       const navEl = document.querySelector("nav");
       const pagerEl = document.querySelector(".section-pager");
+      const spotlightEl = document.querySelector(".fixed-spotlight");
       if (headerEl) {
         document.documentElement.style.setProperty("--header-h", headerEl.getBoundingClientRect().height + "px");
       }
@@ -1503,6 +1510,9 @@
       if (pagerEl) {
         document.documentElement.style.setProperty("--pager-h", pagerEl.getBoundingClientRect().height + "px");
       }
+      const spotlightH = spotlightEl ? (spotlightEl.getBoundingClientRect().height + 16) : 0;
+      document.documentElement.style.setProperty("--spotlight-h", (spotlightEl ? spotlightEl.getBoundingClientRect().height : 64) + "px");
+      document.documentElement.style.setProperty("--spotlight-active-h", spotlightH + "px");
       updateActiveSubsecHeader();
     }
 
@@ -1512,7 +1522,9 @@
       const headerH = document.querySelector("header")?.getBoundingClientRect().height || 0;
       const navH = document.querySelector("nav")?.getBoundingClientRect().height || 0;
       const pagerH = document.querySelector(".section-pager")?.getBoundingClientRect().height || 0;
-      const stickyTop = headerH + navH + pagerH;
+      const spotlightEl = document.querySelector(".fixed-spotlight");
+      const spotlightH = spotlightEl ? (spotlightEl.getBoundingClientRect().height + 16) : 0;
+      const stickyTop = headerH + navH + pagerH + spotlightH;
 
       let activeIdx = -1;
       headers.forEach((h, i) => {
@@ -1587,7 +1599,9 @@
       const pagerH = pagerEl ? pagerEl.getBoundingClientRect().height : 58;
       const headerEl = document.querySelector("header");
       const headerH = headerEl ? headerEl.getBoundingClientRect().height : 0;
-      const offset = headerH + navH + pagerH + 14;
+      const spotlightEl = document.querySelector(".fixed-spotlight");
+      const spotlightH = spotlightEl ? (spotlightEl.getBoundingClientRect().height + 16) : 0;
+      const offset = headerH + navH + pagerH + spotlightH + 14;
 
       if (!cardEl) {
         window.scrollTo({ top: 0, behavior: "auto" });
@@ -1851,7 +1865,7 @@
 
       app.innerHTML = `
         <div class="zone-tabs">${zoneButtons}</div>
-        <p class="menu-summary">Coperto: 2,00 €</p>
+        <p class="menu-summary">Servizio 2€</p>
         ${pagerHtml}
         ${spotlightHtml}
         ${currentZone.avviso ? `<div class="notice">${currentZone.avviso}</div>` : ""}
