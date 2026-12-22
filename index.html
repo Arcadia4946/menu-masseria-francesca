@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Masseria Francesca — Menù Digitale</title>
   <meta name="description" content="Menù fissi, piatti alla carta e informazioni a Crispiano (TA).">
-  <link rel="icon" href="./logo.jpg?v=40">
+  <link rel="icon" href="./logo.jpg?v=41">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Masseria Francesca — Menù Digitale">
   <meta property="og:description" content="Menù fissi, piatti alla carta e informazioni a Crispiano (TA).">
-  <meta property="og:image" content="https://arcadia4946.github.io/menu-masseria-francesca/logo.jpg?v=40">
+  <meta property="og:image" content="https://arcadia4946.github.io/menu-masseria-francesca/logo.jpg?v=41">
   <meta property="og:url" content="https://arcadia4946.github.io/menu-masseria-francesca/">
   <style>
     :root {
@@ -133,6 +133,9 @@
       margin: 0 0 12px;
     }
     .section-pager {
+      position: sticky;
+      top: var(--nav-h);
+      z-index: 22;
       display: flex;
       gap: 8px;
       overflow-x: auto;
@@ -322,17 +325,6 @@
       font-weight: 400;
       color: var(--ink);
     }
-    .fixed-price-pill {
-      font-family: inherit;
-      background: var(--card);
-      color: var(--ink);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-weight: 400;
-      font-size: 15px;
-      border: 1px solid var(--line);
-      box-shadow: none;
-    }
     .course-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -471,9 +463,9 @@
     }
     .info-hero {
       text-align: center;
-      padding-bottom: 18px;
+      padding-bottom: 10px;
       border-bottom: 1px solid var(--line);
-      margin-bottom: 18px;
+      margin-bottom: 10px;
     }
     .logo-wrap {
       display: inline-flex;
@@ -485,7 +477,7 @@
       background: transparent;
       padding: 0;
       overflow: visible;
-      margin-bottom: 14px;
+      margin-bottom: 8px;
     }
     .logo-wrap img {
       width: 100%;
@@ -501,7 +493,7 @@
       letter-spacing: .06em;
     }
     .info-tagline {
-      margin: 0 0 14px;
+      margin: 0 0 8px;
       font-family: Georgia, "Times New Roman", serif;
       font-style: italic;
       font-size: 17px;
@@ -770,7 +762,7 @@
   </div>
 
   <script>
-    const VERSION = "40";
+    const VERSION = "41";
     const LOGO_URL = `./logo-albero.png?v=${VERSION}`;
     const LOGO_FALLBACK_URL = `./logo.jpg?v=${VERSION}`;
     const MENU_FISSI_FILE = "./data/menu-fissi.json";
@@ -1352,7 +1344,6 @@
                   <div class="fixed-kicker">Menù Degustazione</div>
                   <div class="fixed-menu-title">${toSentenceCaseDish(p.nome)}${isOff ? '<span class="badge-off">Esaurito</span>' : ""}</div>
                 </div>
-                <div class="fixed-price-pill">${formatEur(p.prezzo)} / persona</div>
               </div>
               <div class="course-grid">
                 ${courses.map((c, cIdx) => {
@@ -1369,7 +1360,10 @@
               </div>
               <div class="fixed-menu-footer">
                 <div class="allergens" style="margin-top:0;"><strong>Allergeni:</strong> ${allergensText}</div>
-                ${qtyControl}
+                <div class="controls">
+                  <div class="price">${formatEur(p.prezzo)}</div>
+                  ${qtyControl}
+                </div>
               </div>
             </div>`;
         }
