@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Masseria Francesca — Menu Digitale</title>
   <meta name="description" content="Menu fissi, piatti alla carta e informazioni a Crispiano (TA).">
-  <link rel="icon" href="./img/logo.jpg?v=10">
+  <link rel="icon" href="./img/logo.jpg?v=11">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Masseria Francesca — Menu Digitale">
   <meta property="og:description" content="Menu fissi, piatti alla carta e informazioni a Crispiano (TA).">
-  <meta property="og:image" content="https://arcadia4946.github.io/menu-masseria-francesca/img/logo.jpg?v=10">
+  <meta property="og:image" content="https://arcadia4946.github.io/menu-masseria-francesca/img/logo.jpg?v=11">
   <meta property="og:url" content="https://arcadia4946.github.io/menu-masseria-francesca/">
   <style>
     :root {
@@ -233,6 +233,16 @@
       color: var(--muted);
       font-size: 13.5px;
       line-height: 1.45;
+    }
+    .allergens {
+      margin-top: 5px;
+      color: #5a4830;
+      font-size: 12.5px;
+      line-height: 1.35;
+    }
+    .allergens strong {
+      font-weight: 700;
+      color: var(--forest);
     }
     .price {
       font-weight: 700;
@@ -515,7 +525,7 @@
   </div>
 
   <script>
-    const VERSION = "10";
+    const VERSION = "11";
     const LOGO_URL = `./img/logo.jpg?v=${VERSION}`;
     const PHONE_DISPLAY = "+39 329 384 8270";
     const PHONE_HREF = "tel:+393293848270";
@@ -533,6 +543,7 @@
           nome: "Menu Fisso 1 (in aggiornamento)",
           prezzo: 0,
           descrizione: "Proposta completa in attesa delle portate definitive.",
+          allergeni: "Da verificare con il personale",
           disponibile: true
         },
         {
@@ -540,6 +551,7 @@
           nome: "Menu Fisso 2 (in aggiornamento)",
           prezzo: 0,
           descrizione: "Proposta completa in attesa delle portate definitive.",
+          allergeni: "Da verificare con il personale",
           disponibile: true
         }
       ]
@@ -566,6 +578,17 @@
 
     function formatEur(n) {
       return Number(n || 0).toFixed(2).replace(".", ",") + " €";
+    }
+
+    function formatAllergens(val) {
+      if (Array.isArray(val)) {
+        const clean = val.map(x => String(x || "").trim()).filter(Boolean);
+        return clean.length ? clean.join(", ") : "Chiedere al personale";
+      }
+      if (typeof val === "string" && val.trim()) {
+        return val.trim();
+      }
+      return "Chiedere al personale";
     }
 
     function saveCart() {
@@ -819,12 +842,14 @@
               const k = `${activeZone}:${p.id}`;
               const qty = cart[k]?.qty || 0;
               const isOff = p.disponibile === false;
+              const allergensText = formatAllergens(p.allergeni);
               return `
                 <div class="item ${isOff ? "off" : ""}">
                   ${p.foto ? `<img src="${p.foto}" alt="${p.nome}">` : ""}
                   <div class="meta">
                     <div class="dish-name">${p.nome}${isOff ? '<span class="badge-off">Esaurito</span>' : ""}</div>
                     ${p.descrizione ? `<div class="desc">${p.descrizione}</div>` : ""}
+                    <div class="allergens"><strong>Allergeni:</strong> ${allergensText}</div>
                   </div>
                   <div class="controls">
                     <div class="price">${formatEur(p.prezzo)}</div>
