@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Masseria Francesca — Menù Digitale</title>
   <meta name="description" content="Menù degustazione, piatti alla carta e informazioni a Crispiano (TA).">
-  <link rel="icon" href="./logo-albero.png?v=57">
+  <link rel="icon" href="./logo-albero.png?v=58">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Masseria Francesca — Menù Digitale">
   <meta property="og:description" content="Menù degustazione, piatti alla carta e informazioni a Crispiano (TA).">
-  <meta property="og:image" content="https://arcadia4946.github.io/menu-masseria-francesca/logo-albero.png?v=57">
+  <meta property="og:image" content="https://arcadia4946.github.io/menu-masseria-francesca/logo-albero.png?v=58">
   <meta property="og:url" content="https://arcadia4946.github.io/menu-masseria-francesca/">
   <style>
     :root {
@@ -838,7 +838,7 @@
   </div>
 
   <script>
-    const VERSION = "57";
+    const VERSION = "58";
     const LOGO_URL = `./logo-albero.png?v=${VERSION}`;
     const MENU_FISSI_FILE = "./data/menu-fissi.json";
     const INFO_FILE = "./data/info.json";
@@ -1420,6 +1420,27 @@
       pagerAnimId = requestAnimationFrame(step);
     }
 
+    function scrollToSectionTop() {
+      const navEl = document.querySelector("nav");
+      const pagerEl = document.querySelector(".section-pager");
+      const cardEl = document.querySelector(".page-card");
+      const navH = navEl ? navEl.getBoundingClientRect().height : 56;
+      const pagerH = pagerEl ? pagerEl.getBoundingClientRect().height : 58;
+      const offset = navH + pagerH + 14;
+
+      if (!cardEl) {
+        window.scrollTo({ top: 0, behavior: "auto" });
+        return;
+      }
+
+      const targetY = Math.max(0, window.scrollY + cardEl.getBoundingClientRect().top - offset);
+      const htmlEl = document.documentElement;
+      const prevBehavior = htmlEl.style.scrollBehavior;
+      htmlEl.style.scrollBehavior = "auto";
+      window.scrollTo({ top: targetY, behavior: "auto" });
+      htmlEl.style.scrollBehavior = prevBehavior;
+    }
+
     function openSectionPage(index) {
       const pager = document.querySelector(".section-pager");
       const prevScrollLeft = pager ? pager.scrollLeft : 0;
@@ -1428,6 +1449,7 @@
       const nextPager = document.querySelector(".section-pager");
       if (nextPager) nextPager.scrollLeft = prevScrollLeft;
       centerActiveSectionTab(true);
+      requestAnimationFrame(() => scrollToSectionTop());
     }
 
     function changeQty(zoneKey, item, delta) {
