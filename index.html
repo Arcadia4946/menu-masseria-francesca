@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Masseria Francesca — Menù Digitale</title>
   <meta name="description" content="Menù fissi, piatti alla carta e informazioni a Crispiano (TA).">
-  <link rel="icon" href="./img/logo.jpg?v=34">
+  <link rel="icon" href="./img/logo.jpg?v=35">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Masseria Francesca — Menù Digitale">
   <meta property="og:description" content="Menù fissi, piatti alla carta e informazioni a Crispiano (TA).">
-  <meta property="og:image" content="https://arcadia4946.github.io/menu-masseria-francesca/img/logo.jpg?v=34">
+  <meta property="og:image" content="https://arcadia4946.github.io/menu-masseria-francesca/img/logo.jpg?v=35">
   <meta property="og:url" content="https://arcadia4946.github.io/menu-masseria-francesca/">
   <style>
     :root {
@@ -344,10 +344,9 @@
       padding: 13px 15px;
     }
     .course-row.alt-highlight {
-      background: linear-gradient(180deg, #fffdf7 0%, #f7ebd2 100%);
+      background: var(--card);
       border: 1.5px solid var(--gold);
-      border-left: 5px solid var(--forest);
-      box-shadow: 0 6px 16px rgba(154, 119, 73, .16);
+      border-left: 4px solid var(--forest);
     }
     .course-row.full-span {
       grid-column: 1 / -1;
@@ -396,9 +395,8 @@
       background: var(--gold);
       color: #fff;
       border-color: var(--forest);
-      padding: 4px 12px;
+      padding: 3px 12px;
       font-size: 11.5px;
-      box-shadow: 0 2px 8px rgba(39, 56, 46, .16);
     }
     .fixed-menu-footer {
       display: flex;
@@ -541,9 +539,6 @@
       gap: 8px 16px;
       font-size: 14px;
     }
-    .hours-pill {
-      color: var(--ink);
-    }
     .hours-pill strong {
       color: var(--forest);
       font-weight: 700;
@@ -552,33 +547,39 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 14px 20px;
       flex-wrap: wrap;
       background: linear-gradient(135deg, var(--forest) 0%, #1d2b23 100%);
       color: #f9f6ef;
       border-radius: 14px;
-      padding: 16px 18px;
+      padding: 15px 18px;
       margin-bottom: 14px;
       border: 1px solid var(--gold);
+    }
+    .phone-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
     }
     .phone-label {
       font-size: 11px;
       text-transform: uppercase;
-      letter-spacing: .14em;
+      letter-spacing: .12em;
       color: #e6cf9e;
-      margin-bottom: 4px;
     }
     .phone-number {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: 21px;
+      font-size: 20px;
       font-weight: 700;
       color: #fff;
       text-decoration: none;
+      line-height: 1.2;
     }
     .phone-actions {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
+      margin-left: auto;
     }
     .phone-call-btn {
       background: var(--gold);
@@ -598,20 +599,33 @@
       padding: 10px 15px;
       border-radius: 999px;
     }
-    .info-box-item {
+    .location-card {
       background: var(--paper);
       border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 16px;
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 14px;
     }
-    .info-box-item strong {
+    .location-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .location-head strong {
       display: block;
-      font-size: 12px;
+      font-size: 11.5px;
       text-transform: uppercase;
-      letter-spacing: .08em;
+      letter-spacing: .1em;
       color: var(--gold);
-      margin-bottom: 6px;
+      margin-bottom: 2px;
+    }
+    .location-address {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--forest);
     }
     .social-links {
       display: flex;
@@ -632,7 +646,7 @@
       color: var(--forest);
     }
     .review-cta-wrap {
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
     .social-btn.primary {
       display: block;
@@ -643,11 +657,10 @@
     }
     .map-frame {
       width: 100%;
-      height: 300px;
+      height: 290px;
       border: 1px solid var(--line);
       border-radius: 12px;
       overflow: hidden;
-      margin-top: 8px;
     }
     .map-frame iframe {
       width: 100%;
@@ -656,12 +669,13 @@
     }
     .map-link {
       display: inline-block;
-      margin-top: 10px;
       color: var(--forest);
       font-weight: 700;
+      font-size: 14px;
       text-decoration: none;
       border-bottom: 1px solid var(--gold);
       padding-bottom: 2px;
+      white-space: nowrap;
     }
     .waiter-box h2, .info-box h2 {
       margin: 0 0 10px;
@@ -720,6 +734,7 @@
     }
     @media (max-width: 600px) {
       nav { justify-content: flex-start; }
+      .phone-actions { width: 100%; margin-left: 0; }
       .item:not(.fixed-menu-card) { flex-wrap: wrap; }
       .item:not(.fixed-menu-card) .controls { width: 100%; justify-content: space-between; padding-top: 4px; }
     }
@@ -752,7 +767,7 @@
   </div>
 
   <script>
-    const VERSION = "34";
+    const VERSION = "35";
     const LOGO_URL = `./img/logo.jpg?v=${VERSION}`;
     const MENU_FISSI_FILE = "./data/menu-fissi.json";
     const INFO_FILE = "./data/info.json";
@@ -764,7 +779,7 @@
       telefonoHref: "tel:+393293848270",
       whatsappUrl: "https://wa.me/393293848270?text=Ciao%20Masseria%20Francesca%2C%20vorrei%20informazioni%20per%20prenotare.",
       indirizzo: "Contrada Cigliano, 137/A — 74012 Crispiano (TA)",
-      mapsQuery: "Contrada Cigliano 137/A, Crispiano TA",
+      mapsQuery: "Masseria Francesca, Contrada Cigliano 137/A, Crispiano TA",
       googleReviewsUrl: "https://g.page/r/Ce9yPVkuAydXEAE/review",
       instagramUrl: "https://www.instagram.com/masseriafrancesca.crispiano/",
       facebookUrl: "https://www.facebook.com/profile.php?id=61596512617934",
@@ -783,122 +798,35 @@
     ];
 
     const EXTRA_DRINKS = [
-      {
-        id: "birra-peroni-66",
-        nome: "Birra Peroni 66 cl",
-        descrizione: "Birra chiara in bottiglia",
-        prezzo: 4.50,
-        disponibile: true
-      },
-      {
-        id: "peroni-nastro-azzurro-33",
-        nome: "Peroni Nastro Azzurro 33 cl",
-        descrizione: "Birra premium lager in bottiglia",
-        prezzo: 3.00,
-        disponibile: true
-      }
+      { id: "birra-peroni-66", nome: "Birra Peroni 66 cl", descrizione: "Birra chiara in bottiglia", prezzo: 4.50, disponibile: true },
+      { id: "peroni-nastro-azzurro-33", nome: "Peroni Nastro Azzurro 33 cl", descrizione: "Birra premium lager in bottiglia", prezzo: 3.00, disponibile: true }
     ];
 
     const EXTRA_SPIRITS = [
-      {
-        id: "grappa-std",
-        nome: "Grappa",
-        descrizione: "Grappa bianca o barricata",
-        prezzo: 5.00,
-        disponibile: true,
-        subsezione: "Whiskey, Grappa e Amari"
-      },
-      {
-        id: "whiskey-std",
-        nome: "Whiskey",
-        descrizione: "Servito liscio o con ghiaccio",
-        prezzo: 5.00,
-        disponibile: true,
-        subsezione: "Whiskey, Grappa e Amari"
-      },
-      {
-        id: "amari-std",
-        nome: "Amari",
-        descrizione: "Selezione di amari della casa",
-        prezzo: 3.00,
-        disponibile: true,
-        subsezione: "Whiskey, Grappa e Amari"
-      }
+      { id: "grappa-std", nome: "Grappa", descrizione: "Grappa bianca o barricata", prezzo: 5.00, disponibile: true, subsezione: "Whiskey, Grappa e Amari" },
+      { id: "whiskey-std", nome: "Whiskey", descrizione: "Servito liscio o con ghiaccio", prezzo: 5.00, disponibile: true, subsezione: "Whiskey, Grappa e Amari" },
+      { id: "amari-std", nome: "Amari", descrizione: "Selezione di amari della casa", prezzo: 3.00, disponibile: true, subsezione: "Whiskey, Grappa e Amari" }
     ];
 
     const EXTRA_PRIMI = [
-      {
-        id: "cavatelli-funghi-salsiccia",
-        nome: "Cavatelli funghi e salsiccia",
-        descrizione: "Pasta fresca pugliese con funghi e salsiccia",
-        prezzo: 10.00,
-        disponibile: true
-      },
-      {
-        id: "risotto-alla-pescatora",
-        nome: "Risotto alla pescatora (minimo 2 porzioni)",
-        descrizione: "Preparato al momento con frutti di mare selezionati",
-        prezzo: 18.00,
-        disponibile: true
-      },
-      {
-        id: "lasagna-al-forno-masseria",
-        nome: "Lasagna al forno della masseria",
-        descrizione: "Ricetta tradizionale cotta al forno",
-        prezzo: 12.00,
-        disponibile: true
-      }
+      { id: "cavatelli-funghi-salsiccia", nome: "Cavatelli funghi e salsiccia", descrizione: "Pasta fresca pugliese con funghi e salsiccia", prezzo: 10.00, disponibile: true },
+      { id: "risotto-alla-pescatora", nome: "Risotto alla pescatora (minimo 2 porzioni)", descrizione: "Preparato al momento con frutti di mare selezionati", prezzo: 18.00, disponibile: true },
+      { id: "lasagna-al-forno-masseria", nome: "Lasagna al forno della masseria", descrizione: "Ricetta tradizionale cotta al forno", prezzo: 12.00, disponibile: true }
     ];
 
     const EXTRA_SECONDI = [
-      {
-        id: "cotoletta-patatine-fritte",
-        nome: "Cotoletta e patatine fritte",
-        descrizione: "Servita con contorno di patatine fritte",
-        prezzo: 8.00,
-        disponibile: true
-      },
-      {
-        id: "tartare-gambero-rosa",
-        nome: "Tartare di gambero rosa",
-        descrizione: "Gambero rosa fresco condito a crudo",
-        prezzo: 12.00,
-        disponibile: true
-      }
+      { id: "cotoletta-patatine-fritte", nome: "Cotoletta e patatine fritte", descrizione: "Servita con contorno di patatine fritte", prezzo: 8.00, disponibile: true },
+      { id: "tartare-gambero-rosa", nome: "Tartare di gambero rosa", descrizione: "Gambero rosa fresco condito a crudo", prezzo: 12.00, disponibile: true }
     ];
 
     const EXTRA_CONTORNI = [
-      {
-        id: "insalata-std",
-        nome: "Insalata",
-        descrizione: "Insalata fresca di stagione",
-        prezzo: 4.00,
-        disponibile: true
-      },
-      {
-        id: "patatine-fritte-std",
-        nome: "Patatine fritte",
-        descrizione: "Dorate e croccanti",
-        prezzo: 5.00,
-        disponibile: true
-      }
+      { id: "insalata-std", nome: "Insalata", descrizione: "Insalata fresca di stagione", prezzo: 4.00, disponibile: true },
+      { id: "patatine-fritte-std", nome: "Patatine fritte", descrizione: "Dorate e croccanti", prezzo: 5.00, disponibile: true }
     ];
 
     const EXTRA_DESSERT = [
-      {
-        id: "dolce-della-casa",
-        nome: "Dolce della casa",
-        descrizione: "Preparazione artigianale della masseria",
-        prezzo: 5.00,
-        disponibile: true
-      },
-      {
-        id: "frutta-std",
-        nome: "Frutta",
-        descrizione: "Selezione di frutta fresca di stagione",
-        prezzo: 6.00,
-        disponibile: true
-      }
+      { id: "dolce-della-casa", nome: "Dolce della casa", descrizione: "Preparazione artigianale della masseria", prezzo: 5.00, disponibile: true },
+      { id: "frutta-std", nome: "Frutta", descrizione: "Selezione di frutta fresca di stagione", prezzo: 6.00, disponibile: true }
     ];
 
     let infoData = { ...DEFAULT_INFO };
@@ -949,18 +877,28 @@
         .join("");
     }
 
+    function cleanAlternativeText(text) {
+      return String(text || "")
+        .replace(/\s*\(\s*$/g, "")
+        .replace(/^\s*\)\s*/g, "")
+        .replace(/\(\s*\)/g, "")
+        .replace(/\s{2,}/g, " ")
+        .trim();
+    }
+
     function renderCourseContent(content, highlightAlt = false) {
       const raw = String(content || "").trim();
       if (!raw) return "";
-      const parts = raw.split(/\s*(?:in\s+alternativa(?:\s+a)?|oppure)\s*/i);
+      const parts = raw.split(/\s*(?:\(\s*)?in\s+alternativa(?:\s+a)?\s*:?\s*(?:\)\s*)?|\s*(?:\(\s*)?oppure\s*:?\s*(?:\)\s*)?/i);
       if (parts.length === 1) {
-        return toSentenceCaseDish(raw);
+        return toSentenceCaseDish(cleanAlternativeText(raw));
       }
       const chipClass = highlightAlt ? "alt-chip featured" : "alt-chip";
       const chipLabel = highlightAlt ? "★ In alternativa" : "In alternativa";
       return parts
         .map((part, idx) => {
-          const formatted = toSentenceCaseDish(part);
+          const formatted = toSentenceCaseDish(cleanAlternativeText(part));
+          if (!formatted) return "";
           if (idx === 0) return `<div>${formatted}</div>`;
           return `
             <div class="alt-divider"><span class="${chipClass}">${chipLabel}</span></div>
@@ -1221,7 +1159,13 @@
     function openSectionPage(index) {
       activeSectionIndex = Math.max(0, index);
       render();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      requestAnimationFrame(() => {
+        const pager = document.querySelector(".section-pager");
+        const activeBtn = pager?.querySelectorAll(".sec-page-btn")[activeSectionIndex];
+        if (activeBtn) {
+          activeBtn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+        }
+      });
     }
 
     function changeQty(zoneKey, item, delta) {
@@ -1249,7 +1193,7 @@
       const app = document.getElementById("app");
 
       if (view === "info") {
-        const mapsQuery = encodeURIComponent(infoData.mapsQuery || infoData.indirizzo || DEFAULT_INFO.mapsQuery);
+        const mapsQuery = encodeURIComponent(infoData.mapsQuery || DEFAULT_INFO.mapsQuery);
         const hoursPillsHtml = (infoData.orari || [])
           .map(r => `<span class="hours-pill"><strong>${r.giorni || ""}:</strong> ${r.fascia || ""}</span>`)
           .join("");
@@ -1273,7 +1217,7 @@
             </div>
 
             <div class="phone-card">
-              <div>
+              <div class="phone-meta">
                 <div class="phone-label">Prenotazioni &amp; Informazioni</div>
                 <a class="phone-number" href="${infoData.telefonoHref}">${infoData.telefonoDisplay}</a>
               </div>
@@ -1291,21 +1235,24 @@
               <a class="social-btn primary" href="${infoData.googleReviewsUrl}" target="_blank" rel="noopener">Lascia una recensione</a>
             </div>
 
-            <div class="map-frame">
-              <iframe
-                loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade"
-                src="https://maps.google.com/maps?q=${mapsQuery}&t=&z=15&ie=UTF8&iwloc=&output=embed"
-                title="Mappa Masseria Francesca">
-              </iframe>
-            </div>
-
-            <div class="info-box-item" style="margin-top:14px;margin-bottom:4px;">
-              <strong>Indirizzo</strong>
-              <div>${infoData.indirizzo}</div>
-              <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=${mapsQuery}" target="_blank" rel="noopener">
-                Apri indicazioni su Google Maps
-              </a>
+            <div class="location-card">
+              <div class="location-head">
+                <div>
+                  <strong>Indirizzo</strong>
+                  <div class="location-address">${infoData.indirizzo}</div>
+                </div>
+                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=${mapsQuery}" target="_blank" rel="noopener">
+                  Apri indicazioni su Google Maps
+                </a>
+              </div>
+              <div class="map-frame">
+                <iframe
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  src="https://maps.google.com/maps?q=${mapsQuery}&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                  title="Masseria Francesca">
+                </iframe>
+              </div>
             </div>
           </div>`;
         return;
@@ -1406,7 +1353,7 @@
               <div class="course-grid">
                 ${courses.map((c, cIdx) => {
                   const isLastOdd = courses.length % 2 === 1 && cIdx === courses.length - 1;
-                  const hasAlt = /\s*(?:in\s+alternativa(?:\s+a)?|oppure)\s*/i.test(c.content || "");
+                  const hasAlt = /(?:in\s+alternativa|oppure)/i.test(c.content || "");
                   const isHighlighted = hasAlt && highlightedLabels.has(c.label);
                   return `
                     <div class="course-row ${isHighlighted ? "alt-highlight" : ""} ${isLastOdd ? "full-span" : ""}">
