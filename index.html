@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Masseria Francesca — Menù Digitale</title>
   <meta name="description" content="Menù fissi, piatti alla carta e informazioni a Crispiano (TA).">
-  <link rel="icon" href="./logo.jpg?v=43">
+  <link rel="icon" href="./logo.jpg?v=44">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Masseria Francesca — Menù Digitale">
   <meta property="og:description" content="Menù fissi, piatti alla carta e informazioni a Crispiano (TA).">
-  <meta property="og:image" content="https://arcadia4946.github.io/menu-masseria-francesca/logo.jpg?v=43">
+  <meta property="og:image" content="https://arcadia4946.github.io/menu-masseria-francesca/logo.jpg?v=44">
   <meta property="og:url" content="https://arcadia4946.github.io/menu-masseria-francesca/">
   <style>
     :root {
@@ -348,12 +348,12 @@
       grid-column: 1 / -1;
     }
     .course-label {
-      font-family: inherit;
-      font-size: 15px;
-      font-weight: 400;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 18px;
+      font-weight: 600;
       letter-spacing: normal;
       text-transform: none;
-      color: var(--ink);
+      color: var(--forest);
       margin-bottom: 6px;
     }
     .course-text {
@@ -462,15 +462,40 @@
     }
     .info-hero {
       text-align: center;
-      padding-bottom: 14px;
+      padding-bottom: 10px;
       border-bottom: 1px solid var(--line);
-      margin-bottom: 14px;
+      margin-bottom: 10px;
+    }
+    .logo-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: min(260px, 100%);
+      aspect-ratio: 1 / 1;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      overflow: visible;
+      margin-bottom: 8px;
+    }
+    .logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: none;
+    }
+    .logo-fallback {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--forest);
+      letter-spacing: .06em;
     }
     .info-tagline {
-      margin: 0 0 10px;
+      margin: 0 0 8px;
       font-family: Georgia, "Times New Roman", serif;
       font-style: italic;
-      font-size: 18px;
+      font-size: 17px;
       color: var(--gold);
       letter-spacing: .03em;
     }
@@ -736,7 +761,9 @@
   </div>
 
   <script>
-    const VERSION = "43";
+    const VERSION = "44";
+    const LOGO_URL = `./logo-albero.png?v=${VERSION}`;
+    const LOGO_FALLBACK_URL = `./logo.jpg?v=${VERSION}`;
     const MENU_FISSI_FILE = "./data/menu-fissi.json";
     const INFO_FILE = "./data/info.json";
 
@@ -802,7 +829,6 @@
     let zones = {};
     let activeZone = "ristorante";
     let activeSectionIndex = 0;
-    let pagerScrollLeft = 0;
     let view = "info";
     let cart = JSON.parse(localStorage.getItem("mf_cart_v1") || "{}");
 
@@ -877,8 +903,8 @@
 
     function getFixedMenuAltLabels(menuName) {
       const name = String(menuName || "").toLowerCase();
-      if (name.includes("mare")) return new Set(["Secondo piatto"]);
-      if (name.includes("terra")) return new Set(["Primo piatto", "Secondo piatto"]);
+      if (name.includes("mare")) return new Set(["Secondi piatti"]);
+      if (name.includes("terra")) return new Set(["Primi piatti", "Secondi piatti"]);
       return new Set();
     }
 
@@ -934,10 +960,10 @@
       const text = String(desc || "").trim();
       if (!text) return [];
       const labels = [
-        { re: /antipasto\s*:\s*/i, label: "Antipasto" },
-        { re: /primo(?:\s+piatto)?\s*:\s*/i, label: "Primo piatto" },
-        { re: /secondo(?:\s+piatto)?\s*:\s*/i, label: "Secondo piatto" },
-        { re: /dolce\s*:\s*/i, label: "Dolce" },
+        { re: /antipasto\s*:\s*/i, label: "Antipasti" },
+        { re: /primo(?:\s+piatto)?\s*:\s*/i, label: "Primi piatti" },
+        { re: /secondo(?:\s+piatto)?\s*:\s*/i, label: "Secondi piatti" },
+        { re: /dolce\s*:\s*/i, label: "Dolci" },
         { re: /bevande(?:\s+incluse)?\s*:\s*/i, label: "Bevande incluse" }
       ];
       const hits = [];
@@ -1124,13 +1150,21 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
+    function centerActiveSectionTab(smooth = true) {
+      const activeBtn = document.querySelector(".section-pager .sec-page-btn.active");
+      if (activeBtn) {
+        activeBtn.scrollIntoView({
+          behavior: smooth ? "smooth" : "auto",
+          inline: "center",
+          block: "nearest"
+        });
+      }
+    }
+
     function openSectionPage(index) {
-      const prevPager = document.querySelector(".section-pager");
-      if (prevPager) pagerScrollLeft = prevPager.scrollLeft;
       activeSectionIndex = Math.max(0, index);
       render();
-      const nextPager = document.querySelector(".section-pager");
-      if (nextPager) nextPager.scrollLeft = pagerScrollLeft;
+      centerActiveSectionTab(true);
     }
 
     function changeQty(zoneKey, item, delta) {
@@ -1166,6 +1200,13 @@
         app.innerHTML = `
           <div class="card info-box">
             <div class="info-hero">
+              <div class="logo-wrap">
+                <img
+                  src="${LOGO_URL}"
+                  alt="Logo albero Masseria Francesca"
+                  onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${LOGO_FALLBACK_URL}';this.style.objectFit='cover';}else{this.style.display='none';this.nextElementSibling.style.display='block';}">
+                <span class="logo-fallback" style="display:none;">MF</span>
+              </div>
               <p class="info-tagline">${infoData.tagline}</p>
               <div class="info-story">
                 <p>${infoData.descrizione}</p>
@@ -1240,7 +1281,7 @@
 
       const zoneButtons = SOURCES
         .filter(s => zones[s.key]?.attiva)
-        .map(s => `<button class="zone-btn ${activeZone === s.key ? "active" : ""}" onclick="activeZone='${s.key}';activeSectionIndex=0;pagerScrollLeft=0;render();">${zones[s.key].titolo}</button>`)
+        .map(s => `<button class="zone-btn ${activeZone === s.key ? "active" : ""}" onclick="activeZone='${s.key}';activeSectionIndex=0;render();centerActiveSectionTab(false);">${zones[s.key].titolo}</button>`)
         .join("");
 
       const currentZone = zones[activeZone];
