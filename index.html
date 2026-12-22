@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Masseria Francesca — Menù Digitale</title>
   <meta name="description" content="Menù fissi, piatti alla carta e informazioni a Crispiano (TA).">
-  <link rel="icon" href="./img/logo.jpg?v=17">
+  <link rel="icon" href="./img/logo.jpg?v=20">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Masseria Francesca — Menù Digitale">
   <meta property="og:description" content="Menù fissi, piatti alla carta e informazioni a Crispiano (TA).">
-  <meta property="og:image" content="https://arcadia4946.github.io/menu-masseria-francesca/img/logo.jpg?v=17">
+  <meta property="og:image" content="https://arcadia4946.github.io/menu-masseria-francesca/img/logo.jpg?v=20">
   <meta property="og:url" content="https://arcadia4946.github.io/menu-masseria-francesca/">
   <style>
     :root {
@@ -137,7 +137,7 @@
       gap: 8px;
       overflow-x: auto;
       padding: 10px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       background: var(--paper);
       border: 1px solid var(--line);
       border-radius: 14px;
@@ -157,11 +157,48 @@
       cursor: pointer;
       transition: .15s ease;
     }
+    .sec-page-btn.fixed-tab {
+      border-color: var(--gold);
+      background: #fbf4e4;
+      color: #5c4321;
+    }
     .sec-page-btn.active {
       background: var(--forest);
       color: #fff;
       border-color: var(--forest);
       box-shadow: 0 4px 10px rgba(39, 56, 46, .16);
+    }
+    .fixed-spotlight {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: linear-gradient(135deg, #fbf4e4 0%, #f4e8ce 100%);
+      border: 1px solid var(--gold);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+    }
+    .fixed-spotlight strong {
+      display: block;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 15px;
+      color: var(--forest);
+    }
+    .fixed-spotlight span {
+      font-size: 13px;
+      color: #5d4a30;
+    }
+    .fixed-spotlight-btn {
+      background: var(--gold);
+      color: #fff;
+      border: 0;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
     }
     .card {
       background: var(--card);
@@ -180,13 +217,13 @@
       align-items: baseline;
       gap: 12px;
       padding-bottom: 12px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       border-bottom: 1px solid var(--line);
     }
     .sec-title {
       margin: 0;
       font-family: Georgia, "Times New Roman", serif;
-      font-size: 22px;
+      font-size: 23px;
       font-weight: 600;
       color: var(--forest);
     }
@@ -236,77 +273,98 @@
     .fixed-menu-card {
       flex-direction: column;
       align-items: stretch;
-      background: linear-gradient(180deg, #fffdf9 0%, var(--paper) 100%);
-      border: 1px solid var(--gold-soft);
-      border-left: 4px solid var(--gold);
-      border-radius: 14px;
-      padding: 18px;
-      margin: 12px 0;
-      border-bottom: 1px solid var(--gold-soft) !important;
+      background: linear-gradient(180deg, #fffefa 0%, #f8f3e8 100%);
+      border: 1.5px solid var(--gold);
+      border-top: 5px solid var(--forest);
+      border-radius: 16px;
+      padding: 20px;
+      margin: 14px 0;
+      border-bottom: 1.5px solid var(--gold) !important;
+      box-shadow: 0 10px 26px rgba(39, 56, 46, .08);
+    }
+    .fixed-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 4px;
     }
     .fixed-menu-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      padding-bottom: 12px;
-      margin-bottom: 12px;
-      border-bottom: 1px solid var(--line);
+      gap: 14px;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--gold-soft);
       flex-wrap: wrap;
     }
     .fixed-menu-title {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: 20px;
+      font-size: 22px;
       font-weight: 700;
       color: var(--forest);
     }
     .fixed-price-pill {
       background: var(--forest);
       color: #f9f6ef;
-      padding: 6px 14px;
+      padding: 8px 16px;
       border-radius: 999px;
       font-weight: 700;
-      font-size: 16px;
-      border: 1px solid var(--gold);
+      font-size: 17px;
+      border: 1.5px solid var(--gold);
+      box-shadow: 0 4px 12px rgba(39, 56, 46, .16);
     }
     .course-grid {
       display: grid;
-      gap: 10px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
     }
     .course-row {
       background: var(--card);
       border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 10px 12px;
+      border-left: 3px solid var(--gold);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .course-row.full-span {
+      grid-column: 1 / -1;
+      background: #fbf8f1;
     }
     .course-label {
       font-size: 11px;
       font-weight: 800;
       letter-spacing: .1em;
       text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 3px;
+      color: var(--forest);
+      margin-bottom: 4px;
     }
     .course-text {
-      font-size: 13.8px;
-      line-height: 1.5;
+      font-size: 14px;
+      line-height: 1.55;
       color: var(--ink);
     }
     .fixed-menu-footer {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
       flex-wrap: wrap;
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px dashed var(--line);
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--gold-soft);
     }
     .allergens {
       margin-top: 6px;
       color: #5a4830;
       font-size: 12.5px;
       line-height: 1.35;
+      background: #fbf7ef;
+      border: 1px solid #eadec6;
+      border-radius: 8px;
+      padding: 5px 9px;
+      display: inline-block;
     }
     .allergens strong {
       font-weight: 700;
@@ -564,6 +622,9 @@
       margin-top: 14px;
     }
     .muted { color: var(--muted); font-size: 13.5px; }
+    @media (max-width: 680px) {
+      .course-grid { grid-template-columns: 1fr; }
+    }
     @media (max-width: 600px) {
       nav { justify-content: flex-start; }
       .item:not(.fixed-menu-card) { flex-wrap: wrap; }
@@ -598,7 +659,7 @@
   </div>
 
   <script>
-    const VERSION = "17";
+    const VERSION = "20";
     const LOGO_URL = `./img/logo.jpg?v=${VERSION}`;
     const MENU_FISSI_FILE = "./data/menu-fissi.json";
     const PHONE_DISPLAY = "+39 329 384 8270";
@@ -638,15 +699,21 @@
       return Number(n || 0).toFixed(2).replace(".", ",") + " €";
     }
 
-    function formatAllergens(val) {
+    function formatAllergens(item, sectionName) {
+      const val = item?.allergeni;
       if (Array.isArray(val)) {
         const clean = val.map(x => String(x || "").trim()).filter(Boolean);
-        return clean.length ? clean.join(", ") : "Chiedere al personale";
-      }
-      if (typeof val === "string" && val.trim()) {
+        if (clean.length) return clean.join(", ");
+      } else if (typeof val === "string" && val.trim()) {
         return val.trim();
       }
-      return "Chiedere al personale";
+
+      const hay = `${sectionName || ""} ${item?.nome || ""} ${item?.descrizione || ""}`.toLowerCase();
+      const isDrink = /\b(bevande|bibite|acqua|vino|birra|caff[eè]|amaro|liquore|cocktail|drink|succhi|t[eè])\b/.test(hay);
+      if (isDrink) {
+        return "Nessun allergene noto (salvo solfiti se indicato) — verificare in sala";
+      }
+      return "Da verificare con il personale";
     }
 
     function parseFixedMenuCourses(desc) {
@@ -712,7 +779,7 @@
       if (!z) return [];
       const raw = Array.isArray(z.sezioni) ? z.sezioni : [];
       const filtered = raw.filter(s => slugify(s.nome) !== "sec-coperto");
-      const hasMenuFissiInZone = filtered.some(s => slugify(s.nome) === slugify("Menu fissi"));
+      const hasMenuFissiInZone = filtered.some(s => slugify(s.nome) === "sec-menu-fissi");
       if (hasMenuFissiInZone) return [...filtered];
 
       const fixedSections = fixedMenusData?.attiva && Array.isArray(fixedMenusData.sezioni)
@@ -902,25 +969,40 @@
 
       if (activeSectionIndex >= sections.length) activeSectionIndex = 0;
       const sec = sections[activeSectionIndex];
-      const isFixedMenuPage = slugify(sec.nome) === slugify("Menu fissi");
+      const fixedIdx = sections.findIndex(s => slugify(s.nome) === "sec-menu-fissi");
+      const isFixedMenuPage = slugify(sec.nome) === "sec-menu-fissi";
       const dishes = sec.piatti || [];
 
       const pagerHtml = `
         <div class="section-pager" role="navigation" aria-label="Pagine del menù">
-          ${sections.map((s, idx) => `
-            <button
-              type="button"
-              class="sec-page-btn ${idx === activeSectionIndex ? "active" : ""}"
-              onclick="openSectionPage(${idx})"
-            >${s.nome}</button>
-          `).join("")}
+          ${sections.map((s, idx) => {
+            const isFixed = slugify(s.nome) === "sec-menu-fissi";
+            return `
+              <button
+                type="button"
+                class="sec-page-btn ${isFixed ? "fixed-tab" : ""} ${idx === activeSectionIndex ? "active" : ""}"
+                onclick="openSectionPage(${idx})"
+              >${s.nome}</button>
+            `;
+          }).join("")}
         </div>`;
+
+      const spotlightHtml = (!isFixedMenuPage && fixedIdx !== -1)
+        ? `
+          <div class="fixed-spotlight">
+            <div>
+              <strong>Menù Fissi di Mare e Terra</strong>
+              <span>Percorsi completi con bevande incluse (35 € / 45 € a persona)</span>
+            </div>
+            <button type="button" class="fixed-spotlight-btn" onclick="openSectionPage(${fixedIdx})">Scopri i menù</button>
+          </div>`
+        : "";
 
       const dishesHtml = dishes.map(p => {
         const k = `${activeZone}:${p.id}`;
         const qty = cart[k]?.qty || 0;
         const isOff = p.disponibile === false;
-        const allergensText = formatAllergens(p.allergeni);
+        const allergensText = formatAllergens(p, sec.nome);
         const qtyControl = `
           <div class="qty">
             <button onclick='changeQty("${activeZone}", ${JSON.stringify(p).replace(/'/g, "&#39;")}, -1)' ${isOff ? "disabled" : ""}>−</button>
@@ -933,16 +1015,22 @@
           return `
             <div class="item fixed-menu-card ${isOff ? "off" : ""}">
               <div class="fixed-menu-top">
-                <div class="fixed-menu-title">${p.nome}${isOff ? '<span class="badge-off">Esaurito</span>' : ""}</div>
+                <div>
+                  <div class="fixed-kicker">Menù Degustazione</div>
+                  <div class="fixed-menu-title">${p.nome}${isOff ? '<span class="badge-off">Esaurito</span>' : ""}</div>
+                </div>
                 <div class="fixed-price-pill">${formatEur(p.prezzo)} / persona</div>
               </div>
               <div class="course-grid">
-                ${courses.map(c => `
-                  <div class="course-row">
-                    <div class="course-label">${c.label}</div>
-                    <div class="course-text">${c.content}</div>
-                  </div>
-                `).join("")}
+                ${courses.map((c, cIdx) => {
+                  const isLastOdd = courses.length % 2 === 1 && cIdx === courses.length - 1;
+                  return `
+                    <div class="course-row ${isLastOdd ? "full-span" : ""}">
+                      <div class="course-label">${c.label}</div>
+                      <div class="course-text">${c.content}</div>
+                    </div>
+                  `;
+                }).join("")}
               </div>
               <div class="fixed-menu-footer">
                 <div class="allergens" style="margin-top:0;"><strong>Allergeni:</strong> ${allergensText}</div>
@@ -970,6 +1058,7 @@
         <div class="zone-tabs">${zoneButtons}</div>
         <p class="menu-summary">Coperto: 2,00 €</p>
         ${pagerHtml}
+        ${spotlightHtml}
         ${currentZone.avviso ? `<div class="notice">${currentZone.avviso}</div>` : ""}
         <section class="card page-card">
           <div class="page-header">
