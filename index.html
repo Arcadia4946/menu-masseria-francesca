@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Masseria Francesca — Menù Digitale</title>
-  <meta name="description" content="Menù degustazione, piatti alla carta e informazioni a Crispiano (TA).">
-  <link rel="icon" href="./logo-albero.png?v=52">
+  <meta name="description" content="Menù fissi, piatti alla carta e informazioni a Crispiano (TA).">
+  <link rel="icon" href="./img/logo.jpg?v=22">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Masseria Francesca — Menù Digitale">
-  <meta property="og:description" content="Menù degustazione, piatti alla carta e informazioni a Crispiano (TA).">
-  <meta property="og:image" content="https://arcadia4946.github.io/menu-masseria-francesca/logo-albero.png?v=52">
+  <meta property="og:description" content="Menù fissi, piatti alla carta e informazioni a Crispiano (TA).">
+  <meta property="og:image" content="https://arcadia4946.github.io/menu-masseria-francesca/img/logo.jpg?v=22">
   <meta property="og:url" content="https://arcadia4946.github.io/menu-masseria-francesca/">
   <style>
     :root {
@@ -25,13 +25,9 @@
       --danger-bg: #f8ece9;
       --danger-ink: #8a352a;
       --nav-h: 56px;
-      --pager-h: 58px;
     }
     * { box-sizing: border-box; }
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: calc(var(--nav-h) + var(--pager-h) + 12px);
-    }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -133,26 +129,23 @@
     .menu-summary {
       text-align: center;
       color: var(--muted);
-      font-size: 14.5px;
+      font-size: 13.5px;
       margin: 0 0 12px;
     }
     .section-pager {
       position: sticky;
       top: var(--nav-h);
-      z-index: 25;
+      z-index: 22;
       display: flex;
       gap: 8px;
       overflow-x: auto;
       padding: 10px;
       margin-bottom: 16px;
-      background: rgba(251, 249, 245, .96);
-      backdrop-filter: blur(8px);
+      background: var(--paper);
       border: 1px solid var(--line);
       border-radius: 14px;
-      box-shadow: 0 6px 18px rgba(29, 36, 32, .10);
+      box-shadow: 0 6px 18px rgba(29, 36, 32, .08);
       scrollbar-width: none;
-      -webkit-overflow-scrolling: touch;
-      scroll-behavior: auto;
     }
     .section-pager::-webkit-scrollbar { display: none; }
     .sec-page-btn {
@@ -163,9 +156,9 @@
       padding: 8px 14px;
       border-radius: 999px;
       font-weight: 700;
-      font-size: 13.5px;
+      font-size: 13px;
       cursor: pointer;
-      transition: background-color .2s ease, color .2s ease, border-color .2s ease, box-shadow .2s ease;
+      transition: .15s ease;
     }
     .sec-page-btn.fixed-tab {
       border-color: var(--gold);
@@ -193,13 +186,11 @@
     .fixed-spotlight strong {
       display: block;
       font-family: Georgia, "Times New Roman", serif;
-      font-size: 16px;
+      font-size: 15px;
       color: var(--forest);
     }
     .fixed-spotlight span {
-      display: block;
-      margin-top: 2px;
-      font-size: 13.5px;
+      font-size: 13px;
       color: #5d4a30;
     }
     .fixed-spotlight-btn {
@@ -209,7 +200,7 @@
       padding: 8px 14px;
       border-radius: 999px;
       font-weight: 700;
-      font-size: 13.5px;
+      font-size: 13px;
       cursor: pointer;
     }
     .card {
@@ -222,7 +213,6 @@
     }
     .page-card {
       border-top: 4px solid var(--gold);
-      scroll-margin-top: calc(var(--nav-h) + var(--pager-h) + 14px);
     }
     .page-header {
       display: flex;
@@ -236,35 +226,23 @@
     .sec-title {
       margin: 0;
       font-family: Georgia, "Times New Roman", serif;
-      font-size: 25px;
+      font-size: 23px;
       font-weight: 600;
-      color: var(--forest);
-    }
-    .subsec-header {
-      position: static;
-      margin: 22px 0 6px;
-      padding: 8px 12px;
-      border-left: 4px solid var(--gold);
-      background: #fbf7ef;
-      border-radius: 8px;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 18px;
-      font-weight: 700;
       color: var(--forest);
     }
     .item {
       display: flex;
       justify-content: space-between;
       gap: 14px;
-      padding: 16px 0;
+      padding: 14px 0;
       border-bottom: 1px dashed var(--line);
       align-items: center;
     }
     .item:last-child { border-bottom: 0; }
     .item.off { opacity: .52; }
     .item img {
-      width: 82px;
-      height: 82px;
+      width: 74px;
+      height: 74px;
       object-fit: cover;
       border-radius: 10px;
       border: 1px solid var(--line);
@@ -273,8 +251,7 @@
     .meta { flex: 1; min-width: 0; }
     .dish-name {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: 19.5px;
-      line-height: 1.25;
+      font-size: 16.5px;
       font-weight: 600;
       color: var(--ink);
     }
@@ -284,118 +261,92 @@
       padding: 2px 8px;
       border-radius: 999px;
       font-family: system-ui, sans-serif;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       background: var(--danger-bg);
       color: var(--danger-ink);
       vertical-align: middle;
     }
     .desc {
-      margin-top: 6px;
+      margin-top: 5px;
       color: var(--muted);
-      font-size: 15px;
-      line-height: 1.58;
+      font-size: 13.5px;
+      line-height: 1.5;
     }
     .fixed-menu-card {
       flex-direction: column;
       align-items: stretch;
-      background: linear-gradient(180deg, #fcfaf5 0%, var(--card) 22%);
-      border: 1px solid var(--gold-soft);
-      border-radius: 18px;
-      padding: 24px 22px;
-      margin: 16px 0;
-      border-bottom: 1px solid var(--gold-soft) !important;
-      box-shadow: 0 6px 20px rgba(29, 36, 32, .04);
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      font-weight: 400;
-      color: var(--ink);
+      background: linear-gradient(180deg, #fffefa 0%, #f8f3e8 100%);
+      border: 1.5px solid var(--gold);
+      border-top: 5px solid var(--forest);
+      border-radius: 16px;
+      padding: 20px;
+      margin: 14px 0;
+      border-bottom: 1.5px solid var(--gold) !important;
+      box-shadow: 0 10px 26px rgba(39, 56, 46, .08);
+    }
+    .fixed-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 4px;
     }
     .fixed-menu-top {
       display: flex;
-      justify-content: center;
+      justify-content: space-between;
       align-items: center;
-      text-align: center;
-      padding-bottom: 16px;
-      margin-bottom: 4px;
+      gap: 14px;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
       border-bottom: 1px solid var(--gold-soft);
+      flex-wrap: wrap;
     }
     .fixed-menu-title {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
       font-family: Georgia, "Times New Roman", serif;
-      font-size: 24px;
-      font-weight: 600;
-      font-style: italic;
-      letter-spacing: .03em;
+      font-size: 22px;
+      font-weight: 700;
       color: var(--forest);
     }
-    .fixed-menu-title::before,
-    .fixed-menu-title::after {
-      content: "";
-      width: 34px;
-      height: 1px;
-      background: var(--gold);
-      opacity: .65;
+    .fixed-price-pill {
+      background: var(--forest);
+      color: #f9f6ef;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 17px;
+      border: 1.5px solid var(--gold);
+      box-shadow: 0 4px 12px rgba(39, 56, 46, .16);
     }
-    .course-flow {
-      display: flex;
-      flex-direction: column;
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
     }
     .course-row {
-      padding: 15px 4px;
-      border-bottom: 1px dashed var(--line);
-      font-weight: 400;
-      color: var(--ink);
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--gold);
+      border-radius: 12px;
+      padding: 12px 14px;
     }
-    .course-row:last-child {
-      border-bottom: 0;
+    .course-row.full-span {
+      grid-column: 1 / -1;
+      background: #fbf8f1;
     }
     .course-label {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 18px;
-      font-weight: 600;
-      letter-spacing: normal;
-      text-transform: none;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
       color: var(--forest);
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
     .course-text {
-      font-family: inherit;
-      font-size: 15.5px;
-      font-weight: 400;
-      line-height: 1.65;
+      font-size: 14px;
+      line-height: 1.55;
       color: var(--ink);
-    }
-    .alt-divider {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin: 10px 0;
-    }
-    .alt-divider::before,
-    .alt-divider::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: var(--gold-soft);
-    }
-    .alt-chip,
-    .alt-chip.featured {
-      display: inline-block;
-      padding: 2px 11px;
-      border-radius: 999px;
-      background: #fbf8f1;
-      color: var(--gold);
-      border: 1px solid var(--gold);
-      font-family: Georgia, "Times New Roman", serif;
-      font-style: italic;
-      font-size: 13px;
-      font-weight: 400;
-      letter-spacing: normal;
-      text-transform: none;
-      white-space: nowrap;
     }
     .fixed-menu-footer {
       display: flex;
@@ -403,28 +354,28 @@
       align-items: center;
       gap: 14px;
       flex-wrap: wrap;
-      margin-top: 12px;
-      padding-top: 16px;
+      margin-top: 16px;
+      padding-top: 14px;
       border-top: 1px solid var(--gold-soft);
     }
     .allergens {
-      margin-top: 8px;
-      color: #6b4b23;
-      font-size: 14px;
-      line-height: 1.42;
-      background: #fbf5e8;
-      border: 1px solid #e4cfa8;
+      margin-top: 6px;
+      color: #5a4830;
+      font-size: 12.5px;
+      line-height: 1.35;
+      background: #fbf7ef;
+      border: 1px solid #eadec6;
       border-radius: 8px;
-      padding: 6px 11px;
+      padding: 5px 9px;
       display: inline-block;
     }
     .allergens strong {
-      font-weight: 600;
-      color: #6b4b23;
+      font-weight: 700;
+      color: var(--forest);
     }
     .price {
       font-weight: 700;
-      font-size: 17.5px;
+      font-size: 15px;
       color: var(--forest);
       white-space: nowrap;
     }
@@ -444,18 +395,18 @@
       padding: 2px 6px;
     }
     .qty button {
-      width: 30px;
-      height: 30px;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
       border: 0;
       background: var(--forest);
       color: #fff;
       font-weight: 700;
-      font-size: 16px;
+      font-size: 15px;
       cursor: pointer;
     }
     .qty button:disabled { background: #c5cac6; cursor: not-allowed; }
-    .qty span { min-width: 20px; text-align: center; font-weight: 700; font-size: 15px; }
+    .qty span { min-width: 18px; text-align: center; font-weight: 700; font-size: 14px; }
     .notice {
       background: #fbf5e6;
       border: 1px solid #ead8b3;
@@ -463,94 +414,55 @@
       padding: 12px 14px;
       border-radius: 10px;
       margin-bottom: 16px;
-      font-size: 14.5px;
+      font-size: 14px;
       color: #4f3d23;
     }
     .info-hero {
       text-align: center;
-      padding-bottom: 14px;
+      padding-bottom: 18px;
       border-bottom: 1px solid var(--line);
-      margin-bottom: 14px;
+      margin-bottom: 18px;
     }
     .logo-wrap {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: min(216px, 100%);
-      height: auto;
-      border: 0;
-      background: transparent;
-      padding: 0;
-      overflow: visible;
-      margin-bottom: 6px;
+      width: min(260px, 100%);
+      aspect-ratio: 1 / 1;
+      border-radius: 18px;
+      border: 2px solid var(--gold);
+      background: var(--paper);
+      overflow: hidden;
+      margin-bottom: 14px;
     }
     .logo-wrap img {
       width: 100%;
-      height: auto;
-      max-height: 216px;
-      object-fit: contain;
-      filter: none;
+      height: 100%;
+      object-fit: cover;
     }
     .logo-fallback {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: 38px;
+      font-size: 36px;
       font-weight: 700;
       color: var(--forest);
       letter-spacing: .06em;
     }
-    .info-tagline {
-      margin: 0 0 8px;
-      font-family: Georgia, "Times New Roman", serif;
-      font-style: italic;
-      font-size: 17px;
-      color: var(--gold);
-      letter-spacing: .03em;
-    }
     .info-story {
       max-width: 660px;
       margin: 0 auto;
-      text-align: center;
+      text-align: left;
       color: var(--muted);
-      font-size: 15.5px;
-      line-height: 1.7;
+      font-size: 14.5px;
+      line-height: 1.62;
     }
-    .info-story p { margin: 0; }
-    .hours-card {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 8px;
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 14px 16px;
-      margin-bottom: 14px;
-    }
-    .hours-title {
-      font-size: 11.5px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: .12em;
-      color: var(--gold);
-    }
-    .hours-list {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px 18px;
-      font-size: 14px;
-    }
-    .hours-pill strong {
-      color: var(--forest);
-      font-weight: 700;
-    }
+    .info-story p { margin: 0 0 10px; }
+    .info-story p:last-child { margin-bottom: 0; }
     .phone-card {
       display: flex;
-      flex-direction: column;
       align-items: center;
-      text-align: center;
-      gap: 12px;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
       background: linear-gradient(135deg, var(--forest) 0%, #1d2b23 100%);
       color: #f9f6ef;
       border-radius: 14px;
@@ -558,31 +470,24 @@
       margin-bottom: 14px;
       border: 1px solid var(--gold);
     }
-    .phone-meta {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-    }
     .phone-label {
       font-size: 11px;
       text-transform: uppercase;
-      letter-spacing: .12em;
+      letter-spacing: .14em;
       color: #e6cf9e;
+      margin-bottom: 4px;
     }
     .phone-number {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: 20px;
+      font-size: 21px;
       font-weight: 700;
       color: #fff;
       text-decoration: none;
-      line-height: 1.2;
     }
     .phone-actions {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
-      justify-content: center;
     }
     .phone-call-btn {
       background: var(--gold);
@@ -590,52 +495,33 @@
       text-decoration: none;
       font-weight: 700;
       font-size: 13.5px;
-      padding: 10px 16px;
+      padding: 10px 15px;
       border-radius: 999px;
     }
-    .phone-wa-btn {
-      background: #25d366;
-      color: #102016;
-      text-decoration: none;
+    .phone-copy-btn {
+      background: rgba(255, 255, 255, .14);
+      color: #fff;
+      border: 1px solid rgba(230, 207, 158, .55);
       font-weight: 700;
       font-size: 13.5px;
-      padding: 10px 16px;
+      padding: 10px 14px;
       border-radius: 999px;
+      cursor: pointer;
     }
-    .location-card {
-      display: grid;
-      gap: 12px;
-      background: linear-gradient(180deg, #fcfaf5 0%, var(--paper) 100%);
+    .info-box-item {
+      background: var(--paper);
       border: 1px solid var(--line);
-      border-radius: 16px;
+      border-radius: 12px;
       padding: 16px;
-      margin-top: 14px;
+      margin-bottom: 16px;
     }
-    .location-head {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      align-items: center;
-      gap: 12px 16px;
-    }
-    .location-badge {
-      display: inline-block;
-      font-size: 10.5px;
-      font-weight: 800;
+    .info-box-item strong {
+      display: block;
+      font-size: 12px;
       text-transform: uppercase;
-      letter-spacing: .12em;
+      letter-spacing: .08em;
       color: var(--gold);
-      background: #fbf3e2;
-      border: 1px solid #e6d3ae;
-      border-radius: 999px;
-      padding: 3px 10px;
       margin-bottom: 6px;
-    }
-    .location-address {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 16px;
-      font-weight: 600;
-      color: var(--forest);
-      line-height: 1.35;
     }
     .social-links {
       display: flex;
@@ -656,7 +542,7 @@
       color: var(--forest);
     }
     .review-cta-wrap {
-      margin-bottom: 14px;
+      margin-bottom: 18px;
     }
     .social-btn.primary {
       display: block;
@@ -667,31 +553,25 @@
     }
     .map-frame {
       width: 100%;
-      height: 260px;
-      border: 1px solid var(--gold-soft);
-      border-radius: 14px;
+      height: 300px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
       overflow: hidden;
-      box-shadow: 0 6px 16px rgba(29, 36, 32, .06);
+      margin-top: 8px;
     }
     .map-frame iframe {
       width: 100%;
       height: 100%;
       border: 0;
-      display: block;
     }
     .map-link {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--card);
+      display: inline-block;
+      margin-top: 10px;
       color: var(--forest);
-      border: 1px solid var(--gold);
-      border-radius: 999px;
-      padding: 9px 14px;
       font-weight: 700;
-      font-size: 13px;
       text-decoration: none;
-      white-space: nowrap;
+      border-bottom: 1px solid var(--gold);
+      padding-bottom: 2px;
     }
     .waiter-box h2, .info-box h2 {
       margin: 0 0 10px;
@@ -744,24 +624,392 @@
       cursor: pointer;
       margin-top: 14px;
     }
-    .muted { color: var(--muted); font-size: 14px; }
+    .muted { color: var(--muted); font-size: 13.5px; }
+    @media (max-width: 680px) {
+      .course-grid { grid-template-columns: 1fr; }
+    }
     @media (max-width: 600px) {
-      nav { justify-content: center; gap: 6px; padding: 8px 10px; }
-      nav button { padding: 8px 12px; font-size: 13px; }
-      .location-head { grid-template-columns: 1fr; justify-items: center; text-align: center; }
-      .phone-actions { width: 100%; }
-      .fixed-menu-card { padding: 20px 16px; }
-      .fixed-menu-title { font-size: 21px; gap: 10px; }
-      .fixed-menu-title::before, .fixed-menu-title::after { width: 20px; }
+      nav { justify-content: flex-start; }
       .item:not(.fixed-menu-card) { flex-wrap: wrap; }
       .item:not(.fixed-menu-card) .controls { width: 100%; justify-content: space-between; padding-top: 4px; }
     }
+
+
+    /* Restyling grafico — Masseria Francesca */
+    :root {
+      --bg: #f2eee5;
+      --paper: #faf8f2;
+      --card: #fffefa;
+      --ink: #252a23;
+      --muted: #73766d;
+      --forest: #263b2e;
+      --gold: #a17b48;
+      --gold-soft: #e8dcc7;
+      --line: #e7dfd1;
+      --danger-bg: #f8ece9;
+      --danger-ink: #8a352a;
+      --nav-h: 62px;
+    }
+    body {
+      background: linear-gradient(180deg, #eee9dd 0, #f7f4ed 360px, #f2eee5 100%);
+      color: var(--ink);
+      font-family: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+      letter-spacing: .005em;
+      padding-bottom: 102px;
+    }
+    header {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding: clamp(30px, 6vw, 54px) 20px 34px;
+      text-align: center;
+      color: #fbf8ef;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(181,145,91,.22), transparent 58%),
+        linear-gradient(145deg, #304637 0%, #1d2d23 58%, #17231b 100%);
+      border: 0;
+      border-bottom: 3px solid var(--gold);
+      box-shadow: 0 12px 30px rgba(29, 42, 33, .13);
+    }
+    header::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: 260px;
+      height: 260px;
+      border: 1px solid rgba(226, 202, 158, .15);
+      border-radius: 50%;
+      left: 50%; top: -190px;
+      transform: translateX(-50%);
+      box-shadow: 0 0 0 18px rgba(226,202,158,.025), 0 0 0 38px rgba(226,202,158,.02);
+    }
+    .crest {
+      margin: 0 0 14px;
+      padding: 6px 13px;
+      color: #e7d3ae;
+      border: 1px solid rgba(231,211,174,.4);
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .24em;
+    }
+    header h1 {
+      margin: 0;
+      color: #fffdf7;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(29px, 6vw, 43px);
+      font-weight: 500;
+      letter-spacing: .015em;
+      line-height: 1.12;
+      text-transform: none;
+    }
+    .header-subtitle {
+      margin: 11px 0 0;
+      color: #d9d3c5;
+      font-size: 12px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    nav {
+      gap: 9px;
+      min-height: var(--nav-h);
+      padding: 10px 14px;
+      background: rgba(250,248,242,.96);
+      border: 0;
+      border-bottom: 1px solid rgba(161,123,72,.2);
+      box-shadow: 0 5px 18px rgba(34,45,36,.055);
+      backdrop-filter: blur(12px);
+    }
+    nav button {
+      padding: 9px 18px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      background: transparent;
+      color: #596258;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .015em;
+      transition: background .2s ease, color .2s ease, transform .2s ease, box-shadow .2s ease;
+    }
+    nav button:hover { background: #f0eadf; color: var(--forest); }
+    nav button.active {
+      color: #fffdf7;
+      background: var(--forest);
+      border-color: var(--forest);
+      box-shadow: 0 5px 14px rgba(38,59,46,.2);
+    }
+    main { max-width: 900px; padding: 26px 18px 34px; }
+    .card {
+      padding: clamp(18px, 3.5vw, 30px);
+      margin-bottom: 22px;
+      border: 1px solid rgba(224,215,199,.9);
+      border-radius: 20px;
+      background: rgba(255,254,250,.96);
+      box-shadow: 0 12px 34px rgba(43,48,39,.055);
+    }
+    .zone-tabs { gap: 10px; margin: 2px 0 14px; }
+    .zone-btn {
+      padding: 10px 19px;
+      border: 1px solid #d6c6aa;
+      background: #fbf8f1;
+      color: #6f5735;
+      font-size: 12px;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      transition: .2s ease;
+    }
+    .zone-btn:hover { transform: translateY(-1px); border-color: var(--gold); }
+    .zone-btn.active {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: #fff;
+      box-shadow: 0 5px 14px rgba(38,59,46,.17);
+    }
+    .menu-summary {
+      margin: 0 0 16px;
+      color: #858174;
+      font-size: 12px;
+      letter-spacing: .025em;
+    }
+    .section-pager {
+      top: calc(var(--nav-h) + 2px);
+      gap: 7px;
+      padding: 9px;
+      margin-bottom: 18px;
+      border: 1px solid rgba(224,215,199,.9);
+      border-radius: 16px;
+      background: rgba(250,248,242,.97);
+      box-shadow: 0 7px 22px rgba(43,48,39,.065);
+      backdrop-filter: blur(10px);
+    }
+    .sec-page-btn {
+      padding: 9px 15px;
+      border: 1px solid transparent;
+      background: #f1eee6;
+      color: #596258;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .sec-page-btn.fixed-tab {
+      background: #f6eddd;
+      border-color: #dfc79f;
+      color: #775a31;
+    }
+    .sec-page-btn.active {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: white;
+      box-shadow: 0 4px 11px rgba(38,59,46,.16);
+    }
+    .fixed-spotlight {
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      border: 1px solid #d6bd91;
+      border-radius: 17px;
+      background: linear-gradient(120deg, #f8f0df, #f2e6cf);
+      box-shadow: 0 6px 18px rgba(125,94,49,.06);
+    }
+    .fixed-spotlight strong { font-size: 17px; }
+    .fixed-spotlight span { color: #756044; font-size: 12.5px; }
+    .fixed-spotlight-btn, .btn-gold {
+      padding: 10px 17px;
+      border-radius: 999px;
+      background: var(--gold);
+      box-shadow: 0 4px 12px rgba(126,91,43,.16);
+      transition: transform .18s ease, filter .18s ease;
+    }
+    .fixed-spotlight-btn:hover, .btn-gold:hover { transform: translateY(-1px); filter: brightness(1.06); }
+    .page-card { border-top: 0; position: relative; overflow: hidden; }
+    .page-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--forest), #b18b55, #e5d6bd);
+    }
+    .page-header {
+      align-items: center;
+      padding: 2px 0 16px;
+      margin-bottom: 6px;
+      border-bottom: 1px solid var(--line);
+    }
+    .sec-title {
+      color: var(--forest);
+      font-size: clamp(23px, 4vw, 29px);
+      font-weight: 500;
+      letter-spacing: -.015em;
+    }
+    .item:not(.fixed-menu-card) {
+      gap: 17px;
+      padding: 17px 4px;
+      border-bottom: 1px solid #eee8dd;
+      align-items: center;
+      transition: background .18s ease;
+    }
+    .item:not(.fixed-menu-card):hover { background: #fdfbf6; }
+    .item img {
+      width: 88px;
+      height: 88px;
+      border: 0;
+      border-radius: 13px;
+      box-shadow: 0 4px 12px rgba(35,42,34,.1);
+    }
+    .dish-name {
+      color: #26372d;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 17px;
+      line-height: 1.3;
+      font-weight: 700;
+    }
+    .desc { margin-top: 6px; color: #77796f; font-size: 13px; line-height: 1.55; }
+    .allergens {
+      margin-top: 8px;
+      padding: 5px 9px;
+      border: 1px solid #eee5d6;
+      border-radius: 7px;
+      background: #faf7f0;
+      color: #7a705f;
+      font-size: 11.5px;
+    }
+    .allergens strong { color: #6b5738; }
+    .price { color: var(--forest); font-size: 15px; font-weight: 800; }
+    .controls { gap: 11px; }
+    .qty {
+      gap: 7px;
+      padding: 3px 6px;
+      border: 1px solid #e6dfd3;
+      border-radius: 999px;
+      background: #f8f6f0;
+    }
+    .qty button {
+      width: 30px; height: 30px;
+      background: var(--forest);
+      font-size: 17px;
+      transition: transform .15s ease, background .15s ease;
+    }
+    .qty button:not(:disabled):hover { transform: scale(1.07); background: #3a5943; }
+    .qty span { color: var(--forest); font-size: 13px; }
+    .fixed-menu-card {
+      gap: 0;
+      padding: clamp(18px, 3vw, 26px);
+      margin: 16px 0;
+      border: 1px solid #d7c19a;
+      border-top: 4px solid var(--forest);
+      border-bottom: 1px solid #d7c19a !important;
+      border-radius: 19px;
+      background: linear-gradient(145deg, #fffefa 0%, #f8f2e7 100%);
+      box-shadow: 0 12px 28px rgba(65,53,34,.075);
+    }
+    .fixed-menu-title { font-size: 24px; color: var(--forest); }
+    .fixed-kicker { color: #9a7749; letter-spacing: .17em; font-size: 10px; }
+    .fixed-price-pill {
+      padding: 9px 17px;
+      background: var(--forest);
+      border: 1px solid #b8945f;
+      box-shadow: 0 5px 14px rgba(38,59,46,.15);
+    }
+    .course-grid { gap: 10px; }
+    .course-row {
+      padding: 14px 15px;
+      border: 1px solid #ebe2d3;
+      border-left: 3px solid #b08a54;
+      border-radius: 12px;
+      background: rgba(255,255,255,.82);
+    }
+    .course-row.full-span { background: #f7f2e8; }
+    .course-label { color: #8a6a3d; font-size: 10px; letter-spacing: .13em; }
+    .course-text { color: #33392f; font-size: 13.5px; }
+    .fixed-menu-footer { padding-top: 15px; margin-top: 16px; }
+    .info-hero { padding-bottom: 24px; margin-bottom: 22px; }
+    .logo-wrap {
+      width: min(190px, 58vw);
+      margin-bottom: 18px;
+      border: 1px solid #d6c29d;
+      border-radius: 50%;
+      padding: 7px;
+      background: #fffefa;
+      box-shadow: 0 8px 25px rgba(47,54,42,.1);
+    }
+    .logo-wrap img { border-radius: 50%; }
+    .info-box h2, .waiter-box h2 {
+      margin: 0 0 15px;
+      color: var(--forest);
+      font-size: clamp(24px, 4vw, 30px);
+      font-weight: 500;
+    }
+    .info-story { max-width: 680px; color: #696e64; font-size: 14px; line-height: 1.8; }
+    .phone-card {
+      padding: 20px 22px;
+      border: 1px solid #a98a5c;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #304837, #1d2d23);
+      box-shadow: 0 10px 25px rgba(32,48,37,.14);
+    }
+    .phone-label { font-size: 10px; letter-spacing: .17em; }
+    .phone-number { font-size: 23px; }
+    .phone-call-btn { background: #a17b48; }
+    .phone-call-btn, .phone-copy-btn { border-radius: 999px; padding: 11px 17px; }
+    .social-btn {
+      border: 1px solid #ded2bd;
+      border-radius: 12px;
+      background: #fbf8f1;
+      color: var(--forest);
+      transition: transform .18s ease, background .18s ease;
+    }
+    .social-btn:hover { transform: translateY(-2px); background: #f2ecdf; }
+    .social-btn.primary { background: var(--forest); border-color: var(--forest); color: white; }
+    .map-frame { height: 280px; border: 1px solid #ded6c8; border-radius: 16px; box-shadow: 0 7px 20px rgba(40,45,36,.06); }
+    .info-box-item { padding: 18px; border-radius: 14px; background: #f8f5ee; }
+    .info-box-item strong { color: #947143; }
+    .map-link { color: var(--forest); }
+    .waiter-row { padding: 15px 2px; border-bottom: 1px solid #eee8dd; font-size: 15px; }
+    .notice { border-radius: 12px; background: #f8f1e4; border-color: #ead9b9; color: #6c5634; }
+    .total-bar {
+      padding: 13px 18px calc(13px + env(safe-area-inset-bottom));
+      background: rgba(31,47,37,.97);
+      border-top: 2px solid #b08a54;
+      box-shadow: 0 -7px 24px rgba(28,38,30,.13);
+      backdrop-filter: blur(12px);
+    }
+    .total-bar-inner { max-width: 900px; }
+    .total-bar .muted { color: #d7c9ae !important; font-size: 11px !important; letter-spacing: .08em; text-transform: uppercase; }
+    #bar-total { font-family: Georgia, "Times New Roman", serif; font-size: 21px !important; }
+    .btn-gold { padding: 11px 19px; font-size: 13px; }
+    .btn-outline { border-color: #b08a54; color: var(--forest); }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button:focus-visible, a:focus-visible { outline: 3px solid rgba(161,123,72,.5); outline-offset: 3px; }
+    @media (max-width: 600px) {
+      header { padding: 29px 16px 26px; }
+      .header-subtitle { font-size: 9px; letter-spacing: .13em; }
+      nav { justify-content: flex-start; gap: 6px; padding: 8px 10px; }
+      nav button { padding: 9px 14px; font-size: 12px; }
+      main { padding: 17px 12px 25px; }
+      .section-pager { top: calc(var(--nav-h) - 1px); padding: 8px; margin-left: -2px; margin-right: -2px; }
+      .sec-page-btn { padding: 8px 12px; font-size: 11px; }
+      .item:not(.fixed-menu-card) { gap: 12px; padding: 15px 0; }
+      .item img { width: 76px; height: 76px; }
+      .item:not(.fixed-menu-card) .controls { width: 100%; padding: 3px 0 0 88px; }
+      .dish-name { font-size: 16px; }
+      .desc { font-size: 12.5px; }
+      .fixed-menu-top { align-items: flex-start; }
+      .fixed-price-pill { font-size: 15px; }
+      .phone-card { padding: 18px; }
+      .phone-actions { width: 100%; }
+      .phone-actions a, .phone-actions button { flex: 1; text-align: center; }
+      .map-frame { height: 230px; }
+      .total-bar { padding-left: 14px; padding-right: 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+
   </style>
 </head>
 <body>
   <header>
-    <div class="crest">Crispiano • Puglia</div>
-    <h1>MASSERIA FRANCESCA</h1>
+    <div class="crest">Crispiano · Puglia</div>
+    <h1>Il gusto della Puglia</h1>
+    <p class="header-subtitle">Tradizione, cucina e convivialità</p>
   </header>
 
   <nav>
@@ -785,30 +1033,16 @@
   </div>
 
   <script>
-    const VERSION = "52";
-    const LOGO_URL = `./logo-albero.png?v=${VERSION}`;
-    const LOGO_FALLBACK_URL = `./logo.jpg?v=${VERSION}`;
+    const VERSION = "22";
+    const LOGO_URL = `./img/logo.jpg?v=${VERSION}`;
     const MENU_FISSI_FILE = "./data/menu-fissi.json";
-    const INFO_FILE = "./data/info.json";
-
-    const DEFAULT_INFO = {
-      tagline: "Il gusto autentico della Puglia",
-      descrizione: "Nel cuore della campagna pugliese, Masseria Francesca è un luogo dove ritrovare il piacere della buona cucina e dell'ospitalità di una volta. Tra sapori della tradizione, ingredienti del territorio e attenzione per ogni dettaglio, vi accogliamo in un ambiente dove sentirsi a casa.",
-      telefonoDisplay: "+39 329 384 8270",
-      telefonoHref: "tel:+393293848270",
-      whatsappUrl: "https://wa.me/393293848270?text=Ciao%20Masseria%20Francesca%2C%20vorrei%20informazioni%20per%20prenotare.",
-      indirizzo: "Contrada Cigliano, 137/A — 74012 Crispiano (TA)",
-      mapsQuery: "Masseria Francesca, Contrada Cigliano 137/A, Crispiano TA",
-      googleReviewsUrl: "https://g.page/r/Ce9yPVkuAydXEAE/review",
-      instagramUrl: "https://www.instagram.com/masseriafrancesca.crispiano/",
-      facebookUrl: "https://www.facebook.com/profile.php?id=61596512617934",
-      orariTitolo: "Orari",
-      orari: [
-        { giorni: "Lun – Dom", fascia: "19:30 – 00:00" },
-        { giorni: "Sab – Dom (pranzo)", fascia: "12:30 – 15:00" }
-      ],
-      orariNota: ""
-    };
+    const PHONE_DISPLAY = "+39 329 384 8270";
+    const PHONE_HREF = "tel:+393293848270";
+    const ADDRESS_TEXT = "Contrada Cigliano, 137/A — 74012 Crispiano (TA)";
+    const MAPS_QUERY = encodeURIComponent("Contrada Cigliano 137/A, Crispiano TA");
+    const GOOGLE_REVIEWS_URL = "https://g.page/r/Ce9yPVkuAydXEAE/review";
+    const INSTAGRAM_URL = "https://www.instagram.com/masseriafrancesca.crispiano/";
+    const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61596512617934";
 
     const SOURCES = [
       { key: "ristorante", file: "./data/ristorante.json" },
@@ -816,65 +1050,12 @@
       { key: "piscina",    file: "./data/piscina.json" }
     ];
 
-    const EXTRA_DRINKS = [
-      { id: "birra-peroni-66", nome: "Birra Peroni 66 cl", descrizione: "Birra chiara in bottiglia", prezzo: 4.50, disponibile: true },
-      { id: "peroni-nastro-azzurro-33", nome: "Peroni Nastro Azzurro 33 cl", descrizione: "Birra premium lager in bottiglia", prezzo: 3.00, disponibile: true },
-      { id: "bibite-lattina-vetro-33", nome: "Bibite in lattina/vetro 0,33 cl", descrizione: "Bibite analcoliche assortite", prezzo: 3.00, disponibile: true },
-      { id: "vino-della-casa-500", nome: "Vino della casa 500 ml", descrizione: "Vino della casa in caraffa", prezzo: 8.00, disponibile: true },
-      { id: "caffe-espresso", nome: "Caffè espresso", descrizione: "Caffè espresso della casa", prezzo: 1.50, disponibile: true }
-    ];
-
-    const EXTRA_SPIRITS = [
-      { id: "grappa-std", nome: "Grappa", descrizione: "Grappa bianca o barricata", prezzo: 5.00, disponibile: true, subsezione: "Whiskey, Grappa e Amari" },
-      { id: "whiskey-std", nome: "Whiskey", descrizione: "Servito liscio o con ghiaccio", prezzo: 5.00, disponibile: true, subsezione: "Whiskey, Grappa e Amari" },
-      { id: "amari-std", nome: "Amari", descrizione: "Selezione di amari della casa", prezzo: 3.00, disponibile: true, subsezione: "Whiskey, Grappa e Amari" }
-    ];
-
-    const EXTRA_PRIMI = [
-      { id: "orecchiette-cime-di-rapa", nome: "Orecchiette alle cime di rapa", descrizione: "Pasta fresca pugliese con cime di rapa", prezzo: 10.00, disponibile: true },
-      { id: "cavatelli-funghi-salsiccia", nome: "Cavatelli funghi e salsiccia", descrizione: "Pasta fresca pugliese con funghi e salsiccia", prezzo: 10.00, disponibile: true },
-      { id: "risotto-alla-pescatora", nome: "Risotto alla pescatora (minimo 2 porzioni)", descrizione: "Preparato al momento con frutti di mare selezionati", prezzo: 18.00, disponibile: true },
-      {
-        id: "lasagna-al-forno-masseria",
-        nome: "Lasagna al forno della masseria",
-        descrizione: "Sfoglia all'uovo con ragù tradizionale, latticini locali e sugo di pomodoro",
-        prezzo: 12.00,
-        disponibile: true
-      }
-    ];
-
-    const EXTRA_SECONDI = [
-      { id: "cotoletta-pollo-patatine-fritte", nome: "Cotoletta di pollo e patatine fritte", descrizione: "", prezzo: 8.00, disponibile: true },
-      { id: "filetto-orata-crosta-zucchine", nome: "Filetto di orata in crosta di zucchine", descrizione: "Filetto di orata gratinato con zucchine croccanti", prezzo: 15.00, disponibile: true },
-      { id: "tartare-gambero-rosa", nome: "Tartare di gambero rosa", descrizione: "Gambero rosa fresco condito a crudo", prezzo: 12.00, disponibile: true }
-    ];
-
-    const EXTRA_CONTORNI = [
-      { id: "insalata-mista-di-stagione", nome: "Insalata mista di stagione", descrizione: "Insalata fresca di stagione", prezzo: 4.00, disponibile: true },
-      { id: "patatine-fritte-std", nome: "Patatine fritte", descrizione: "Dorate e croccanti", prezzo: 5.00, disponibile: true },
-      { id: "polpette-della-nonna-al-sugo", nome: "Polpette della nonna al sugo", descrizione: "Ricetta tradizionale della casa in salsa di pomodoro", prezzo: 10.00, disponibile: true },
-      { id: "polpette-con-cipolla", nome: "Polpette con cipolla", descrizione: "Cotte lentamente con cipolla dolce stufata", prezzo: 10.00, disponibile: true }
-    ];
-
-    const EXTRA_DESSERT = [
-      { id: "dolce-della-casa", nome: "Dolce della casa", descrizione: "Preparazione artigianale della masseria", prezzo: 5.00, disponibile: true },
-      { id: "frutta-std", nome: "Frutta", descrizione: "Selezione di frutta fresca di stagione", prezzo: 6.00, disponibile: true }
-    ];
-
-    let infoData = { ...DEFAULT_INFO };
     let fixedMenusData = null;
     let zones = {};
     let activeZone = "ristorante";
     let activeSectionIndex = 0;
-    let pagerAnimId = 0;
     let view = "info";
-    let cart = (() => {
-      try {
-        return JSON.parse(localStorage.getItem("mf_cart_v1") || "{}");
-      } catch {
-        return {};
-      }
-    })();
+    let cart = JSON.parse(localStorage.getItem("mf_cart_v1") || "{}");
 
     document.addEventListener("contextmenu", e => e.preventDefault());
     document.addEventListener("dragstart", e => e.preventDefault());
@@ -897,76 +1078,8 @@
         .replace(/^-|-$/g, "");
     }
 
-    function isTastingMenuSection(name) {
-      const slug = slugify(name);
-      return slug === "sec-menu-fissi" || slug === "sec-menu-degustazione";
-    }
-
-    function formatTastingSectionTitle(name) {
-      return isTastingMenuSection(name) ? "Menù Degustazione" : name;
-    }
-
-    function formatTastingCardTitle(name) {
-      const clean = String(name || "").replace(/\s+/g, " ").trim();
-      const lower = clean.toLowerCase();
-      if (lower.includes("mare")) return "Menù di mare";
-      if (lower.includes("terra")) return "Menù di terra";
-      return toSentenceCaseDish(clean.replace(/^men[uù]\s+(?:fisso|degustazione)\s+/i, "Menù "));
-    }
-
     function formatEur(n) {
       return Number(n || 0).toFixed(2).replace(".", ",") + " €";
-    }
-
-    function toSentenceCaseDish(text) {
-      const clean = String(text || "").replace(/\s+/g, " ").trim();
-      if (!clean) return "";
-      return clean
-        .split(/(\s*[,;/]\s*)/)
-        .map(part => {
-          if (/^\s*[,;/]\s*$/.test(part)) return part;
-          const trimmed = part.trim();
-          if (!trimmed) return "";
-          const lower = trimmed.toLowerCase();
-          return lower.charAt(0).toUpperCase() + lower.slice(1);
-        })
-        .join("");
-    }
-
-    function cleanAlternativeText(text) {
-      return String(text || "")
-        .replace(/[()]/g, "")
-        .replace(/\s*:\s*/g, " ")
-        .replace(/\s{2,}/g, " ")
-        .trim();
-    }
-
-    function renderCourseContent(content, highlightAlt = false) {
-      const raw = String(content || "").trim();
-      if (!raw) return "";
-      const parts = raw.split(/\s*(?:\(\s*)?in\s+alternativa(?:\s+a)?\s*:?\s*(?:\)\s*)?|\s*(?:\(\s*)?oppure\s*:?\s*(?:\)\s*)?/i);
-      if (parts.length === 1) {
-        return toSentenceCaseDish(cleanAlternativeText(raw));
-      }
-      const chipClass = highlightAlt ? "alt-chip featured" : "alt-chip";
-      const chipLabel = "In alternativa";
-      return parts
-        .map((part, idx) => {
-          const formatted = toSentenceCaseDish(cleanAlternativeText(part));
-          if (!formatted) return "";
-          if (idx === 0) return `<div>${formatted}</div>`;
-          return `
-            <div class="alt-divider"><span class="${chipClass}">${chipLabel}</span></div>
-            <div>${formatted}</div>`;
-        })
-        .join("");
-    }
-
-    function getFixedMenuAltLabels(menuName) {
-      const name = String(menuName || "").toLowerCase();
-      if (name.includes("mare")) return new Set(["Secondi piatti"]);
-      if (name.includes("terra")) return new Set(["Primi piatti", "Secondi piatti"]);
-      return new Set();
     }
 
     function inferAllergens(item, sectionName) {
@@ -974,12 +1087,12 @@
       const found = [];
 
       const rules = [
-        { label: "Glutine", re: /\b(pasta|paccheri|pacchere|ravioli|lasagne|lasagna|spaghetti|rigatoni|penne|tagliatelle|orecchiette|gnocchi|pane|focaccia|pizza|impasto|impasti|frittura|fritto|impanat\w*|crosta|farro|orzo|biscott\w*|torta|crostata|panzerott\w*|calzone|birra)\b/ },
+        { label: "Glutine", re: /\b(pasta|paccheri|ravioli|lasagne|spaghetti|rigatoni|penne|tagliatelle|orecchiette|gnocchi|pane|focaccia|pizza|impasto|impasti|frittura|fritto|impanat\w*|crosta|farro|orzo|biscott\w*|torta|crostata|panzerott\w*|calzone)\b/ },
         { label: "Latte", re: /\b(mozzarella|burrata|burratina|ricotta|stracciatella|formaggio|parmigiano|pecorino|grana|caciocavallo|provola|scamorza|panna|burro|besciamella|latticini|yogurt|gelato|mascarpone)\b/ },
-        { label: "Uova", re: /\b(uova|uovo|carbonara|frittata|maionese|zabaione|tiramisu|tiramisù|pan di spagna|sfoglia|cotoletta|polpette)\b/ },
+        { label: "Uova", re: /\b(uova|uovo|carbonara|frittata|maionese|zabaione|tiramisu|tiramisù|pan di spagna|sfoglia)\b/ },
         { label: "Pesce", re: /\b(orata|branzino|spigola|tonno|salmone|alici|acciughe|sarde|baccala|baccalà|stoccafisso|sgombro|spada|triglia|pesce)\b/ },
-        { label: "Crostacei", re: /\b(gamberi|gamberetti|gambero|mazzancolle|scampi|astice|aragosta|granchio|crostacei)\b/ },
-        { label: "Molluschi", re: /\b(polpo|seppia|seppie|calamari|totani|cozze|vongole|lupini di mare|ostriche|lumache|molluschi|pescatora)\b/ },
+        { label: "Crostacei", re: /\b(gamberi|gamberetti|mazzancolle|scampi|astice|aragosta|granchio|crostacei)\b/ },
+        { label: "Molluschi", re: /\b(polpo|seppia|seppie|calamari|totani|cozze|vongole|lupini di mare|ostriche|lumache|molluschi)\b/ },
         { label: "Frutta a guscio", re: /\b(mandorle|noci|nocciole|pistacchi|pinoli|anacardi|noci pecan|frutta secca|frutta a guscio)\b/ },
         { label: "Arachidi", re: /\b(arachidi|noccioline|burro d'arachidi)\b/ },
         { label: "Soia", re: /\b(soia|salsa di soia|tofu|edamame)\b/ },
@@ -998,7 +1111,7 @@
         return `${found.join(", ")} (possibili tracce in cucina)`;
       }
 
-      const isDrink = /\b(bevande|bibite|acqua|birra|caff[eè]|amaro|amari|liquore|whiskey|whisky|grappa|cocktail|drink|succhi|t[eè])\b/.test(hay);
+      const isDrink = /\b(bevande|bibite|acqua|birra|caff[eè]|amaro|liquore|cocktail|drink|succhi|t[eè])\b/.test(hay);
       if (isDrink) {
         return "Nessun allergene noto (salvo solfiti se indicato)";
       }
@@ -1021,10 +1134,10 @@
       const text = String(desc || "").trim();
       if (!text) return [];
       const labels = [
-        { re: /antipasto\s*:\s*/i, label: "Antipasti" },
-        { re: /primo(?:\s+piatto)?\s*:\s*/i, label: "Primi piatti" },
-        { re: /secondo(?:\s+piatto)?\s*:\s*/i, label: "Secondi piatti" },
-        { re: /dolce\s*:\s*/i, label: "Dolci" },
+        { re: /antipasto\s*:\s*/i, label: "Antipasto" },
+        { re: /primo(?:\s+piatto)?\s*:\s*/i, label: "Primo piatto" },
+        { re: /secondo(?:\s+piatto)?\s*:\s*/i, label: "Secondo piatto" },
+        { re: /dolce\s*:\s*/i, label: "Dolce" },
         { re: /bevande(?:\s+incluse)?\s*:\s*/i, label: "Bevande incluse" }
       ];
       const hits = [];
@@ -1045,162 +1158,23 @@
       });
     }
 
-    function mergeUniqueByName(existing, additions) {
-      const seen = new Set(existing.map(p => String(p.nome || "").trim().toLowerCase()));
-      const merged = [...existing];
-      for (const item of additions) {
-        const key = String(item.nome || "").trim().toLowerCase();
-        if (!seen.has(key)) {
-          seen.add(key);
-          merged.push(item);
-        }
-      }
-      return merged;
-    }
-
-    function moveDrinksUnderStillWater(items) {
-      const isCanOrBottleDrink = p => /bibite\s+in\s+lattina/i.test(String(p.nome || ""));
-      const drinksToMove = items.filter(isCanOrBottleDrink);
-      if (!drinksToMove.length) return items;
-
-      const remaining = items.filter(p => !isCanOrBottleDrink(p));
-      const waterIdx = remaining.findIndex(p => /acqua\s+naturale/i.test(String(p.nome || "")));
-
-      if (waterIdx === -1) {
-        return [...drinksToMove, ...remaining];
-      }
-      return [
-        ...remaining.slice(0, waterIdx + 1),
-        ...drinksToMove,
-        ...remaining.slice(waterIdx + 1)
-      ];
-    }
-
-    function applyMenuCustomizations(sections) {
-      return sections.map(sec => {
-        const slug = slugify(sec.nome);
-        let items = Array.isArray(sec.piatti) ? [...sec.piatti] : [];
-
-        if (slug.includes("antipast")) {
-          items = items.filter(p => !/impepata\s+di\s+cozze\s+tarantine/i.test(String(p.nome || "")));
-        } else if (slug.includes("bevande")) {
-          items = items.map(p => {
-            const isWineGlass = /calice\s+di\s+vino/i.test(`${p.nome || ""} ${p.descrizione || ""}`);
-            if (!isWineGlass) return p;
-            return {
-              ...p,
-              nome: String(p.nome || "").replace(/\s*\blocale\b/gi, "").replace(/\s{2,}/g, " ").trim(),
-              descrizione: String(p.descrizione || "").replace(/\s*\blocale\b/gi, "").replace(/\s{2,}/g, " ").trim()
-            };
-          });
-
-          items = mergeUniqueByName(items, EXTRA_DRINKS);
-          items = moveDrinksUnderStillWater(items);
-
-          const nonSpirits = items.filter(p => !/\b(whiskey|whisky|grappa|amari)\b/i.test(p.nome || ""));
-          const existingSpirits = items.filter(p => /\b(whiskey|whisky|grappa|amari)\b/i.test(p.nome || ""));
-          const orderRank = name => {
-            const n = String(name || "").toLowerCase();
-            if (n.includes("grappa")) return 0;
-            if (n.includes("whiskey") || n.includes("whisky")) return 1;
-            if (n.includes("amari") || n.includes("amaro")) return 2;
-            return 3;
-          };
-          const spiritsMap = new Map();
-          for (const s of [...EXTRA_SPIRITS, ...existingSpirits]) {
-            const k = orderRank(s.nome);
-            if (!spiritsMap.has(k)) spiritsMap.set(k, { ...s, subsezione: "Whiskey, Grappa e Amari" });
-          }
-          const orderedSpirits = Array.from(spiritsMap.entries())
-            .sort((a, b) => a[0] - b[0])
-            .map(([, v]) => v);
-          items = [...nonSpirits, ...orderedSpirits];
-        } else if (slug.includes("primi")) {
-          items = items.map(p => {
-            const name = String(p.nome || "");
-            if (/orecchiette\s+alle\s+cime\s+di\s+rapa/i.test(name)) {
-              return { ...p, prezzo: 10.00 };
-            }
-            if (/paccher[ie]\s+alla\s+pescatora/i.test(name)) {
-              const parenMatch = name.match(/\(([^)]*senza\s+cozze[^)]*)\)/i);
-              const cleanName = name.replace(/\s*\([^)]*senza\s+cozze[^)]*\)\s*/gi, " ").replace(/\s{2,}/g, " ").trim();
-              const note = parenMatch ? toSentenceCaseDish(parenMatch[1]) : "Senza cozze";
-              const desc = String(p.descrizione || "").trim();
-              const nextDesc = /senza\s+cozze/i.test(desc)
-                ? desc
-                : (desc ? `${desc} — ${note}` : note);
-              return { ...p, nome: cleanName, descrizione: nextDesc };
-            }
-            if (/lasagn[ae]\s+al\s+forno\s+della\s+masseria/i.test(name)) {
-              return {
-                ...p,
-                descrizione: "Sfoglia all'uovo con ragù tradizionale, latticini locali e sugo di pomodoro"
-              };
-            }
-            return p;
-          });
-          items = mergeUniqueByName(items, EXTRA_PRIMI);
-        } else if (slug.includes("secondi")) {
-          items = items
-            .filter(p => {
-              const n = String(p.nome || "").trim().toLowerCase();
-              return n !== "cotoletta e patatine fritte";
-            })
-            .map(p => {
-              const n = String(p.nome || "").trim().toLowerCase();
-              if (n.includes("cotoletta di pollo")) {
-                return { ...p, descrizione: "" };
-              }
-              return p;
-            });
-          items = mergeUniqueByName(items, EXTRA_SECONDI);
-        } else if (slug.includes("contorni")) {
-          items = items
-            .filter(p => {
-              const name = String(p.nome || "").trim().toLowerCase();
-              return name !== "insalata";
-            })
-            .map(p => {
-              const name = String(p.nome || "").trim().toLowerCase();
-              if (name.includes("insalata mista")) {
-                return { ...p, nome: "Insalata mista di stagione", prezzo: 4.00 };
-              }
-              return p;
-            });
-          items = mergeUniqueByName(items, EXTRA_CONTORNI);
-        } else if (slug.includes("dessert") || slug.includes("dolci")) {
-          items = items.map(p => {
-            if (/dolce\s+della\s+casa/i.test(p.nome || "")) {
-              return { ...p, prezzo: 5.00 };
-            }
-            return p;
-          });
-          items = mergeUniqueByName(items, EXTRA_DESSERT);
-        }
-
-        return { ...sec, piatti: items };
-      });
-    }
-
     function saveCart() {
-      try {
-        localStorage.setItem("mf_cart_v1", JSON.stringify(cart));
-      } catch {}
+      localStorage.setItem("mf_cart_v1", JSON.stringify(cart));
       updateTotals();
     }
 
     function updateTotals() {
-      const rows = Object.values(cart || {});
-      const totalQty = rows.reduce((acc, row) => acc + (Number(row.qty) || 0), 0);
-      const totalEur = rows.reduce((acc, row) => acc + (Number(row.prezzo) || 0) * (Number(row.qty) || 0), 0);
+      const rows = Object.values(cart);
+      const totalQty = rows.reduce((acc, row) => acc + row.qty, 0);
+      const totalEur = rows.reduce((acc, row) => acc + row.prezzo * row.qty, 0);
       document.getElementById("cart-count").textContent = totalQty;
       document.getElementById("bar-total").textContent = formatEur(totalEur);
     }
 
     function cleanInactiveCartItems() {
       let changed = false;
-      for (const [id, row] of Object.entries(cart || {})) {
-        if (!row || row.zoneKey === "coperto") {
+      for (const [id, row] of Object.entries(cart)) {
+        if (row.zoneKey === "coperto") {
           delete cart[id];
           changed = true;
           continue;
@@ -1219,65 +1193,47 @@
       if (!z) return [];
       const raw = Array.isArray(z.sezioni) ? z.sezioni : [];
       const filtered = raw.filter(s => slugify(s.nome) !== "sec-coperto");
-      const hasMenuFissiInZone = filtered.some(s => isTastingMenuSection(s.nome));
-      const base = hasMenuFissiInZone
-        ? [...filtered]
-        : [
-            ...(fixedMenusData?.attiva && Array.isArray(fixedMenusData.sezioni) ? fixedMenusData.sezioni : []),
-            ...filtered
-          ];
-      return applyMenuCustomizations(base);
-    }
+      const hasMenuFissiInZone = filtered.some(s => slugify(s.nome) === "sec-menu-fissi");
+      if (hasMenuFissiInZone) return [...filtered];
 
-    async function fetchJsonWithTimeout(url, timeoutMs = 6000) {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), timeoutMs);
-      try {
-        const res = await fetch(`${url}?v=${VERSION}`, {
-          cache: "no-store",
-          signal: controller.signal
-        });
-        return res.ok ? await res.json() : null;
-      } catch {
-        return null;
-      } finally {
-        clearTimeout(timer);
-      }
+      const fixedSections = fixedMenusData?.attiva && Array.isArray(fixedMenusData.sezioni)
+        ? fixedMenusData.sezioni
+        : [];
+      return [...fixedSections, ...filtered];
     }
 
     async function init() {
-      try {
-        const [infoRes, fixedRes, ...zoneResults] = await Promise.all([
-          fetchJsonWithTimeout(INFO_FILE),
-          fetchJsonWithTimeout(MENU_FISSI_FILE),
-          ...SOURCES.map(async s => {
-            const data = await fetchJsonWithTimeout(s.file);
-            return data ? { key: s.key, data } : null;
-          })
-        ]);
+      const [fixedRes, ...zoneResults] = await Promise.all([
+        (async () => {
+          try {
+            const res = await fetch(`${MENU_FISSI_FILE}?v=${VERSION}`, { cache: "no-store" });
+            return res.ok ? await res.json() : null;
+          } catch {
+            return null;
+          }
+        })(),
+        ...SOURCES.map(async s => {
+          try {
+            const res = await fetch(`${s.file}?v=${VERSION}`, { cache: "no-store" });
+            if (!res.ok) return null;
+            return { key: s.key, data: await res.json() };
+          } catch {
+            return null;
+          }
+        })
+      ]);
 
-        if (infoRes && typeof infoRes === "object") {
-          infoData = {
-            ...DEFAULT_INFO,
-            ...infoRes,
-            orari: Array.isArray(infoRes.orari) && infoRes.orari.length ? infoRes.orari : DEFAULT_INFO.orari
-          };
-        }
-        fixedMenusData = fixedRes;
-        zoneResults.forEach(r => {
-          if (r && r.data) zones[r.key] = r.data;
-        });
+      fixedMenusData = fixedRes;
+      zoneResults.forEach(r => {
+        if (r && r.data) zones[r.key] = r.data;
+      });
 
-        const firstActive = SOURCES.find(s => zones[s.key]?.attiva);
-        if (firstActive) activeZone = firstActive.key;
+      const firstActive = SOURCES.find(s => zones[s.key]?.attiva);
+      if (firstActive) activeZone = firstActive.key;
 
-        cleanInactiveCartItems();
-      } catch (err) {
-        console.error("Errore init:", err);
-      } finally {
-        updateTotals();
-        render();
-      }
+      cleanInactiveCartItems();
+      updateTotals();
+      render();
     }
 
     function setView(next) {
@@ -1289,52 +1245,19 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function centerActiveSectionTab(smooth = true) {
-      const pager = document.querySelector(".section-pager");
-      const activeBtn = pager?.querySelector(".sec-page-btn.active");
-      if (!pager || !activeBtn) return;
-
-      if (pagerAnimId) {
-        cancelAnimationFrame(pagerAnimId);
-        pagerAnimId = 0;
-      }
-
-      const maxScroll = Math.max(0, pager.scrollWidth - pager.clientWidth);
-      const rawTarget = activeBtn.offsetLeft - (pager.clientWidth - activeBtn.offsetWidth) / 2;
-      const targetLeft = Math.max(0, Math.min(maxScroll, rawTarget));
-      const startLeft = pager.scrollLeft;
-      const delta = targetLeft - startLeft;
-
-      if (!smooth || Math.abs(delta) < 1) {
-        pager.scrollLeft = targetLeft;
-        return;
-      }
-
-      const duration = 260;
-      const startTime = performance.now();
-      const easeOutCubic = t => 1 - Math.pow(1 - t, 3);
-
-      const step = now => {
-        const progress = Math.min(1, (now - startTime) / duration);
-        pager.scrollLeft = startLeft + delta * easeOutCubic(progress);
-        if (progress < 1) {
-          pagerAnimId = requestAnimationFrame(step);
-        } else {
-          pagerAnimId = 0;
-        }
-      };
-
-      pagerAnimId = requestAnimationFrame(step);
-    }
-
     function openSectionPage(index) {
-      const pager = document.querySelector(".section-pager");
-      const prevScrollLeft = pager ? pager.scrollLeft : 0;
       activeSectionIndex = Math.max(0, index);
       render();
-      const nextPager = document.querySelector(".section-pager");
-      if (nextPager) nextPager.scrollLeft = prevScrollLeft;
-      centerActiveSectionTab(true);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function copyPhone(btn) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(PHONE_DISPLAY).catch(() => {});
+      }
+      const prev = btn.textContent;
+      btn.textContent = "Copiato";
+      setTimeout(() => { btn.textContent = prev; }, 1600);
     }
 
     function changeQty(zoneKey, item, delta) {
@@ -1362,69 +1285,61 @@
       const app = document.getElementById("app");
 
       if (view === "info") {
-        const mapsQuery = encodeURIComponent(infoData.mapsQuery || DEFAULT_INFO.mapsQuery);
-        const hoursPillsHtml = (infoData.orari || [])
-          .map(r => `<span class="hours-pill"><strong>${r.giorni || ""}:</strong> ${r.fascia || ""}</span>`)
-          .join("");
-
         app.innerHTML = `
           <div class="card info-box">
             <div class="info-hero">
               <div class="logo-wrap">
-                <img
-                  src="${LOGO_URL}"
-                  alt="Logo albero Masseria Francesca"
-                  onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${LOGO_FALLBACK_URL}';this.style.objectFit='cover';}else{this.style.display='none';this.nextElementSibling.style.display='block';}">
+                <img src="${LOGO_URL}" alt="Logo Masseria Francesca" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
                 <span class="logo-fallback" style="display:none;">MF</span>
               </div>
-              <p class="info-tagline">${infoData.tagline}</p>
+              <h2>Masseria Francesca</h2>
               <div class="info-story">
-                <p>${infoData.descrizione}</p>
+                <p>
+                  Immersa nella quiete delle campagne di Crispiano, tra ulivi secolari e muretti a secco che raccontano l'identità più autentica della Puglia, Masseria Francesca accoglie gli ospiti con il calore di una casa di famiglia.
+                </p>
+                <p>
+                  La nostra cucina nasce dal rispetto delle stagioni e dal legame diretto con i produttori del territorio: impasti lievitati con cura, verdure dell'orto, carni selezionate e ricette tramandate che uniscono memoria e misura.
+                </p>
+                <p>
+                  Ogni tavola è pensata per prendersi tempo, condividere sapori genuini e vivere un'esperienza rilassata, sia per un pranzo della domenica che per una cena tra amici.
+                </p>
               </div>
-            </div>
-
-            <div class="hours-card">
-              <div class="hours-title">${infoData.orariTitolo}</div>
-              <div class="hours-list">${hoursPillsHtml}</div>
             </div>
 
             <div class="phone-card">
-              <div class="phone-meta">
+              <div>
                 <div class="phone-label">Prenotazioni &amp; Informazioni</div>
-                <a class="phone-number" href="${infoData.telefonoHref}">${infoData.telefonoDisplay}</a>
+                <a class="phone-number" href="${PHONE_HREF}">${PHONE_DISPLAY}</a>
               </div>
               <div class="phone-actions">
-                <a class="phone-call-btn" href="${infoData.telefonoHref}">Chiama ora</a>
-                <a class="phone-wa-btn" href="${infoData.whatsappUrl}" target="_blank" rel="noopener">WhatsApp</a>
+                <a class="phone-call-btn" href="${PHONE_HREF}">Chiama ora</a>
+                <button class="phone-copy-btn" type="button" onclick="copyPhone(this)">Copia numero</button>
               </div>
             </div>
 
             <div class="social-links">
-              <a class="social-btn" href="${infoData.instagramUrl}" target="_blank" rel="noopener">Instagram</a>
-              <a class="social-btn" href="${infoData.facebookUrl}" target="_blank" rel="noopener">Facebook</a>
+              <a class="social-btn" href="${INSTAGRAM_URL}" target="_blank" rel="noopener">Instagram</a>
+              <a class="social-btn" href="${FACEBOOK_URL}" target="_blank" rel="noopener">Facebook</a>
             </div>
             <div class="review-cta-wrap">
-              <a class="social-btn primary" href="${infoData.googleReviewsUrl}" target="_blank" rel="noopener">Lascia una recensione</a>
+              <a class="social-btn primary" href="${GOOGLE_REVIEWS_URL}" target="_blank" rel="noopener">Lasciaci una recensione</a>
             </div>
 
-            <div class="location-card">
-              <div class="location-head">
-                <div>
-                  <span class="location-badge">Dove siamo</span>
-                  <div class="location-address">${infoData.indirizzo}</div>
-                </div>
-                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=${mapsQuery}" target="_blank" rel="noopener">
-                  Indicazioni Maps
-                </a>
-              </div>
-              <div class="map-frame">
-                <iframe
-                  loading="lazy"
-                  referrerpolicy="no-referrer-when-downgrade"
-                  src="https://maps.google.com/maps?q=${mapsQuery}&t=&z=16&ie=UTF8&iwloc=&output=embed"
-                  title="Masseria Francesca">
-                </iframe>
-              </div>
+            <div class="map-frame">
+              <iframe
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                src="https://maps.google.com/maps?q=${MAPS_QUERY}&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                title="Mappa Masseria Francesca">
+              </iframe>
+            </div>
+
+            <div class="info-box-item" style="margin-top:14px;margin-bottom:4px;">
+              <strong>Indirizzo</strong>
+              <div>${ADDRESS_TEXT}</div>
+              <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=${MAPS_QUERY}" target="_blank" rel="noopener">
+                Apri indicazioni su Google Maps
+              </a>
             </div>
           </div>`;
         return;
@@ -1440,7 +1355,7 @@
               ? '<p class="muted">Nessun piatto selezionato al momento.</p>'
               : rows.map(r => `
                 <div class="waiter-row">
-                  <div><strong>${r.qty}×</strong> ${r.nome}</div>
+                  <div><strong>${r.qty}×</strong> ${r.nome} <span class="muted">(${r.zoneTitle})</span></div>
                   <strong>${formatEur(r.prezzo * r.qty)}</strong>
                 </div>`).join("")}
             <p style="margin-top:16px;font-size:20px;"><strong>Totale stimato: ${formatEur(total)}</strong></p>
@@ -1451,7 +1366,7 @@
 
       const zoneButtons = SOURCES
         .filter(s => zones[s.key]?.attiva)
-        .map(s => `<button class="zone-btn ${activeZone === s.key ? "active" : ""}" onclick="activeZone='${s.key}';activeSectionIndex=0;render();centerActiveSectionTab(false);">${zones[s.key].titolo}</button>`)
+        .map(s => `<button class="zone-btn ${activeZone === s.key ? "active" : ""}" onclick="activeZone='${s.key}';activeSectionIndex=0;render();">${zones[s.key].titolo}</button>`)
         .join("");
 
       const currentZone = zones[activeZone];
@@ -1468,22 +1383,20 @@
 
       if (activeSectionIndex >= sections.length) activeSectionIndex = 0;
       const sec = sections[activeSectionIndex];
-      const fixedIdx = sections.findIndex(s => isTastingMenuSection(s.nome));
-      const isFixedMenuPage = isTastingMenuSection(sec.nome);
-      const sectionTitle = formatTastingSectionTitle(sec.nome);
+      const fixedIdx = sections.findIndex(s => slugify(s.nome) === "sec-menu-fissi");
+      const isFixedMenuPage = slugify(sec.nome) === "sec-menu-fissi";
       const dishes = sec.piatti || [];
 
       const pagerHtml = `
         <div class="section-pager" role="navigation" aria-label="Pagine del menù">
           ${sections.map((s, idx) => {
-            const isFixed = isTastingMenuSection(s.nome);
-            const label = formatTastingSectionTitle(s.nome);
+            const isFixed = slugify(s.nome) === "sec-menu-fissi";
             return `
               <button
                 type="button"
                 class="sec-page-btn ${isFixed ? "fixed-tab" : ""} ${idx === activeSectionIndex ? "active" : ""}"
                 onclick="openSectionPage(${idx})"
-              >${label}</button>
+              >${s.nome}</button>
             `;
           }).join("")}
         </div>`;
@@ -1492,14 +1405,13 @@
         ? `
           <div class="fixed-spotlight">
             <div>
-              <strong>Menù Degustazione di mare e terra</strong>
-              <span>Percorsi completi con bevande incluse</span>
+              <strong>Menù Fissi di Mare e Terra</strong>
+              <span>Percorsi completi con bevande incluse (35 € / 45 € a persona)</span>
             </div>
             <button type="button" class="fixed-spotlight-btn" onclick="openSectionPage(${fixedIdx})">Scopri i menù</button>
           </div>`
         : "";
 
-      let lastSubsec = "";
       const dishesHtml = dishes.map(p => {
         const k = `${activeZone}:${p.id}`;
         const qty = cart[k]?.qty || 0;
@@ -1514,41 +1426,34 @@
 
         if (isFixedMenuPage) {
           const courses = parseFixedMenuCourses(p.descrizione);
-          const highlightedLabels = getFixedMenuAltLabels(p.nome);
           return `
             <div class="item fixed-menu-card ${isOff ? "off" : ""}">
               <div class="fixed-menu-top">
-                <div class="fixed-menu-title">${formatTastingCardTitle(p.nome)}${isOff ? '<span class="badge-off">Esaurito</span>' : ""}</div>
+                <div>
+                  <div class="fixed-kicker">Menù Degustazione</div>
+                  <div class="fixed-menu-title">${p.nome}${isOff ? '<span class="badge-off">Esaurito</span>' : ""}</div>
+                </div>
+                <div class="fixed-price-pill">${formatEur(p.prezzo)} / persona</div>
               </div>
-              <div class="course-flow">
-                ${courses.map(c => {
-                  const hasAlt = /(?:in\s+alternativa|oppure)/i.test(c.content || "");
-                  const isHighlighted = hasAlt && highlightedLabels.has(c.label);
+              <div class="course-grid">
+                ${courses.map((c, cIdx) => {
+                  const isLastOdd = courses.length % 2 === 1 && cIdx === courses.length - 1;
                   return `
-                    <div class="course-row">
+                    <div class="course-row ${isLastOdd ? "full-span" : ""}">
                       <div class="course-label">${c.label}</div>
-                      <div class="course-text">${renderCourseContent(c.content, isHighlighted)}</div>
+                      <div class="course-text">${c.content}</div>
                     </div>
                   `;
                 }).join("")}
               </div>
               <div class="fixed-menu-footer">
                 <div class="allergens" style="margin-top:0;"><strong>Allergeni:</strong> ${allergensText}</div>
-                <div class="controls">
-                  <div class="price">${formatEur(p.prezzo)}</div>
-                  ${qtyControl}
-                </div>
+                ${qtyControl}
               </div>
             </div>`;
         }
 
-        const subsecHeader = (p.subsezione && p.subsezione !== lastSubsec)
-          ? `<div class="subsec-header">${p.subsezione}</div>`
-          : "";
-        if (p.subsezione) lastSubsec = p.subsezione;
-
         return `
-          ${subsecHeader}
           <div class="item ${isOff ? "off" : ""}">
             ${p.foto ? `<img src="${p.foto}" alt="${p.nome}">` : ""}
             <div class="meta">
@@ -1571,7 +1476,7 @@
         ${currentZone.avviso ? `<div class="notice">${currentZone.avviso}</div>` : ""}
         <section class="card page-card">
           <div class="page-header">
-            <h3 class="sec-title">${sectionTitle}</h3>
+            <h3 class="sec-title">${sec.nome}</h3>
           </div>
           ${dishesHtml}
         </section>`;
