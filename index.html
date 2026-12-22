@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Masseria Francesca — Menù Digitale</title>
   <meta name="description" content="Menù fissi, piatti alla carta e informazioni a Crispiano (TA).">
-  <link rel="icon" href="./img/logo.jpg?v=38">
+  <link rel="icon" href="./logo.jpg?v=39">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Masseria Francesca — Menù Digitale">
   <meta property="og:description" content="Menù fissi, piatti alla carta e informazioni a Crispiano (TA).">
-  <meta property="og:image" content="https://arcadia4946.github.io/menu-masseria-francesca/img/logo.jpg?v=38">
+  <meta property="og:image" content="https://arcadia4946.github.io/menu-masseria-francesca/logo.jpg?v=39">
   <meta property="og:url" content="https://arcadia4946.github.io/menu-masseria-francesca/">
   <style>
     :root {
@@ -228,6 +228,7 @@
       color: var(--forest);
     }
     .subsec-header {
+      position: static;
       margin: 22px 0 6px;
       padding: 8px 12px;
       border-left: 4px solid var(--gold);
@@ -766,9 +767,9 @@
   </div>
 
   <script>
-    const VERSION = "38";
-    const LOGO_URL = `./img/logo-albero.png?v=${VERSION}`;
-    const LOGO_FALLBACK_URL = `./img/logo.jpg?v=${VERSION}`;
+    const VERSION = "39";
+    const LOGO_URL = `./logo-albero.png?v=${VERSION}`;
+    const LOGO_FALLBACK_URL = `./logo.jpg?v=${VERSION}`;
     const MENU_FISSI_FILE = "./data/menu-fissi.json";
     const INFO_FILE = "./data/info.json";
 
@@ -894,7 +895,7 @@
         return toSentenceCaseDish(cleanAlternativeText(raw));
       }
       const chipClass = highlightAlt ? "alt-chip featured" : "alt-chip";
-      const chipLabel = highlightAlt ? "★ In alternativa" : "In alternativa";
+      const chipLabel = "In alternativa";
       return parts
         .map((part, idx) => {
           const formatted = toSentenceCaseDish(cleanAlternativeText(part));
