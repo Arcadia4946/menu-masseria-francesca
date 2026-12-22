@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Masseria Francesca — Menu Digitale</title>
   <meta name="description" content="Menu fissi, piatti alla carta e informazioni a Crispiano (TA).">
-  <link rel="icon" href="./img/logo.jpg?v=14">
+  <link rel="icon" href="./img/logo.jpg?v=16">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Masseria Francesca — Menu Digitale">
   <meta property="og:description" content="Menu fissi, piatti alla carta e informazioni a Crispiano (TA).">
-  <meta property="og:image" content="https://arcadia4946.github.io/menu-masseria-francesca/img/logo.jpg?v=14">
+  <meta property="og:image" content="https://arcadia4946.github.io/menu-masseria-francesca/img/logo.jpg?v=16">
   <meta property="og:url" content="https://arcadia4946.github.io/menu-masseria-francesca/">
   <style>
     :root {
@@ -127,9 +127,12 @@
       text-align: center;
       color: var(--muted);
       font-size: 13.5px;
-      margin: 0 0 14px;
+      margin: 0 0 12px;
     }
     .section-pager {
+      position: sticky;
+      top: var(--nav-h);
+      z-index: 22;
       display: flex;
       gap: 8px;
       overflow-x: auto;
@@ -138,6 +141,7 @@
       background: var(--paper);
       border: 1px solid var(--line);
       border-radius: 14px;
+      box-shadow: 0 6px 18px rgba(29, 36, 32, .08);
       scrollbar-width: none;
     }
     .section-pager::-webkit-scrollbar { display: none; }
@@ -186,14 +190,6 @@
       font-weight: 600;
       color: var(--forest);
     }
-    .page-counter {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--gold);
-      letter-spacing: .06em;
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
     .item {
       display: flex;
       justify-content: space-between;
@@ -237,7 +233,6 @@
       font-size: 13.5px;
       line-height: 1.5;
     }
-    /* Grafica dedicata per Menu fissi */
     .fixed-menu-card {
       flex-direction: column;
       align-items: stretch;
@@ -351,28 +346,6 @@
     }
     .qty button:disabled { background: #c5cac6; cursor: not-allowed; }
     .qty span { min-width: 18px; text-align: center; font-weight: 700; font-size: 14px; }
-    .page-nav-footer {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1px solid var(--line);
-    }
-    .page-nav-btn {
-      border: 1px solid var(--forest);
-      background: var(--paper);
-      color: var(--forest);
-      padding: 9px 15px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 13.5px;
-      cursor: pointer;
-    }
-    .page-nav-btn:disabled {
-      opacity: .4;
-      cursor: not-allowed;
-    }
     .notice {
       background: #fbf5e6;
       border: 1px solid #ead8b3;
@@ -493,7 +466,7 @@
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
-      margin-bottom: 18px;
+      margin-bottom: 10px;
     }
     .social-btn {
       flex: 1 1 170px;
@@ -507,7 +480,12 @@
       background: var(--paper);
       color: var(--forest);
     }
+    .review-cta-wrap {
+      margin-bottom: 18px;
+    }
     .social-btn.primary {
+      display: block;
+      width: 100%;
       background: var(--forest);
       color: #fff;
       border-color: var(--forest);
@@ -620,7 +598,7 @@
   </div>
 
   <script>
-    const VERSION = "14";
+    const VERSION = "16";
     const LOGO_URL = `./img/logo.jpg?v=${VERSION}`;
     const MENU_FISSI_FILE = "./data/menu-fissi.json";
     const PHONE_DISPLAY = "+39 329 384 8270";
@@ -854,9 +832,11 @@
             </div>
 
             <div class="social-links">
-              <a class="social-btn primary" href="${GOOGLE_REVIEWS_URL}" target="_blank" rel="noopener">Recensioni Google</a>
               <a class="social-btn" href="${INSTAGRAM_URL}" target="_blank" rel="noopener">Instagram</a>
               <a class="social-btn" href="${FACEBOOK_URL}" target="_blank" rel="noopener">Facebook</a>
+            </div>
+            <div class="review-cta-wrap">
+              <a class="social-btn primary" href="${GOOGLE_REVIEWS_URL}" target="_blank" rel="noopener">Lasciaci una recensione</a>
             </div>
 
             <div class="map-frame">
@@ -989,13 +969,8 @@
         <section class="card page-card">
           <div class="page-header">
             <h3 class="sec-title">${sec.nome}</h3>
-            <span class="page-counter">Pagina ${activeSectionIndex + 1} di ${sections.length}</span>
           </div>
           ${dishesHtml}
-          <div class="page-nav-footer">
-            <button type="button" class="page-nav-btn" onclick="openSectionPage(${activeSectionIndex - 1})" ${activeSectionIndex === 0 ? "disabled" : ""}>← Sezione precedente</button>
-            <button type="button" class="page-nav-btn" onclick="openSectionPage(${activeSectionIndex + 1})" ${activeSectionIndex >= sections.length - 1 ? "disabled" : ""}>Sezione successiva →</button>
-          </div>
         </section>`;
     }
 
