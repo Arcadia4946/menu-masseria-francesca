@@ -17,6 +17,8 @@
       --line: #e2dacb;
       --danger-bg: #f8ece9;
       --danger-ink: #8a352a;
+      --nav-h: 56px;
+      --cats-h: 54px;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -55,21 +57,26 @@
     nav {
       display: flex;
       justify-content: center;
+      align-items: center;
       gap: 8px;
-      padding: 10px 12px;
-      background: rgba(251, 249, 245, .96);
-      backdrop-filter: blur(8px);
+      min-height: var(--nav-h);
+      padding: 8px 12px;
+      background: var(--paper);
       border-bottom: 1px solid var(--line);
       position: sticky;
       top: 0;
       z-index: 30;
-      flex-wrap: wrap;
+      overflow-x: auto;
+      white-space: nowrap;
+      scrollbar-width: none;
     }
+    nav::-webkit-scrollbar { display: none; }
     nav button {
+      flex: 0 0 auto;
       border: 1px solid var(--line);
       background: var(--card);
       color: var(--ink);
-      padding: 9px 16px;
+      padding: 8px 15px;
       border-radius: 999px;
       font-weight: 600;
       font-size: 14px;
@@ -91,7 +98,7 @@
       display: flex;
       justify-content: center;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       flex-wrap: wrap;
     }
     .zone-btn {
@@ -110,22 +117,32 @@
       color: #fff;
       box-shadow: 0 4px 12px rgba(154, 119, 73, .22);
     }
-    .sticky-cats {
+    .menu-summary {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13.5px;
+      margin: 0 0 12px;
+    }
+    .sticky-cats-wrap {
       position: sticky;
-      top: 56px;
+      top: var(--nav-h);
       z-index: 22;
+      background: var(--bg);
+      padding: 6px 0 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+    .sticky-cats {
       display: flex;
       gap: 8px;
       overflow-x: auto;
-      padding: 10px 8px;
-      margin-bottom: 16px;
-      background: rgba(251, 249, 245, .96);
-      backdrop-filter: blur(8px);
+      padding: 8px 10px;
+      background: var(--paper);
       border: 1px solid var(--line);
-      border-radius: 14px;
-      box-shadow: 0 6px 18px rgba(29, 36, 32, .06);
-      scrollbar-width: thin;
+      border-radius: 12px;
+      scrollbar-width: none;
     }
+    .sticky-cats::-webkit-scrollbar { display: none; }
     .cat-pill {
       flex: 0 0 auto;
       text-decoration: none;
@@ -134,7 +151,7 @@
       color: var(--forest);
       background: var(--card);
       border: 1px solid var(--gold-soft);
-      padding: 7px 14px;
+      padding: 6px 13px;
       border-radius: 999px;
       transition: .15s ease;
     }
@@ -148,12 +165,12 @@
       border: 1px solid var(--line);
       border-radius: 16px;
       padding: 20px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
       box-shadow: 0 8px 24px rgba(29, 36, 32, .05);
     }
     .macro-card {
       border-top: 4px solid var(--gold);
-      scroll-margin-top: 118px;
+      scroll-margin-top: calc(var(--nav-h) + var(--cats-h) + 20px);
     }
     .macro-header {
       padding-bottom: 12px;
@@ -458,10 +475,9 @@
     }
     .muted { color: var(--muted); font-size: 13.5px; }
     @media (max-width: 600px) {
+      nav { justify-content: flex-start; }
       .item { flex-wrap: wrap; }
       .controls { width: 100%; justify-content: space-between; padding-top: 4px; }
-      .sticky-cats { top: 96px; }
-      .macro-card { scroll-margin-top: 158px; }
     }
   </style>
 </head>
@@ -492,10 +508,10 @@
   </div>
 
   <script>
-    const VERSION = "5";
-    const LOGO_URL = "./img/logo.jpg";
-    const PHONE_DISPLAY = "+39 388 452 9867";
-    const PHONE_HREF = "tel:+393884529867";
+    const VERSION = "8";
+    const LOGO_URL = `./img/logo.jpg?v=${VERSION}`;
+    const PHONE_DISPLAY = "+39 329 384 8270";
+    const PHONE_HREF = "tel:+393293848270";
     const ADDRESS_TEXT = "Contrada Cigliano, 137/A — 74012 Crispiano (TA)";
     const MAPS_QUERY = encodeURIComponent("Contrada Cigliano 137/A, Crispiano TA");
     const GOOGLE_REVIEWS_URL = "https://g.page/r/Ce9yPVkuAydXEAE/review";
@@ -673,7 +689,7 @@
       const cards = Array.from(document.querySelectorAll(".macro-card"));
       if (!cards.length) return;
       const onScroll = () => {
-        const offset = window.innerWidth <= 600 ? 175 : 135;
+        const offset = 136;
         let currentSlug = cards[0].id;
         for (const card of cards) {
           if (card.getBoundingClientRect().top <= offset) {
@@ -831,7 +847,8 @@
 
       app.innerHTML = `
         <div class="zone-tabs">${zoneButtons}</div>
-        ${stickyCatsHtml ? `<div class="sticky-cats">${stickyCatsHtml}</div>` : ""}
+        <p class="menu-summary">Menu fissi, piatti alla carta e coperto da 2,00 €.</p>
+        ${stickyCatsHtml ? `<div class="sticky-cats-wrap"><div class="sticky-cats">${stickyCatsHtml}</div></div>` : ""}
         ${currentZone.avviso ? `<div class="notice">${currentZone.avviso}</div>` : ""}
         ${sectionsHtml}`;
 
