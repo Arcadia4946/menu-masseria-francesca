@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Masseria Francesca — Menù Digitale</title>
   <meta name="description" content="Menù fissi, piatti alla carta e informazioni a Crispiano (TA).">
-  <link rel="icon" href="./img/logo.jpg?v=33">
+  <link rel="icon" href="./img/logo.jpg?v=34">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Masseria Francesca — Menù Digitale">
   <meta property="og:description" content="Menù fissi, piatti alla carta e informazioni a Crispiano (TA).">
-  <meta property="og:image" content="https://arcadia4946.github.io/menu-masseria-francesca/img/logo.jpg?v=33">
+  <meta property="og:image" content="https://arcadia4946.github.io/menu-masseria-francesca/img/logo.jpg?v=34">
   <meta property="og:url" content="https://arcadia4946.github.io/menu-masseria-francesca/">
   <style>
     :root {
@@ -343,6 +343,12 @@
       border-radius: 12px;
       padding: 13px 15px;
     }
+    .course-row.alt-highlight {
+      background: linear-gradient(180deg, #fffdf7 0%, #f7ebd2 100%);
+      border: 1.5px solid var(--gold);
+      border-left: 5px solid var(--forest);
+      box-shadow: 0 6px 16px rgba(154, 119, 73, .16);
+    }
     .course-row.full-span {
       grid-column: 1 / -1;
       background: #fbf8f1;
@@ -385,6 +391,14 @@
       letter-spacing: .08em;
       text-transform: uppercase;
       white-space: nowrap;
+    }
+    .alt-chip.featured {
+      background: var(--gold);
+      color: #fff;
+      border-color: var(--forest);
+      padding: 4px 12px;
+      font-size: 11.5px;
+      box-shadow: 0 2px 8px rgba(39, 56, 46, .16);
     }
     .fixed-menu-footer {
       display: flex;
@@ -503,37 +517,36 @@
     }
     .info-story p { margin: 0; }
     .hours-card {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 18px;
       background: var(--paper);
-      border: 1px solid var(--gold-soft);
-      border-left: 4px solid var(--gold);
-      border-radius: 14px;
-      padding: 16px 18px;
-      margin-bottom: 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
     }
     .hours-title {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: .12em;
       color: var(--gold);
-      margin-bottom: 10px;
     }
-    .hours-row {
+    .hours-list {
       display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 12px;
-      padding: 8px 0;
-      border-bottom: 1px dashed var(--line);
-      font-size: 14.5px;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      font-size: 14px;
     }
-    .hours-row:last-of-type { border-bottom: 0; }
-    .hours-day { font-weight: 700; color: var(--forest); }
-    .hours-time { color: var(--ink); text-align: right; }
-    .hours-note {
-      margin-top: 10px;
-      font-size: 13px;
-      color: var(--muted);
+    .hours-pill {
+      color: var(--ink);
+    }
+    .hours-pill strong {
+      color: var(--forest);
+      font-weight: 700;
     }
     .phone-card {
       display: flex;
@@ -739,7 +752,7 @@
   </div>
 
   <script>
-    const VERSION = "33";
+    const VERSION = "34";
     const LOGO_URL = `./img/logo.jpg?v=${VERSION}`;
     const MENU_FISSI_FILE = "./data/menu-fissi.json";
     const INFO_FILE = "./data/info.json";
@@ -755,12 +768,12 @@
       googleReviewsUrl: "https://g.page/r/Ce9yPVkuAydXEAE/review",
       instagramUrl: "https://www.instagram.com/masseriafrancesca.crispiano/",
       facebookUrl: "https://www.facebook.com/profile.php?id=61596512617934",
-      orariTitolo: "Orari di apertura",
+      orariTitolo: "Orari",
       orari: [
-        { giorni: "Lunedì – Venerdì", fascia: "19:30 – 00:00" },
-        { giorni: "Sabato – Domenica", fascia: "12:30 – 15:00 • 19:30 – 00:00" }
+        { giorni: "Lun – Dom", fascia: "19:30 – 00:00" },
+        { giorni: "Sab – Dom (pranzo)", fascia: "12:30 – 15:00" }
       ],
-      orariNota: "Aperti dal lunedì alla domenica a cena (19:30 – mezzanotte); sabato e domenica anche a pranzo (12:30 – 15:00)."
+      orariNota: ""
     };
 
     const SOURCES = [
@@ -936,22 +949,31 @@
         .join("");
     }
 
-    function renderCourseContent(content) {
+    function renderCourseContent(content, highlightAlt = false) {
       const raw = String(content || "").trim();
       if (!raw) return "";
       const parts = raw.split(/\s*(?:in\s+alternativa(?:\s+a)?|oppure)\s*/i);
       if (parts.length === 1) {
         return toSentenceCaseDish(raw);
       }
+      const chipClass = highlightAlt ? "alt-chip featured" : "alt-chip";
+      const chipLabel = highlightAlt ? "★ In alternativa" : "In alternativa";
       return parts
         .map((part, idx) => {
           const formatted = toSentenceCaseDish(part);
           if (idx === 0) return `<div>${formatted}</div>`;
           return `
-            <div class="alt-divider"><span class="alt-chip">In alternativa</span></div>
-            <div>${formatted}</div>`;
+            <div class="alt-divider"><span class="${chipClass}">${chipLabel}</span></div>
+            <div style="${highlightAlt ? "font-weight:700;color:var(--forest);" : ""}">${formatted}</div>`;
         })
         .join("");
+    }
+
+    function getFixedMenuAltLabels(menuName) {
+      const name = String(menuName || "").toLowerCase();
+      if (name.includes("mare")) return new Set(["Secondo piatto"]);
+      if (name.includes("terra")) return new Set(["Primo piatto", "Secondo piatto"]);
+      return new Set();
     }
 
     function inferAllergens(item, sectionName) {
@@ -1228,12 +1250,8 @@
 
       if (view === "info") {
         const mapsQuery = encodeURIComponent(infoData.mapsQuery || infoData.indirizzo || DEFAULT_INFO.mapsQuery);
-        const hoursRowsHtml = (infoData.orari || [])
-          .map(r => `
-            <div class="hours-row">
-              <span class="hours-day">${r.giorni || ""}</span>
-              <span class="hours-time">${r.fascia || ""}</span>
-            </div>`)
+        const hoursPillsHtml = (infoData.orari || [])
+          .map(r => `<span class="hours-pill"><strong>${r.giorni || ""}:</strong> ${r.fascia || ""}</span>`)
           .join("");
 
         app.innerHTML = `
@@ -1251,8 +1269,7 @@
 
             <div class="hours-card">
               <div class="hours-title">${infoData.orariTitolo}</div>
-              ${hoursRowsHtml}
-              ${infoData.orariNota ? `<div class="hours-note">${infoData.orariNota}</div>` : ""}
+              <div class="hours-list">${hoursPillsHtml}</div>
             </div>
 
             <div class="phone-card">
@@ -1376,6 +1393,7 @@
 
         if (isFixedMenuPage) {
           const courses = parseFixedMenuCourses(p.descrizione);
+          const highlightedLabels = getFixedMenuAltLabels(p.nome);
           return `
             <div class="item fixed-menu-card ${isOff ? "off" : ""}">
               <div class="fixed-menu-top">
@@ -1388,10 +1406,12 @@
               <div class="course-grid">
                 ${courses.map((c, cIdx) => {
                   const isLastOdd = courses.length % 2 === 1 && cIdx === courses.length - 1;
+                  const hasAlt = /\s*(?:in\s+alternativa(?:\s+a)?|oppure)\s*/i.test(c.content || "");
+                  const isHighlighted = hasAlt && highlightedLabels.has(c.label);
                   return `
-                    <div class="course-row ${isLastOdd ? "full-span" : ""}">
+                    <div class="course-row ${isHighlighted ? "alt-highlight" : ""} ${isLastOdd ? "full-span" : ""}">
                       <div class="course-label">${c.label}</div>
-                      <div class="course-text">${renderCourseContent(c.content)}</div>
+                      <div class="course-text">${renderCourseContent(c.content, isHighlighted)}</div>
                     </div>
                   `;
                 }).join("")}
