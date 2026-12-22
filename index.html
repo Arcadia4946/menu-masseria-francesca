@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Masseria Francesca — Menù Digitale</title>
   <meta name="description" content="Menù fissi, piatti alla carta e informazioni a Crispiano (TA).">
-  <link rel="icon" href="./img/logo.jpg?v=28">
+  <link rel="icon" href="./img/logo.jpg?v=32">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Masseria Francesca — Menù Digitale">
   <meta property="og:description" content="Menù fissi, piatti alla carta e informazioni a Crispiano (TA).">
-  <meta property="og:image" content="https://arcadia4946.github.io/menu-masseria-francesca/img/logo.jpg?v=28">
+  <meta property="og:image" content="https://arcadia4946.github.io/menu-masseria-francesca/img/logo.jpg?v=32">
   <meta property="og:url" content="https://arcadia4946.github.io/menu-masseria-francesca/">
   <style>
     :root {
@@ -485,16 +485,56 @@
       color: var(--forest);
       letter-spacing: .06em;
     }
+    .info-tagline {
+      margin: 0 0 14px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: 17px;
+      color: var(--gold);
+      letter-spacing: .03em;
+    }
     .info-story {
       max-width: 660px;
       margin: 0 auto;
-      text-align: left;
+      text-align: center;
       color: var(--muted);
-      font-size: 15px;
-      line-height: 1.65;
+      font-size: 15.5px;
+      line-height: 1.7;
     }
-    .info-story p { margin: 0 0 10px; }
-    .info-story p:last-child { margin-bottom: 0; }
+    .info-story p { margin: 0; }
+    .hours-card {
+      background: var(--paper);
+      border: 1px solid var(--gold-soft);
+      border-left: 4px solid var(--gold);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+    .hours-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--line);
+      font-size: 14.5px;
+    }
+    .hours-row:last-of-type { border-bottom: 0; }
+    .hours-day { font-weight: 700; color: var(--forest); }
+    .hours-time { color: var(--ink); text-align: right; }
+    .hours-note {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
     .phone-card {
       display: flex;
       align-items: center;
@@ -699,17 +739,30 @@
   </div>
 
   <script>
-    const VERSION = "28";
+    const VERSION = "32";
     const LOGO_URL = `./img/logo.jpg?v=${VERSION}`;
     const MENU_FISSI_FILE = "./data/menu-fissi.json";
-    const PHONE_DISPLAY = "+39 329 384 8270";
-    const PHONE_HREF = "tel:+393293848270";
-    const WHATSAPP_URL = "https://wa.me/393293848270?text=" + encodeURIComponent("Ciao Masseria Francesca, vorrei informazioni per prenotare.");
-    const ADDRESS_TEXT = "Contrada Cigliano, 137/A — 74012 Crispiano (TA)";
-    const MAPS_QUERY = encodeURIComponent("Contrada Cigliano 137/A, Crispiano TA");
-    const GOOGLE_REVIEWS_URL = "https://g.page/r/Ce9yPVkuAydXEAE/review";
-    const INSTAGRAM_URL = "https://www.instagram.com/masseriafrancesca.crispiano/";
-    const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61596512617934";
+    const INFO_FILE = "./data/info.json";
+
+    const DEFAULT_INFO = {
+      tagline: "Il gusto autentico della Puglia",
+      descrizione: "Nel cuore della campagna pugliese, Masseria Francesca è un luogo dove ritrovare il piacere della buona cucina e dell'ospitalità di una volta. Tra sapori della tradizione, ingredienti del territorio e attenzione per ogni dettaglio, vi accogliamo in un ambiente dove sentirsi a casa.",
+      telefonoDisplay: "+39 329 384 8270",
+      telefonoHref: "tel:+393293848270",
+      whatsappUrl: "https://wa.me/393293848270?text=" + encodeURIComponent("Ciao Masseria Francesca, vorrei informazioni per prenotare."),
+      indirizzo: "Contrada Cigliano, 137/A — 74012 Crispiano (TA)",
+      mapsQuery: "Contrada Cigliano 137/A, Crispiano TA",
+      googleReviewsUrl: "https://g.page/r/Ce9yPVkuAydXEAE/review",
+      instagramUrl: "https://www.instagram.com/masseriafrancesca.crispiano/",
+      facebookUrl: "https://www.facebook.com/profile.php?id=61596512617934",
+      orariTitolo: "Orari di apertura",
+      orari: [
+        { giorni: "Pranzo", fascia: "12:30 – 15:30" },
+        { giorni: "Cena", fascia: "19:30 – 23:30" },
+        { giorni: "Giorni", fascia: "Su prenotazione e apertura stagionale" }
+      ],
+      orariNota: "Ti consigliamo di confermare sempre disponibilità e turno tramite chiamata o WhatsApp."
+    };
 
     const SOURCES = [
       { key: "ristorante", file: "./data/ristorante.json" },
@@ -717,12 +770,29 @@
       { key: "piscina",    file: "./data/piscina.json" }
     ];
 
+    const EXTRA_DRINKS = [
+      {
+        id: "birra-peroni-66",
+        nome: "Birra Peroni 66 cl",
+        descrizione: "Birra chiara in bottiglia",
+        prezzo: 4.50,
+        disponibile: true
+      },
+      {
+        id: "peroni-nastro-azzurro-33",
+        nome: "Peroni Nastro Azzurro 33 cl",
+        descrizione: "Birra premium lager in bottiglia",
+        prezzo: 3.00,
+        disponibile: true
+      }
+    ];
+
     const EXTRA_SPIRITS = [
       {
-        id: "amari-std",
-        nome: "Amari",
-        descrizione: "Selezione di amari della casa",
-        prezzo: 3.00,
+        id: "grappa-std",
+        nome: "Grappa",
+        descrizione: "Grappa bianca o barricata",
+        prezzo: 5.00,
         disponibile: true,
         subsezione: "Whiskey, Grappa e Amari"
       },
@@ -735,15 +805,91 @@
         subsezione: "Whiskey, Grappa e Amari"
       },
       {
-        id: "grappa-std",
-        nome: "Grappa",
-        descrizione: "Grappa bianca o barricata",
-        prezzo: 5.00,
+        id: "amari-std",
+        nome: "Amari",
+        descrizione: "Selezione di amari della casa",
+        prezzo: 3.00,
         disponibile: true,
         subsezione: "Whiskey, Grappa e Amari"
       }
     ];
 
+    const EXTRA_PRIMI = [
+      {
+        id: "cavatelli-funghi-salsiccia",
+        nome: "Cavatelli funghi e salsiccia",
+        descrizione: "Pasta fresca pugliese con funghi e salsiccia",
+        prezzo: 10.00,
+        disponibile: true
+      },
+      {
+        id: "risotto-alla-pescatora",
+        nome: "Risotto alla pescatora (minimo 2 porzioni)",
+        descrizione: "Preparato al momento con frutti di mare selezionati",
+        prezzo: 18.00,
+        disponibile: true
+      },
+      {
+        id: "lasagna-al-forno-masseria",
+        nome: "Lasagna al forno della masseria",
+        descrizione: "Ricetta tradizionale cotta al forno",
+        prezzo: 12.00,
+        disponibile: true
+      }
+    ];
+
+    const EXTRA_SECONDI = [
+      {
+        id: "cotoletta-patatine-fritte",
+        nome: "Cotoletta e patatine fritte",
+        descrizione: "Servita con contorno di patatine fritte",
+        prezzo: 8.00,
+        disponibile: true
+      },
+      {
+        id: "tartare-gambero-rosa",
+        nome: "Tartare di gambero rosa",
+        descrizione: "Gambero rosa fresco condito a crudo",
+        prezzo: 12.00,
+        disponibile: true
+      }
+    ];
+
+    const EXTRA_CONTORNI = [
+      {
+        id: "insalata-std",
+        nome: "Insalata",
+        descrizione: "Insalata fresca di stagione",
+        prezzo: 4.00,
+        disponibile: true
+      },
+      {
+        id: "patatine-fritte-std",
+        nome: "Patatine fritte",
+        descrizione: "Dorate e croccanti",
+        prezzo: 5.00,
+        disponibile: true
+      }
+    ];
+
+    const EXTRA_DESSERT = [
+      {
+        id: "dolce-della-casa",
+        nome: "Dolce della casa",
+        descrizione: "Preparazione artigianale della masseria",
+        prezzo: 5.00,
+        disponibile: true
+      },
+      {
+        id: "frutta-std",
+        nome: "Frutta",
+        descrizione: "Selezione di frutta fresca di stagione",
+        prezzo: 6.00,
+        disponibile: true
+      }
+    ];
+
+    let infoData = { ...DEFAULT_INFO };
     let fixedMenusData = null;
     let zones = {};
     let activeZone = "ristorante";
@@ -814,12 +960,12 @@
       const found = [];
 
       const rules = [
-        { label: "Glutine", re: /\b(pasta|paccheri|ravioli|lasagne|spaghetti|rigatoni|penne|tagliatelle|orecchiette|gnocchi|pane|focaccia|pizza|impasto|impasti|frittura|fritto|impanat\w*|crosta|farro|orzo|biscott\w*|torta|crostata|panzerott\w*|calzone)\b/ },
+        { label: "Glutine", re: /\b(pasta|paccheri|ravioli|lasagne|spaghetti|rigatoni|penne|tagliatelle|orecchiette|gnocchi|pane|focaccia|pizza|impasto|impasti|frittura|fritto|impanat\w*|crosta|farro|orzo|biscott\w*|torta|crostata|panzerott\w*|calzone|birra)\b/ },
         { label: "Latte", re: /\b(mozzarella|burrata|burratina|ricotta|stracciatella|formaggio|parmigiano|pecorino|grana|caciocavallo|provola|scamorza|panna|burro|besciamella|latticini|yogurt|gelato|mascarpone)\b/ },
-        { label: "Uova", re: /\b(uova|uovo|carbonara|frittata|maionese|zabaione|tiramisu|tiramisù|pan di spagna|sfoglia)\b/ },
+        { label: "Uova", re: /\b(uova|uovo|carbonara|frittata|maionese|zabaione|tiramisu|tiramisù|pan di spagna|sfoglia|cotoletta)\b/ },
         { label: "Pesce", re: /\b(orata|branzino|spigola|tonno|salmone|alici|acciughe|sarde|baccala|baccalà|stoccafisso|sgombro|spada|triglia|pesce)\b/ },
-        { label: "Crostacei", re: /\b(gamberi|gamberetti|mazzancolle|scampi|astice|aragosta|granchio|crostacei)\b/ },
-        { label: "Molluschi", re: /\b(polpo|seppia|seppie|calamari|totani|cozze|vongole|lupini di mare|ostriche|lumache|molluschi)\b/ },
+        { label: "Crostacei", re: /\b(gamberi|gamberetti|gambero|mazzancolle|scampi|astice|aragosta|granchio|crostacei)\b/ },
+        { label: "Molluschi", re: /\b(polpo|seppia|seppie|calamari|totani|cozze|vongole|lupini di mare|ostriche|lumache|molluschi|pescatora)\b/ },
         { label: "Frutta a guscio", re: /\b(mandorle|noci|nocciole|pistacchi|pinoli|anacardi|noci pecan|frutta secca|frutta a guscio)\b/ },
         { label: "Arachidi", re: /\b(arachidi|noccioline|burro d'arachidi)\b/ },
         { label: "Soia", re: /\b(soia|salsa di soia|tofu|edamame)\b/ },
@@ -885,26 +1031,66 @@
       });
     }
 
-    function applyDrinksCustomizations(sections) {
+    function mergeUniqueByName(existing, additions) {
+      const seen = new Set(existing.map(p => String(p.nome || "").trim().toLowerCase()));
+      const merged = [...existing];
+      for (const item of additions) {
+        const key = String(item.nome || "").trim().toLowerCase();
+        if (!seen.has(key)) {
+          seen.add(key);
+          merged.push(item);
+        }
+      }
+      return merged;
+    }
+
+    function applyMenuCustomizations(sections) {
       return sections.map(sec => {
-        const isDrinks = slugify(sec.nome).includes("bevande");
-        if (!isDrinks) return sec;
+        const slug = slugify(sec.nome);
+        let items = Array.isArray(sec.piatti) ? [...sec.piatti] : [];
 
-        const cleanedItems = (sec.piatti || []).map(p => {
-          const isWineGlass = /calice\s+di\s+vino/i.test(`${p.nome || ""} ${p.descrizione || ""}`);
-          if (!isWineGlass) return p;
-          return {
-            ...p,
-            nome: String(p.nome || "").replace(/\s*\blocale\b/gi, "").replace(/\s{2,}/g, " ").trim(),
-            descrizione: String(p.descrizione || "").replace(/\s*\blocale\b/gi, "").replace(/\s{2,}/g, " ").trim()
+        if (slug.includes("bevande")) {
+          items = items.map(p => {
+            const isWineGlass = /calice\s+di\s+vino/i.test(`${p.nome || ""} ${p.descrizione || ""}`);
+            if (!isWineGlass) return p;
+            return {
+              ...p,
+              nome: String(p.nome || "").replace(/\s*\blocale\b/gi, "").replace(/\s{2,}/g, " ").trim(),
+              descrizione: String(p.descrizione || "").replace(/\s*\blocale\b/gi, "").replace(/\s{2,}/g, " ").trim()
+            };
+          });
+
+          items = mergeUniqueByName(items, EXTRA_DRINKS);
+
+          const nonSpirits = items.filter(p => !/\b(whiskey|whisky|grappa|amari)\b/i.test(p.nome || ""));
+          const existingSpirits = items.filter(p => /\b(whiskey|whisky|grappa|amari)\b/i.test(p.nome || ""));
+          const orderRank = name => {
+            const n = String(name || "").toLowerCase();
+            if (n.includes("grappa")) return 0;
+            if (n.includes("whiskey") || n.includes("whisky")) return 1;
+            if (n.includes("amari") || n.includes("amaro")) return 2;
+            return 3;
           };
-        });
+          const spiritsMap = new Map();
+          for (const s of [...EXTRA_SPIRITS, ...existingSpirits]) {
+            const k = orderRank(s.nome);
+            if (!spiritsMap.has(k)) spiritsMap.set(k, { ...s, subsezione: "Whiskey, Grappa e Amari" });
+          }
+          const orderedSpirits = Array.from(spiritsMap.entries())
+            .sort((a, b) => a[0] - b[0])
+            .map(([, v]) => v);
+          items = [...nonSpirits, ...orderedSpirits];
+        } else if (slug.includes("primi")) {
+          items = mergeUniqueByName(items, EXTRA_PRIMI);
+        } else if (slug.includes("secondi")) {
+          items = mergeUniqueByName(items, EXTRA_SECONDI);
+        } else if (slug.includes("contorni")) {
+          items = mergeUniqueByName(items, EXTRA_CONTORNI);
+        } else if (slug.includes("dessert") || slug.includes("dolci")) {
+          items = mergeUniqueByName(items, EXTRA_DESSERT);
+        }
 
-        const hasSpirits = cleanedItems.some(p => /\b(whiskey|whisky|grappa|amari)\b/i.test(p.nome || ""));
-        return {
-          ...sec,
-          piatti: hasSpirits ? cleanedItems : [...cleanedItems, ...EXTRA_SPIRITS]
-        };
+        return { ...sec, piatti: items };
       });
     }
 
@@ -950,11 +1136,19 @@
             ...(fixedMenusData?.attiva && Array.isArray(fixedMenusData.sezioni) ? fixedMenusData.sezioni : []),
             ...filtered
           ];
-      return applyDrinksCustomizations(base);
+      return applyMenuCustomizations(base);
     }
 
     async function init() {
-      const [fixedRes, ...zoneResults] = await Promise.all([
+      const [infoRes, fixedRes, ...zoneResults] = await Promise.all([
+        (async () => {
+          try {
+            const res = await fetch(`${INFO_FILE}?v=${VERSION}`, { cache: "no-store" });
+            return res.ok ? await res.json() : null;
+          } catch {
+            return null;
+          }
+        })(),
         (async () => {
           try {
             const res = await fetch(`${MENU_FISSI_FILE}?v=${VERSION}`, { cache: "no-store" });
@@ -974,6 +1168,13 @@
         })
       ]);
 
+      if (infoRes && typeof infoRes === "object") {
+        infoData = {
+          ...DEFAULT_INFO,
+          ...infoRes,
+          orari: Array.isArray(infoRes.orari) && infoRes.orari.length ? infoRes.orari : DEFAULT_INFO.orari
+        };
+      }
       fixedMenusData = fixedRes;
       zoneResults.forEach(r => {
         if (r && r.data) zones[r.key] = r.data;
@@ -1027,6 +1228,15 @@
       const app = document.getElementById("app");
 
       if (view === "info") {
+        const mapsQuery = encodeURIComponent(infoData.mapsQuery || infoData.indirizzo || DEFAULT_INFO.mapsQuery);
+        const hoursRowsHtml = (infoData.orari || [])
+          .map(r => `
+            <div class="hours-row">
+              <span class="hours-day">${r.giorni || ""}</span>
+              <span class="hours-time">${r.fascia || ""}</span>
+            </div>`)
+          .join("");
+
         app.innerHTML = `
           <div class="card info-box">
             <div class="info-hero">
@@ -1034,52 +1244,50 @@
                 <img src="${LOGO_URL}" alt="Logo Masseria Francesca" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
                 <span class="logo-fallback" style="display:none;">MF</span>
               </div>
-              <h2>Masseria Francesca</h2>
+              <p class="info-tagline">${infoData.tagline}</p>
               <div class="info-story">
-                <p>
-                  Immersa nella quiete delle campagne di Crispiano, tra ulivi secolari e muretti a secco che raccontano l'identità più autentica della Puglia, Masseria Francesca accoglie gli ospiti con il calore di una casa di famiglia.
-                </p>
-                <p>
-                  La nostra cucina nasce dal rispetto delle stagioni e dal legame diretto con i produttori del territorio: impasti lievitati con cura, verdure dell'orto, carni selezionate e ricette tramandate che uniscono memoria e misura.
-                </p>
-                <p>
-                  Ogni tavola è pensata per prendersi tempo, condividere sapori genuini e vivere un'esperienza rilassata, sia per un pranzo della domenica che per una cena tra amici.
-                </p>
+                <p>${infoData.descrizione}</p>
               </div>
+            </div>
+
+            <div class="hours-card">
+              <div class="hours-title">${infoData.orariTitolo}</div>
+              ${hoursRowsHtml}
+              ${infoData.orariNota ? `<div class="hours-note">${infoData.orariNota}</div>` : ""}
             </div>
 
             <div class="phone-card">
               <div>
                 <div class="phone-label">Prenotazioni &amp; Informazioni</div>
-                <a class="phone-number" href="${PHONE_HREF}">${PHONE_DISPLAY}</a>
+                <a class="phone-number" href="${infoData.telefonoHref}">${infoData.telefonoDisplay}</a>
               </div>
               <div class="phone-actions">
-                <a class="phone-call-btn" href="${PHONE_HREF}">Chiama ora</a>
-                <a class="phone-wa-btn" href="${WHATSAPP_URL}" target="_blank" rel="noopener">WhatsApp</a>
+                <a class="phone-call-btn" href="${infoData.telefonoHref}">Chiama ora</a>
+                <a class="phone-wa-btn" href="${infoData.whatsappUrl}" target="_blank" rel="noopener">WhatsApp</a>
               </div>
             </div>
 
             <div class="social-links">
-              <a class="social-btn" href="${INSTAGRAM_URL}" target="_blank" rel="noopener">Instagram</a>
-              <a class="social-btn" href="${FACEBOOK_URL}" target="_blank" rel="noopener">Facebook</a>
+              <a class="social-btn" href="${infoData.instagramUrl}" target="_blank" rel="noopener">Instagram</a>
+              <a class="social-btn" href="${infoData.facebookUrl}" target="_blank" rel="noopener">Facebook</a>
             </div>
             <div class="review-cta-wrap">
-              <a class="social-btn primary" href="${GOOGLE_REVIEWS_URL}" target="_blank" rel="noopener">Lascia una recensione</a>
+              <a class="social-btn primary" href="${infoData.googleReviewsUrl}" target="_blank" rel="noopener">Lascia una recensione</a>
             </div>
 
             <div class="map-frame">
               <iframe
                 loading="lazy"
                 referrerpolicy="no-referrer-when-downgrade"
-                src="https://maps.google.com/maps?q=${MAPS_QUERY}&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                src="https://maps.google.com/maps?q=${mapsQuery}&t=&z=15&ie=UTF8&iwloc=&output=embed"
                 title="Mappa Masseria Francesca">
               </iframe>
             </div>
 
             <div class="info-box-item" style="margin-top:14px;margin-bottom:4px;">
               <strong>Indirizzo</strong>
-              <div>${ADDRESS_TEXT}</div>
-              <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=${MAPS_QUERY}" target="_blank" rel="noopener">
+              <div>${infoData.indirizzo}</div>
+              <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=${mapsQuery}" target="_blank" rel="noopener">
                 Apri indicazioni su Google Maps
               </a>
             </div>
