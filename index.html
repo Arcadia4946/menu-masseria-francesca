@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Masseria Francesca — Menù Digitale</title>
   <meta name="description" content="Menù fissi, piatti alla carta e informazioni a Crispiano (TA).">
-  <link rel="icon" href="./img/logo.jpg?v=35">
+  <link rel="icon" href="./img/logo.jpg?v=36">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Masseria Francesca — Menù Digitale">
   <meta property="og:description" content="Menù fissi, piatti alla carta e informazioni a Crispiano (TA).">
-  <meta property="og:image" content="https://arcadia4946.github.io/menu-masseria-francesca/img/logo.jpg?v=35">
+  <meta property="og:image" content="https://arcadia4946.github.io/menu-masseria-francesca/img/logo.jpg?v=36">
   <meta property="og:url" content="https://arcadia4946.github.io/menu-masseria-francesca/">
   <style>
     :root {
@@ -767,7 +767,7 @@
   </div>
 
   <script>
-    const VERSION = "35";
+    const VERSION = "36";
     const LOGO_URL = `./img/logo.jpg?v=${VERSION}`;
     const MENU_FISSI_FILE = "./data/menu-fissi.json";
     const INFO_FILE = "./data/info.json";
@@ -834,6 +834,7 @@
     let zones = {};
     let activeZone = "ristorante";
     let activeSectionIndex = 0;
+    let pagerScrollLeft = 0;
     let view = "info";
     let cart = JSON.parse(localStorage.getItem("mf_cart_v1") || "{}");
 
@@ -879,9 +880,8 @@
 
     function cleanAlternativeText(text) {
       return String(text || "")
-        .replace(/\s*\(\s*$/g, "")
-        .replace(/^\s*\)\s*/g, "")
-        .replace(/\(\s*\)/g, "")
+        .replace(/[()]/g, "")
+        .replace(/\s*:\s*/g, " ")
         .replace(/\s{2,}/g, " ")
         .trim();
     }
@@ -1157,15 +1157,12 @@
     }
 
     function openSectionPage(index) {
+      const prevPager = document.querySelector(".section-pager");
+      if (prevPager) pagerScrollLeft = prevPager.scrollLeft;
       activeSectionIndex = Math.max(0, index);
       render();
-      requestAnimationFrame(() => {
-        const pager = document.querySelector(".section-pager");
-        const activeBtn = pager?.querySelectorAll(".sec-page-btn")[activeSectionIndex];
-        if (activeBtn) {
-          activeBtn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
-        }
-      });
+      const nextPager = document.querySelector(".section-pager");
+      if (nextPager) nextPager.scrollLeft = pagerScrollLeft;
     }
 
     function changeQty(zoneKey, item, delta) {
@@ -1279,7 +1276,7 @@
 
       const zoneButtons = SOURCES
         .filter(s => zones[s.key]?.attiva)
-        .map(s => `<button class="zone-btn ${activeZone === s.key ? "active" : ""}" onclick="activeZone='${s.key}';activeSectionIndex=0;render();">${zones[s.key].titolo}</button>`)
+        .map(s => `<button class="zone-btn ${activeZone === s.key ? "active" : ""}" onclick="activeZone='${s.key}';activeSectionIndex=0;pagerScrollLeft=0;render();">${zones[s.key].titolo}</button>`)
         .join("");
 
       const currentZone = zones[activeZone];
