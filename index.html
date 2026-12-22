@@ -5,36 +5,296 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Masseria Francesca — Menu Digitale</title>
   <style>
-    :root { --bg: #f6f4ef; --card: #fff; --ink: #1f2421; --muted: #5e6660; --accent: #2f3e34; --gold: #8c6d46; --line: #e4dfd5; }
+    :root {
+      --bg: #f3efe6;
+      --paper: #fbf9f5;
+      --card: #ffffff;
+      --ink: #1d2420;
+      --muted: #5d665f;
+      --forest: #27382e;
+      --forest-2: #354b3e;
+      --gold: #9a7749;
+      --gold-soft: #e6dac4;
+      --line: #e2dacb;
+      --danger-bg: #f8ece9;
+      --danger-ink: #8a352a;
+    }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--ink); }
-    header { background: var(--accent); color: #fff; padding: 18px 16px; text-align: center; }
-    header h1 { margin: 0; font-size: 22px; letter-spacing: .04em; }
-    header p { margin: 4px 0 0; font-size: 13px; opacity: .9; }
-    nav { display: flex; gap: 8px; padding: 10px 12px; background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 10; flex-wrap: wrap; }
-    nav button { border: 1px solid var(--line); background: #fff; color: var(--ink); padding: 8px 12px; border-radius: 8px; font-weight: 600; cursor: pointer; }
-    nav button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-    main { max-width: 780px; margin: 0 auto; padding: 16px; }
-    .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 14px; }
-    .zone-tabs { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
-    .zone-btn { padding: 7px 12px; border-radius: 999px; border: 1px solid var(--gold); background: transparent; color: var(--gold); font-weight: 600; cursor: pointer; }
-    .zone-btn.active { background: var(--gold); color: #fff; }
-    .sec-title { margin: 18px 0 8px; font-size: 14px; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); border-bottom: 1px solid var(--gold); padding-bottom: 4px; }
-    .item { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px dashed var(--line); align-items: center; }
-    .item.off { opacity: .5; }
-    .item img { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; flex-shrink: 0; }
-    .meta { flex: 1; }
-    .price { font-weight: 700; white-space: nowrap; margin-right: 8px; }
-    .qty { display: flex; align-items: center; gap: 6px; }
-    .qty button { width: 30px; height: 30px; border-radius: 6px; border: 1px solid var(--line); background: #f8f7f4; font-weight: 700; cursor: pointer; }
-    .notice { background: #fbf8f1; border-left: 4px solid var(--gold); padding: 10px 12px; border-radius: 6px; margin-bottom: 12px; font-size: 14px; }
-    .waiter-box { font-size: 20px; line-height: 1.5; }
-    .btn-primary { background: var(--accent); color: #fff; border: 0; padding: 10px 14px; border-radius: 8px; font-weight: 600; cursor: pointer; }
-    .muted { color: var(--muted); font-size: 13px; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #f8f5ee 0%, var(--bg) 65%);
+      color: var(--ink);
+      padding-bottom: 84px;
+    }
+    header {
+      background: linear-gradient(160deg, var(--forest) 0%, #19241d 100%);
+      color: #f9f6ef;
+      padding: 26px 18px 22px;
+      text-align: center;
+      border-bottom: 3px solid var(--gold);
+    }
+    .crest {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: #e6cf9e;
+      border: 1px solid rgba(230, 207, 158, .45);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    header h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(24px, 5vw, 34px);
+      font-weight: 600;
+      letter-spacing: .08em;
+    }
+    header p {
+      margin: 7px 0 0;
+      font-size: 13px;
+      color: rgba(249, 246, 239, .86);
+      letter-spacing: .03em;
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 12px;
+      background: rgba(251, 249, 245, .94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      flex-wrap: wrap;
+    }
+    nav button {
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      transition: .15s ease;
+    }
+    nav button.active {
+      background: var(--forest);
+      color: #fff;
+      border-color: var(--forest);
+      box-shadow: 0 4px 12px rgba(39, 56, 46, .18);
+    }
+    main {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 18px 14px;
+    }
+    .zone-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .zone-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+      background: var(--paper);
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: .04em;
+      cursor: pointer;
+    }
+    .zone-btn.active {
+      background: var(--gold);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(154, 119, 73, .22);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 24px rgba(29, 36, 32, .05);
+    }
+    .menu-frame {
+      border: 1px solid var(--gold-soft);
+      border-radius: 12px;
+      padding: 18px 16px;
+      background: var(--paper);
+    }
+    .sec-title {
+      margin: 22px 0 10px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 19px;
+      font-weight: 600;
+      color: var(--forest);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .sec-title:first-child { margin-top: 2px; }
+    .sec-title::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+    }
+    .item {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 13px 0;
+      border-bottom: 1px dashed var(--line);
+      align-items: center;
+    }
+    .item:last-child { border-bottom: 0; }
+    .item.off { opacity: .52; }
+    .item img {
+      width: 74px;
+      height: 74px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      flex-shrink: 0;
+    }
+    .meta { flex: 1; min-width: 0; }
+    .dish-name {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .badge-off {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-family: system-ui, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--danger-bg);
+      color: var(--danger-ink);
+      vertical-align: middle;
+    }
+    .desc {
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.45;
+    }
+    .price {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--forest);
+      white-space: nowrap;
+    }
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .qty {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 2px 6px;
+    }
+    .qty button {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 0;
+      background: var(--forest);
+      color: #fff;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .qty button:disabled { background: #c5cac6; cursor: not-allowed; }
+    .qty span { min-width: 18px; text-align: center; font-weight: 700; font-size: 14px; }
+    .notice {
+      background: #fbf5e6;
+      border: 1px solid #ead8b3;
+      border-left: 4px solid var(--gold);
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      font-size: 14px;
+      color: #4f3d23;
+    }
+    .waiter-box h2, .info-box h2 {
+      margin: 0 0 12px;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--forest);
+    }
+    .waiter-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px dashed var(--line);
+      font-size: 18px;
+    }
+    .total-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--forest);
+      color: #fff;
+      border-top: 2px solid var(--gold);
+      padding: 12px 18px;
+      z-index: 30;
+    }
+    .total-bar-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .btn-gold {
+      background: var(--gold);
+      color: #fff;
+      border: 0;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--forest);
+      border: 1px solid var(--forest);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 14px;
+    }
+    .muted { color: var(--muted); font-size: 13.5px; }
+    @media (max-width: 600px) {
+      .item { flex-wrap: wrap; }
+      .controls { width: 100%; justify-content: space-between; padding-top: 4px; }
+    }
   </style>
 </head>
 <body>
   <header>
+    <div class="crest">Turismo Rurale • Puglia</div>
     <h1>MASSERIA FRANCESCA</h1>
     <p>Contrada Cigliano, 137/A • Crispiano (TA)</p>
   </header>
@@ -45,7 +305,19 @@
     <button id="tab-info" onclick="setView('info')">Info</button>
   </nav>
 
-  <main id="app"></main>
+  <main id="app">
+    <div class="card"><div class="notice">Caricamento del menu in corso…</div></div>
+  </main>
+
+  <div class="total-bar">
+    <div class="total-bar-inner">
+      <div>
+        <div class="muted" style="color:#e6cf9e;font-size:12px;">Totale stimato</div>
+        <strong id="bar-total" style="font-size:18px;">0,00 €</strong>
+      </div>
+      <button class="btn-gold" onclick="setView('ordine')">Vedi riepilogo cameriere</button>
+    </div>
+  </div>
 
   <script>
     const VERSION = "1";
@@ -60,14 +332,21 @@
     let view = "menu";
     let cart = JSON.parse(localStorage.getItem("mf_cart_v1") || "{}");
 
-    function saveCart() {
-      localStorage.setItem("mf_cart_v1", JSON.stringify(cart));
-      updateBadge();
+    function formatEur(n) {
+      return Number(n || 0).toFixed(2).replace(".", ",") + " €";
     }
 
-    function updateBadge() {
-      const totalQty = Object.values(cart).reduce((acc, row) => acc + row.qty, 0);
+    function saveCart() {
+      localStorage.setItem("mf_cart_v1", JSON.stringify(cart));
+      updateTotals();
+    }
+
+    function updateTotals() {
+      const rows = Object.values(cart);
+      const totalQty = rows.reduce((acc, row) => acc + row.qty, 0);
+      const totalEur = rows.reduce((acc, row) => acc + row.prezzo * row.qty, 0);
       document.getElementById("cart-count").textContent = totalQty;
+      document.getElementById("bar-total").textContent = formatEur(totalEur);
     }
 
     function cleanInactiveCartItems() {
@@ -103,7 +382,7 @@
       if (firstActive) activeZone = firstActive.key;
 
       cleanInactiveCartItems();
-      updateBadge();
+      updateTotals();
       render();
     }
 
@@ -112,95 +391,4 @@
       ["menu", "ordine", "info"].forEach(v => {
         document.getElementById("tab-" + v).classList.toggle("active", v === next);
       });
-      render();
-    }
-
-    function changeQty(zoneKey, item, delta) {
-      if (!zones[zoneKey]?.attiva || item.disponibile === false) return;
-      const key = `${zoneKey}:${item.id}`;
-      const current = cart[key]?.qty || 0;
-      const nextQty = current + delta;
-      if (nextQty <= 0) {
-        delete cart[key];
-      } else {
-        cart[key] = { zoneKey, zoneTitle: zones[zoneKey].titolo, id: item.id, nome: item.nome, prezzo: Number(item.prezzo), qty: nextQty };
-      }
-      saveCart();
-      render();
-    }
-
-    function render() {
-      const app = document.getElementById("app");
-      if (view === "info") {
-        app.innerHTML = `
-          <div class="card">
-            <h2>Masseria Francesca</h2>
-            <p><strong>Indirizzo:</strong> Contrada Cigliano, 137/A — 74012 Crispiano (TA)</p>
-            <p class="muted">Le zone attive del menu vengono aggiornate in tempo reale dalla direzione.</p>
-          </div>`;
-        return;
-      }
-
-      if (view === "ordine") {
-        const rows = Object.values(cart);
-        const total = rows.reduce((s, r) => s + r.prezzo * r.qty, 0);
-        app.innerHTML = `
-          <div class="card waiter-box">
-            <h2>Riepilogo per il cameriere</h2>
-            ${rows.length === 0 ? '<p class="muted">Nessun piatto selezionato al momento.</p>' : rows.map(r => `
-              <div class="item">
-                <div class="meta"><strong>${r.qty}×</strong> ${r.nome} <span class="muted">(${r.zoneTitle})</span></div>
-                <div class="price">${(r.prezzo * r.qty).toFixed(2).replace(".", ",")} €</div>
-              </div>`).join("")}
-            <p style="margin-top:14px;"><strong>Totale stimato: ${total.toFixed(2).replace(".", ",")} €</strong></p>
-            <button class="btn-primary" onclick="cart={};saveCart();render();">Svuota ordine</button>
-          </div>`;
-        return;
-      }
-
-      const zoneButtons = SOURCES
-        .filter(s => zones[s.key]?.attiva)
-        .map(s => `<button class="zone-btn ${activeZone === s.key ? "active" : ""}" onclick="activeZone='${s.key}';render();">${zones[s.key].titolo}</button>`)
-        .join("");
-
-      const currentZone = zones[activeZone];
-      if (!currentZone || !currentZone.attiva) {
-        app.innerHTML = `<div class="card"><div class="notice">Nessuna sezione attiva al momento.</div></div>`;
-        return;
-      }
-
-      const sectionsHtml = (currentZone.sezioni || []).map(sec => `
-        <h3 class="sec-title">${sec.nome}</h3>
-        ${(sec.piatti || []).map(p => {
-          const k = `${activeZone}:${p.id}`;
-          const qty = cart[k]?.qty || 0;
-          const isOff = p.disponibile === false;
-          return `
-            <div class="item ${isOff ? "off" : ""}">
-              ${p.foto ? `<img src="${p.foto}" alt="${p.nome}">` : ""}
-              <div class="meta">
-                <div><strong>${p.nome}</strong> ${isOff ? '<span class="muted">(Esaurito)</span>' : ""}</div>
-                ${p.descrizione ? `<div class="muted">${p.descrizione}</div>` : ""}
-              </div>
-              <div class="price">${Number(p.prezzo).toFixed(2).replace(".", ",")} €</div>
-              <div class="qty">
-                <button onclick='changeQty("${activeZone}", ${JSON.stringify(p).replace(/'/g, "&#39;")}, -1)' ${isOff ? "disabled" : ""}>-</button>
-                <span>${qty}</span>
-                <button onclick='changeQty("${activeZone}", ${JSON.stringify(p).replace(/'/g, "&#39;")}, 1)' ${isOff ? "disabled" : ""}>+</button>
-              </div>
-            </div>`;
-        }).join("")}
-      `).join("");
-
-      app.innerHTML = `
-        <div class="zone-tabs">${zoneButtons}</div>
-        <div class="card">
-          ${currentZone.avviso ? `<div class="notice">${currentZone.avviso}</div>` : ""}
-          ${sectionsHtml}
-        </div>`;
-    }
-
-    init();
-  </script>
-</body>
-</html>
+      render
