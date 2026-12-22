@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Masseria Francesca — Menù Digitale</title>
   <meta name="description" content="Menù degustazione, piatti alla carta e informazioni a Crispiano (TA).">
-  <link rel="icon" href="./logo-albero.png?v=54">
+  <link rel="icon" href="./logo-albero.png?v=56">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Masseria Francesca — Menù Digitale">
   <meta property="og:description" content="Menù degustazione, piatti alla carta e informazioni a Crispiano (TA).">
-  <meta property="og:image" content="https://arcadia4946.github.io/menu-masseria-francesca/logo-albero.png?v=54">
+  <meta property="og:image" content="https://arcadia4946.github.io/menu-masseria-francesca/logo-albero.png?v=56">
   <meta property="og:url" content="https://arcadia4946.github.io/menu-masseria-francesca/">
   <style>
     :root {
@@ -145,8 +145,7 @@
       overflow-x: auto;
       padding: 10px 14px;
       margin-bottom: 16px;
-      background: rgba(251, 249, 245, .96);
-      backdrop-filter: blur(8px);
+      background: var(--paper);
       border: 1px solid var(--line);
       border-radius: 14px;
       box-shadow: 0 6px 18px rgba(29, 36, 32, .10);
@@ -253,6 +252,7 @@
       font-size: 18px;
       font-weight: 700;
       color: var(--forest);
+      scroll-margin-top: calc(var(--nav-h) + var(--pager-h) + 16px);
     }
     .item {
       display: flex;
@@ -839,7 +839,7 @@
   </div>
 
   <script>
-    const VERSION = "54";
+    const VERSION = "56";
     const LOGO_URL = `./logo-albero.png?v=${VERSION}`;
     const MENU_FISSI_FILE = "./data/menu-fissi.json";
     const INFO_FILE = "./data/info.json";
@@ -919,6 +919,7 @@
     let zones = {};
     let activeZone = "ristorante";
     let activeSectionIndex = 0;
+    let activeSubTab = "";
     let pagerAnimId = 0;
     let view = "info";
     let cart = (() => {
@@ -953,6 +954,19 @@
     function isTastingMenuSection(name) {
       const slug = slugify(name);
       return slug === "sec-menu-fissi" || slug === "sec-menu-degustazione";
+    }
+
+    function isDrinksSection(name) {
+      return slugify(name).includes("bevande");
+    }
+
+    function isWineItem(item) {
+      const hay = `${item?.nome || ""} ${item?.descrizione || ""}`.toLowerCase();
+      return /\bvino\b|\bcalice\b|\bprosecco\b|\bbollicine\b|\bprimitivo\b|\bnegroamaro\b|\bchardonnay\b/.test(hay);
+    }
+
+    function sectionHasWines(sec) {
+      return Array.isArray(sec?.piatti) && sec.piatti.some(isWineItem);
     }
 
     function formatTastingSectionTitle(name) {
@@ -1380,14 +1394,22 @@
       pagerAnimId = requestAnimationFrame(step);
     }
 
-    function openSectionPage(index) {
+    function openSectionPage(index, subTab = "") {
       const pager = document.querySelector(".section-pager");
       const prevScrollLeft = pager ? pager.scrollLeft : 0;
       activeSectionIndex = Math.max(0, index);
+      activeSubTab = subTab;
       render();
       const nextPager = document.querySelector(".section-pager");
       if (nextPager) nextPager.scrollLeft = prevScrollLeft;
       centerActiveSectionTab(true);
+
+      if (subTab === "vini") {
+        requestAnimationFrame(() => {
+          const anchor = document.getElementById("sec-vini-anchor");
+          if (anchor) anchor.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      }
     }
 
     function changeQty(zoneKey, item, delta) {
@@ -1513,7 +1535,7 @@
 
       const zoneButtons = SOURCES
         .filter(s => zones[s.key]?.attiva)
-        .map(s => `<button class="zone-btn ${activeZone === s.key ? "active" : ""}" onclick="activeZone='${s.key}';activeSectionIndex=0;render();centerActiveSectionTab(false);">${zones[s.key].titolo}</button>`)
+        .map(s => `<button class="zone-btn ${activeZone === s.key ? "active" : ""}" onclick="activeZone='${s.key}';activeSectionIndex=0;activeSubTab='';render();centerActiveSectionTab(false);">${zones[s.key].titolo}</button>`)
         .join("");
 
       const currentZone = zones[activeZone];
@@ -1532,22 +1554,37 @@
       const sec = sections[activeSectionIndex];
       const fixedIdx = sections.findIndex(s => isTastingMenuSection(s.nome));
       const isFixedMenuPage = isTastingMenuSection(sec.nome);
+      const isDrinksPage = isDrinksSection(sec.nome);
       const sectionTitle = formatTastingSectionTitle(sec.nome);
       const dishes = sec.piatti || [];
 
+      const pagerButtons = [];
+      sections.forEach((s, idx) => {
+        const isFixed = isTastingMenuSection(s.nome);
+        const label = formatTastingSectionTitle(s.nome);
+        const isActive = idx === activeSectionIndex && !(isDrinksSection(s.nome) && activeSubTab === "vini");
+        pagerButtons.push(`
+          <button
+            type="button"
+            class="sec-page-btn ${isFixed ? "fixed-tab" : ""} ${isActive ? "active" : ""}"
+            onclick="openSectionPage(${idx}, '')"
+          >${label}</button>
+        `);
+        if (isDrinksSection(s.nome) && sectionHasWines(s)) {
+          const isWineActive = idx === activeSectionIndex && activeSubTab === "vini";
+          pagerButtons.push(`
+            <button
+              type="button"
+              class="sec-page-btn ${isWineActive ? "active" : ""}"
+              onclick="openSectionPage(${idx}, 'vini')"
+            >Vini</button>
+          `);
+        }
+      });
+
       const pagerHtml = `
         <div class="section-pager" role="navigation" aria-label="Pagine del menù">
-          ${sections.map((s, idx) => {
-            const isFixed = isTastingMenuSection(s.nome);
-            const label = formatTastingSectionTitle(s.nome);
-            return `
-              <button
-                type="button"
-                class="sec-page-btn ${isFixed ? "fixed-tab" : ""} ${idx === activeSectionIndex ? "active" : ""}"
-                onclick="openSectionPage(${idx})"
-              >${label}</button>
-            `;
-          }).join("")}
+          ${pagerButtons.join("")}
         </div>`;
 
       const spotlightHtml = (!isFixedMenuPage && fixedIdx !== -1)
@@ -1557,11 +1594,12 @@
               <strong>Menù Degustazione di mare e terra</strong>
               <span>Percorsi completi con bevande incluse</span>
             </div>
-            <button type="button" class="fixed-spotlight-btn" onclick="openSectionPage(${fixedIdx})">Scopri i menù</button>
+            <button type="button" class="fixed-spotlight-btn" onclick="openSectionPage(${fixedIdx}, '')">Scopri i menù</button>
           </div>`
         : "";
 
       let lastSubsec = "";
+      let wineHeaderInserted = false;
       const dishesHtml = dishes.map(p => {
         const k = `${activeZone}:${p.id}`;
         const qty = cart[k]?.qty || 0;
@@ -1609,8 +1647,13 @@
           : "";
         if (p.subsezione) lastSubsec = p.subsezione;
 
+        const wineAnchorHeader = (isDrinksPage && !wineHeaderInserted && isWineItem(p))
+          ? ((wineHeaderInserted = true), `<div id="sec-vini-anchor" class="subsec-header">Vini</div>`)
+          : "";
+
         return `
           ${subsecHeader}
+          ${wineAnchorHeader}
           <div class="item ${isOff ? "off" : ""}">
             ${p.foto ? `<img src="${p.foto}" alt="${p.nome}">` : ""}
             <div class="meta">
