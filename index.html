@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Masseria Francesca — Menù Digitale</title>
-  <meta name="description" content="Menù fissi, piatti alla carta e informazioni a Crispiano (TA).">
-  <link rel="icon" href="./logo.jpg?v=47">
+  <meta name="description" content="Menù degustazione, piatti alla carta e informazioni a Crispiano (TA).">
+  <link rel="icon" href="./logo.jpg?v=48">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Masseria Francesca — Menù Digitale">
-  <meta property="og:description" content="Menù fissi, piatti alla carta e informazioni a Crispiano (TA).">
-  <meta property="og:image" content="https://arcadia4946.github.io/menu-masseria-francesca/logo.jpg?v=47">
+  <meta property="og:description" content="Menù degustazione, piatti alla carta e informazioni a Crispiano (TA).">
+  <meta property="og:image" content="https://arcadia4946.github.io/menu-masseria-francesca/logo.jpg?v=48">
   <meta property="og:url" content="https://arcadia4946.github.io/menu-masseria-francesca/">
   <style>
     :root {
@@ -190,6 +190,8 @@
       color: var(--forest);
     }
     .fixed-spotlight span {
+      display: block;
+      margin-top: 2px;
       font-size: 13.5px;
       color: #5d4a30;
     }
@@ -299,15 +301,6 @@
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       font-weight: 400;
       color: var(--ink);
-    }
-    .fixed-kicker {
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 400;
-      letter-spacing: normal;
-      text-transform: none;
-      color: var(--ink);
-      margin-bottom: 4px;
     }
     .fixed-menu-top {
       display: flex;
@@ -781,7 +774,7 @@
   </div>
 
   <script>
-    const VERSION = "47";
+    const VERSION = "48";
     const LOGO_URL = `./logo-albero.png?v=${VERSION}`;
     const LOGO_FALLBACK_URL = `./logo.jpg?v=${VERSION}`;
     const MENU_FISSI_FILE = "./data/menu-fissi.json";
@@ -872,6 +865,23 @@
         .replace(/[ùúûü]/g, "u")
         .replace(/[^a-z0-9]+/g, "-")
         .replace(/^-|-$/g, "");
+    }
+
+    function isTastingMenuSection(name) {
+      const slug = slugify(name);
+      return slug === "sec-menu-fissi" || slug === "sec-menu-degustazione";
+    }
+
+    function formatTastingSectionTitle(name) {
+      return isTastingMenuSection(name) ? "Menù Degustazione" : name;
+    }
+
+    function formatTastingCardTitle(name) {
+      const clean = String(name || "").replace(/\s+/g, " ").trim();
+      const lower = clean.toLowerCase();
+      if (lower.includes("mare")) return "Menù di mare";
+      if (lower.includes("terra")) return "Menù di terra";
+      return toSentenceCaseDish(clean.replace(/^men[uù]\s+(?:fisso|degustazione)\s+/i, "Menù "));
     }
 
     function formatEur(n) {
@@ -1103,7 +1113,7 @@
       if (!z) return [];
       const raw = Array.isArray(z.sezioni) ? z.sezioni : [];
       const filtered = raw.filter(s => slugify(s.nome) !== "sec-coperto");
-      const hasMenuFissiInZone = filtered.some(s => slugify(s.nome) === "sec-menu-fissi");
+      const hasMenuFissiInZone = filtered.some(s => isTastingMenuSection(s.nome));
       const base = hasMenuFissiInZone
         ? [...filtered]
         : [
@@ -1350,20 +1360,22 @@
 
       if (activeSectionIndex >= sections.length) activeSectionIndex = 0;
       const sec = sections[activeSectionIndex];
-      const fixedIdx = sections.findIndex(s => slugify(s.nome) === "sec-menu-fissi");
-      const isFixedMenuPage = slugify(sec.nome) === "sec-menu-fissi";
+      const fixedIdx = sections.findIndex(s => isTastingMenuSection(s.nome));
+      const isFixedMenuPage = isTastingMenuSection(sec.nome);
+      const sectionTitle = formatTastingSectionTitle(sec.nome);
       const dishes = sec.piatti || [];
 
       const pagerHtml = `
         <div class="section-pager" role="navigation" aria-label="Pagine del menù">
           ${sections.map((s, idx) => {
-            const isFixed = slugify(s.nome) === "sec-menu-fissi";
+            const isFixed = isTastingMenuSection(s.nome);
+            const label = formatTastingSectionTitle(s.nome);
             return `
               <button
                 type="button"
                 class="sec-page-btn ${isFixed ? "fixed-tab" : ""} ${idx === activeSectionIndex ? "active" : ""}"
                 onclick="openSectionPage(${idx})"
-              >${s.nome}</button>
+              >${label}</button>
             `;
           }).join("")}
         </div>`;
@@ -1372,8 +1384,8 @@
         ? `
           <div class="fixed-spotlight">
             <div>
-              <strong>Menù Fissi di Mare e Terra</strong>
-              <span>Percorsi completi con bevande incluse (35 € / 45 € a persona)</span>
+              <strong>Menù Degustazione di mare e terra</strong>
+              <span>Percorsi completi con bevande incluse</span>
             </div>
             <button type="button" class="fixed-spotlight-btn" onclick="openSectionPage(${fixedIdx})">Scopri i menù</button>
           </div>`
@@ -1398,10 +1410,7 @@
           return `
             <div class="item fixed-menu-card ${isOff ? "off" : ""}">
               <div class="fixed-menu-top">
-                <div>
-                  <div class="fixed-kicker">Menù Degustazione</div>
-                  <div class="fixed-menu-title">${toSentenceCaseDish(p.nome)}${isOff ? '<span class="badge-off">Esaurito</span>' : ""}</div>
-                </div>
+                <div class="fixed-menu-title">${formatTastingCardTitle(p.nome)}${isOff ? '<span class="badge-off">Esaurito</span>' : ""}</div>
               </div>
               <div class="course-grid">
                 ${courses.map((c, cIdx) => {
@@ -1455,7 +1464,7 @@
         ${currentZone.avviso ? `<div class="notice">${currentZone.avviso}</div>` : ""}
         <section class="card page-card">
           <div class="page-header">
-            <h3 class="sec-title">${sec.nome}</h3>
+            <h3 class="sec-title">${sectionTitle}</h3>
           </div>
           ${dishesHtml}
         </section>`;
