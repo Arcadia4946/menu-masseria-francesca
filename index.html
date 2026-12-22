@@ -882,6 +882,23 @@
       { id: "amari-std", nome: "Amari", descrizione: "Selezione di amari della casa", prezzo: 3.00, disponibile: true, subsezione: "Whiskey, Grappa e Amari" }
     ];
 
+    const EXTRA_WINES = [
+      { id: "vino-poggio-maru-primitivo-rosato-2025", nome: "Poggio Maru Primitivo Salento IGP Rosato 2025", descrizione: "Bottiglia 750 ml", prezzo: 17.00, disponibile: true, subsezione: "Poggio Maru" },
+      { id: "vino-poggio-maru-negroamaro-2025", nome: "Poggio Maru Negroamaro Salento IGP 2025", descrizione: "Bottiglia 750 ml", prezzo: 17.00, disponibile: true, subsezione: "Poggio Maru" },
+      { id: "vino-poggio-maru-nero-di-troia-2024", nome: "Poggio Maru Nero di Troia Puglia IGP 2024", descrizione: "Bottiglia 750 ml", prezzo: 17.00, disponibile: true, subsezione: "Poggio Maru" },
+      { id: "vino-poggio-maru-susumaniello-rosso-2024", nome: "Poggio Maru Susumaniello IGP Puglia Rosso 2024", descrizione: "Bottiglia 750 ml", prezzo: 17.00, disponibile: true, subsezione: "Poggio Maru" },
+      { id: "vino-poggio-maru-susumaniello-rosato-2025", nome: "Poggio Maru Susumaniello IGP Puglia Rosato 2025", descrizione: "Bottiglia 750 ml", prezzo: 17.00, disponibile: true, subsezione: "Poggio Maru" },
+      { id: "vino-poggio-maru-vermentino-2025", nome: "Poggio Maru Vermentino IGP Puglia 2025", descrizione: "Bottiglia 750 ml", prezzo: 17.00, disponibile: true, subsezione: "Poggio Maru" },
+
+      { id: "vino-elfo-negroamaro-rosso-750", nome: "Elfo Negroamaro Salento IGP Rosso 750 ml", descrizione: "Bottiglia 750 ml", prezzo: 17.00, disponibile: true, subsezione: "Elfo" },
+      { id: "vino-elfo-primitivo-rosso-750", nome: "Elfo Primitivo Salento IGP Rosso 750 ml", descrizione: "Bottiglia 750 ml", prezzo: 17.00, disponibile: true, subsezione: "Elfo" },
+      { id: "vino-elfo-susumaniello-rosso-750", nome: "Elfo Susumaniello Salento IGP Rosso 750 ml", descrizione: "Bottiglia 750 ml", prezzo: 17.00, disponibile: true, subsezione: "Elfo" },
+      { id: "vino-elfo-negroamaro-rosato-750", nome: "Elfo Negroamaro Salento IGP Rosato 750 ml", descrizione: "Bottiglia 750 ml", prezzo: 17.00, disponibile: true, subsezione: "Elfo" },
+      { id: "vino-elfo-susumaniello-rosato-750", nome: "Elfo Susumaniello Salento IGP Rosato 750 ml", descrizione: "Bottiglia 750 ml", prezzo: 17.00, disponibile: true, subsezione: "Elfo" },
+      { id: "vino-elfo-chardonnay-bianco-750", nome: "Elfo Chardonnay Salento IGP Bianco 750 ml", descrizione: "Bottiglia 750 ml", prezzo: 17.00, disponibile: true, subsezione: "Elfo" },
+      { id: "vino-elfo-frizzante-bianco-750", nome: "Elfo Frizzante Salento IGP Bianco 750 ml", descrizione: "Bottiglia 750 ml", prezzo: 17.00, disponibile: true, subsezione: "Elfo" }
+    ];
+
     const EXTRA_PRIMI = [
       { id: "orecchiette-cime-di-rapa", nome: "Orecchiette alle cime di rapa", descrizione: "Pasta fresca pugliese con cime di rapa", prezzo: 10.00, disponibile: true },
       { id: "cavatelli-funghi-salsiccia", nome: "Cavatelli funghi e salsiccia", descrizione: "Pasta fresca pugliese con funghi e salsiccia", prezzo: 10.00, disponibile: true },
@@ -1244,13 +1261,14 @@
     }
 
     function splitWineSection(sections) {
-      const hasExplicitWineSection = sections.some(s => slugify(s.nome) === "sec-vini");
-      if (hasExplicitWineSection) return sections;
-
       const collectedWines = [];
       const out = [];
 
       for (const sec of sections) {
+        if (slugify(sec.nome) === "sec-vini") {
+          collectedWines.push(...(Array.isArray(sec.piatti) ? sec.piatti : []));
+          continue;
+        }
         if (!isDrinksSection(sec.nome)) {
           out.push(sec);
           continue;
@@ -1264,13 +1282,11 @@
         const remaining = items.filter(p => !isWineItem(p));
         collectedWines.push(...wines);
         out.push({ ...sec, piatti: remaining });
-        if (wines.length) {
-          out.push({ nome: "Vini", piatti: wines });
-        }
       }
 
-      if (collectedWines.length && !out.some(s => slugify(s.nome) === "sec-vini")) {
-        out.push({ nome: "Vini", piatti: collectedWines });
+      const mergedWines = mergeUniqueByName(collectedWines, EXTRA_WINES);
+      if (mergedWines.length) {
+        out.push({ nome: "Vini", piatti: mergedWines });
       }
       return out;
     }
