@@ -25,7 +25,7 @@
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       background: radial-gradient(circle at top, #f8f5ee 0%, var(--bg) 65%);
       color: var(--ink);
-      padding-bottom: 84px;
+      padding-bottom: 88px;
     }
     header {
       background: linear-gradient(160deg, var(--forest) 0%, #19241d 100%);
@@ -57,12 +57,12 @@
       justify-content: center;
       gap: 8px;
       padding: 10px 12px;
-      background: rgba(251, 249, 245, .94);
+      background: rgba(251, 249, 245, .96);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--line);
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 30;
       flex-wrap: wrap;
     }
     nav button {
@@ -110,28 +110,38 @@
       color: #fff;
       box-shadow: 0 4px 12px rgba(154, 119, 73, .22);
     }
-    .jump-bar {
+    .sticky-cats {
+      position: sticky;
+      top: 56px;
+      z-index: 22;
       display: flex;
       gap: 8px;
       overflow-x: auto;
-      padding: 4px 2px 14px;
-      margin-bottom: 6px;
+      padding: 10px 8px;
+      margin-bottom: 16px;
+      background: rgba(251, 249, 245, .96);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: 0 6px 18px rgba(29, 36, 32, .06);
       scrollbar-width: thin;
     }
-    .jump-chip {
+    .cat-pill {
       flex: 0 0 auto;
       text-decoration: none;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 700;
       color: var(--forest);
       background: var(--card);
       border: 1px solid var(--gold-soft);
-      padding: 6px 12px;
+      padding: 7px 14px;
       border-radius: 999px;
+      transition: .15s ease;
     }
-    .jump-chip:hover {
-      border-color: var(--gold);
-      background: var(--paper);
+    .cat-pill.active {
+      background: var(--forest);
+      color: #fff;
+      border-color: var(--forest);
     }
     .card {
       background: var(--card);
@@ -143,13 +153,9 @@
     }
     .macro-card {
       border-top: 4px solid var(--gold);
-      scroll-margin-top: 72px;
+      scroll-margin-top: 118px;
     }
     .macro-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
       padding-bottom: 12px;
       margin-bottom: 6px;
       border-bottom: 1px solid var(--line);
@@ -160,16 +166,6 @@
       font-size: 21px;
       font-weight: 600;
       color: var(--forest);
-    }
-    .macro-count {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--gold);
-      background: var(--paper);
-      border: 1px solid var(--gold-soft);
-      padding: 4px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
     }
     .item {
       display: flex;
@@ -268,13 +264,13 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 116px;
-      height: 116px;
-      border-radius: 50%;
+      width: min(260px, 100%);
+      aspect-ratio: 1 / 1;
+      border-radius: 18px;
       border: 2px solid var(--gold);
       background: var(--paper);
       overflow: hidden;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
     .logo-wrap img {
       width: 100%;
@@ -283,10 +279,71 @@
     }
     .logo-fallback {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: 32px;
+      font-size: 36px;
       font-weight: 700;
       color: var(--forest);
       letter-spacing: .06em;
+    }
+    .info-story {
+      max-width: 660px;
+      margin: 0 auto;
+      text-align: left;
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.62;
+    }
+    .info-story p { margin: 0 0 10px; }
+    .info-story p:last-child { margin-bottom: 0; }
+    .phone-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      background: linear-gradient(135deg, var(--forest) 0%, #1d2b23 100%);
+      color: #f9f6ef;
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      border: 1px solid var(--gold);
+    }
+    .phone-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      color: #e6cf9e;
+      margin-bottom: 4px;
+    }
+    .phone-number {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 21px;
+      font-weight: 700;
+      color: #fff;
+      text-decoration: none;
+    }
+    .phone-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .phone-call-btn {
+      background: var(--gold);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 10px 15px;
+      border-radius: 999px;
+    }
+    .phone-copy-btn {
+      background: rgba(255, 255, 255, .14);
+      color: #fff;
+      border: 1px solid rgba(230, 207, 158, .55);
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      cursor: pointer;
     }
     .info-box-item {
       background: var(--paper);
@@ -403,6 +460,8 @@
     @media (max-width: 600px) {
       .item { flex-wrap: wrap; }
       .controls { width: 100%; justify-content: space-between; padding-top: 4px; }
+      .sticky-cats { top: 96px; }
+      .macro-card { scroll-margin-top: 158px; }
     }
   </style>
 </head>
@@ -428,20 +487,48 @@
         <div class="muted" style="color:#e6cf9e;font-size:12px;">Totale stimato</div>
         <strong id="bar-total" style="font-size:18px;">0,00 €</strong>
       </div>
-      <button class="btn-gold" onclick="setView('ordine')">Vedi riepilogo cameriere</button>
+      <button class="btn-gold" onclick="setView('ordine')">Vedi riepilogo</button>
     </div>
   </div>
 
   <script>
-    const VERSION = "4";
-    const LOGO_URL = "./img/logo.png";
+    const VERSION = "5";
+    const LOGO_URL = "./img/logo.jpg";
     const PHONE_DISPLAY = "+39 388 452 9867";
     const PHONE_HREF = "tel:+393884529867";
     const ADDRESS_TEXT = "Contrada Cigliano, 137/A — 74012 Crispiano (TA)";
     const MAPS_QUERY = encodeURIComponent("Contrada Cigliano 137/A, Crispiano TA");
-    const GOOGLE_REVIEWS_URL = `https://www.google.com/maps/search/?api=1&query=${MAPS_QUERY}`;
+    const GOOGLE_REVIEWS_URL = "https://g.page/r/Ce9yPVkuAydXEAE/review";
     const INSTAGRAM_URL = "https://www.instagram.com/masseriafrancesca.crispiano/";
     const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61596512617934";
+
+    const COVER_ITEM = {
+      id: "coperto",
+      nome: "Coperto",
+      prezzo: 2,
+      descrizione: "Servizio tavola, pane e dotazioni di sala a persona.",
+      disponibile: true
+    };
+
+    const MENU_FISSI_SECTION = {
+      nome: "Menu fissi",
+      piatti: [
+        {
+          id: "menu-fisso-1",
+          nome: "Menu Fisso 1 (in aggiornamento)",
+          prezzo: 0,
+          descrizione: "Proposta completa in attesa delle portate definitive.",
+          disponibile: true
+        },
+        {
+          id: "menu-fisso-2",
+          nome: "Menu Fisso 2 (in aggiornamento)",
+          prezzo: 0,
+          descrizione: "Proposta completa in attesa delle portate definitive.",
+          disponibile: true
+        }
+      ]
+    };
 
     const SOURCES = [
       { key: "ristorante", file: "./data/ristorante.json" },
@@ -451,6 +538,7 @@
 
     let zones = {};
     let activeZone = "ristorante";
+    let activeCatSlug = "";
     let view = "info";
     let cart = JSON.parse(localStorage.getItem("mf_cart_v1") || "{}");
 
@@ -481,6 +569,7 @@
     function cleanInactiveCartItems() {
       let changed = false;
       for (const [id, row] of Object.entries(cart)) {
+        if (row.zoneKey === "coperto") continue;
         const z = zones[row.zoneKey];
         if (!z || !z.attiva) {
           delete cart[id];
@@ -488,6 +577,23 @@
         }
       }
       if (changed) saveCart();
+    }
+
+    function buildZoneSections(zoneKey) {
+      const z = zones[zoneKey];
+      if (!z) return [];
+      const raw = Array.isArray(z.sezioni) ? z.sezioni : [];
+      const hasMenuFissi = raw.some(s => slugify(s.nome) === slugify("Menu fissi"));
+      const sections = hasMenuFissi ? [...raw] : [MENU_FISSI_SECTION, ...raw];
+
+      const hasCopertoSec = sections.some(s => slugify(s.nome) === "sec-coperto");
+      if (!hasCopertoSec) {
+        sections.push({
+          nome: "Coperto",
+          piatti: [COVER_ITEM]
+        });
+      }
+      return sections;
     }
 
     async function init() {
@@ -524,8 +630,26 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
+    function jumpToSection(slug) {
+      activeCatSlug = slug;
+      document.querySelectorAll(".cat-pill").forEach(el => {
+        el.classList.toggle("active", el.dataset.slug === slug);
+      });
+      const target = document.getElementById(slug);
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function copyPhone(btn) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(PHONE_DISPLAY).catch(() => {});
+      }
+      const prev = btn.textContent;
+      btn.textContent = "Copiato";
+      setTimeout(() => { btn.textContent = prev; }, 1600);
+    }
+
     function changeQty(zoneKey, item, delta) {
-      if (!zones[zoneKey]?.attiva || item.disponibile === false) return;
+      if (zoneKey !== "coperto" && (!zones[zoneKey]?.attiva || item.disponibile === false)) return;
       const key = `${zoneKey}:${item.id}`;
       const current = cart[key]?.qty || 0;
       const nextQty = current + delta;
@@ -534,7 +658,7 @@
       } else {
         cart[key] = {
           zoneKey,
-          zoneTitle: zones[zoneKey].titolo,
+          zoneTitle: zoneKey === "coperto" ? "Sala" : zones[zoneKey].titolo,
           id: item.id,
           nome: item.nome,
           prezzo: Number(item.prezzo),
@@ -543,6 +667,30 @@
       }
       saveCart();
       render();
+    }
+
+    function bindScrollSpy() {
+      const cards = Array.from(document.querySelectorAll(".macro-card"));
+      if (!cards.length) return;
+      const onScroll = () => {
+        const offset = window.innerWidth <= 600 ? 175 : 135;
+        let currentSlug = cards[0].id;
+        for (const card of cards) {
+          if (card.getBoundingClientRect().top <= offset) {
+            currentSlug = card.id;
+          }
+        }
+        if (currentSlug !== activeCatSlug) {
+          activeCatSlug = currentSlug;
+          document.querySelectorAll(".cat-pill").forEach(el => {
+            el.classList.toggle("active", el.dataset.slug === currentSlug);
+          });
+        }
+      };
+      window.removeEventListener("scroll", window.__mfScrollSpy);
+      window.__mfScrollSpy = onScroll;
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
     }
 
     function render() {
@@ -557,14 +705,28 @@
                 <span class="logo-fallback" style="display:none;">MF</span>
               </div>
               <h2>Masseria Francesca</h2>
-              <p class="muted" style="max-width:560px;margin:0 auto;">
-                Masseria e cucina del territorio tra le campagne di Crispiano: piatti della tradizione pugliese, materie prime locali e accoglienza familiare.
-              </p>
+              <div class="info-story">
+                <p>
+                  Immersa nella quiete delle campagne di Crispiano, tra ulivi secolari e muretti a secco che raccontano l'identità più autentica della Puglia, Masseria Francesca accoglie gli ospiti con il calore di una casa di famiglia.
+                </p>
+                <p>
+                  La nostra cucina nasce dal rispetto delle stagioni e dal legame diretto con i produttori del territorio: impasti lievitati con cura, verdure dell'orto, carni selezionate e ricette tramandate che uniscono memoria e misura.
+                </p>
+                <p>
+                  Ogni tavola è pensata per prendersi tempo, condividere sapori genuini e vivere un'esperienza rilassata, sia per un pranzo della domenica che per una cena tra amici.
+                </p>
+              </div>
             </div>
 
-            <div class="info-box-item">
-              <strong>Telefono</strong>
-              <a href="${PHONE_HREF}" style="color:var(--ink);font-size:17px;font-weight:700;text-decoration:none;">${PHONE_DISPLAY}</a>
+            <div class="phone-card">
+              <div>
+                <div class="phone-label">Prenotazioni &amp; Informazioni</div>
+                <a class="phone-number" href="${PHONE_HREF}">${PHONE_DISPLAY}</a>
+              </div>
+              <div class="phone-actions">
+                <a class="phone-call-btn" href="${PHONE_HREF}">Chiama ora</a>
+                <button class="phone-copy-btn" type="button" onclick="copyPhone(this)">Copia numero</button>
+              </div>
             </div>
 
             <div class="social-links">
@@ -598,7 +760,7 @@
         const total = rows.reduce((s, r) => s + r.prezzo * r.qty, 0);
         app.innerHTML = `
           <div class="card waiter-box">
-            <h2>Riepilogo per il cameriere</h2>
+            <h2>Riepilogo</h2>
             ${rows.length === 0
               ? '<p class="muted">Nessun piatto selezionato al momento.</p>'
               : rows.map(r => `
@@ -614,7 +776,7 @@
 
       const zoneButtons = SOURCES
         .filter(s => zones[s.key]?.attiva)
-        .map(s => `<button class="zone-btn ${activeZone === s.key ? "active" : ""}" onclick="activeZone='${s.key}';render();">${zones[s.key].titolo}</button>`)
+        .map(s => `<button class="zone-btn ${activeZone === s.key ? "active" : ""}" onclick="activeZone='${s.key}';activeCatSlug='';render();">${zones[s.key].titolo}</button>`)
         .join("");
 
       const currentZone = zones[activeZone];
@@ -623,21 +785,28 @@
         return;
       }
 
-      const sections = currentZone.sezioni || [];
-      const jumpHtml = sections
-        .map(sec => `<a class="jump-chip" href="#${slugify(sec.nome)}">${sec.nome}</a>`)
+      const sections = buildZoneSections(activeZone);
+      if (!activeCatSlug && sections.length) activeCatSlug = slugify(sections[0].nome);
+
+      const stickyCatsHtml = sections
+        .map(sec => {
+          const slug = slugify(sec.nome);
+          const isActive = slug === activeCatSlug;
+          return `<a class="cat-pill ${isActive ? "active" : ""}" data-slug="${slug}" href="#${slug}" onclick="event.preventDefault();jumpToSection('${slug}');">${sec.nome}</a>`;
+        })
         .join("");
 
       const sectionsHtml = sections.map(sec => {
+        const slug = slugify(sec.nome);
         const dishes = sec.piatti || [];
         return `
-          <section id="${slugify(sec.nome)}" class="card macro-card">
+          <section id="${slug}" class="card macro-card">
             <div class="macro-header">
               <h3 class="sec-title">${sec.nome}</h3>
-              <span class="macro-count">${dishes.length} ${dishes.length === 1 ? "voce" : "voci"}</span>
             </div>
             ${dishes.map(p => {
-              const k = `${activeZone}:${p.id}`;
+              const ownerKey = slug === "sec-coperto" ? "coperto" : activeZone;
+              const k = `${ownerKey}:${p.id}`;
               const qty = cart[k]?.qty || 0;
               const isOff = p.disponibile === false;
               return `
@@ -650,9 +819,9 @@
                   <div class="controls">
                     <div class="price">${formatEur(p.prezzo)}</div>
                     <div class="qty">
-                      <button onclick='changeQty("${activeZone}", ${JSON.stringify(p).replace(/'/g, "&#39;")}, -1)' ${isOff ? "disabled" : ""}>−</button>
+                      <button onclick='changeQty("${ownerKey}", ${JSON.stringify(p).replace(/'/g, "&#39;")}, -1)' ${isOff ? "disabled" : ""}>−</button>
                       <span>${qty}</span>
-                      <button onclick='changeQty("${activeZone}", ${JSON.stringify(p).replace(/'/g, "&#39;")}, 1)' ${isOff ? "disabled" : ""}>+</button>
+                      <button onclick='changeQty("${ownerKey}", ${JSON.stringify(p).replace(/'/g, "&#39;")}, 1)' ${isOff ? "disabled" : ""}>+</button>
                     </div>
                   </div>
                 </div>`;
@@ -662,9 +831,11 @@
 
       app.innerHTML = `
         <div class="zone-tabs">${zoneButtons}</div>
-        ${jumpHtml ? `<div class="jump-bar">${jumpHtml}</div>` : ""}
+        ${stickyCatsHtml ? `<div class="sticky-cats">${stickyCatsHtml}</div>` : ""}
         ${currentZone.avviso ? `<div class="notice">${currentZone.avviso}</div>` : ""}
         ${sectionsHtml}`;
+
+      bindScrollSpy();
     }
 
     init();
