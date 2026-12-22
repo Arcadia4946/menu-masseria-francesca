@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Masseria Francesca — Menu Digitale</title>
   <meta name="description" content="Menu fissi, piatti alla carta e informazioni a Crispiano (TA).">
-  <link rel="icon" href="./img/logo.jpg?v=11">
+  <link rel="icon" href="./img/logo.jpg?v=13">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Masseria Francesca — Menu Digitale">
   <meta property="og:description" content="Menu fissi, piatti alla carta e informazioni a Crispiano (TA).">
-  <meta property="og:image" content="https://arcadia4946.github.io/menu-masseria-francesca/img/logo.jpg?v=11">
+  <meta property="og:image" content="https://arcadia4946.github.io/menu-masseria-francesca/img/logo.jpg?v=13">
   <meta property="og:url" content="https://arcadia4946.github.io/menu-masseria-francesca/">
   <style>
     :root {
@@ -525,8 +525,9 @@
   </div>
 
   <script>
-    const VERSION = "11";
+    const VERSION = "13";
     const LOGO_URL = `./img/logo.jpg?v=${VERSION}`;
+    const MENU_FISSI_FILE = "./data/menu-fissi.json";
     const PHONE_DISPLAY = "+39 329 384 8270";
     const PHONE_HREF = "tel:+393293848270";
     const ADDRESS_TEXT = "Contrada Cigliano, 137/A — 74012 Crispiano (TA)";
@@ -535,34 +536,13 @@
     const INSTAGRAM_URL = "https://www.instagram.com/masseriafrancesca.crispiano/";
     const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61596512617934";
 
-    const MENU_FISSI_SECTION = {
-      nome: "Menu fissi",
-      piatti: [
-        {
-          id: "menu-fisso-1",
-          nome: "Menu Fisso 1 (in aggiornamento)",
-          prezzo: 0,
-          descrizione: "Proposta completa in attesa delle portate definitive.",
-          allergeni: "Da verificare con il personale",
-          disponibile: true
-        },
-        {
-          id: "menu-fisso-2",
-          nome: "Menu Fisso 2 (in aggiornamento)",
-          prezzo: 0,
-          descrizione: "Proposta completa in attesa delle portate definitive.",
-          allergeni: "Da verificare con il personale",
-          disponibile: true
-        }
-      ]
-    };
-
     const SOURCES = [
       { key: "ristorante", file: "./data/ristorante.json" },
       { key: "pizzeria",   file: "./data/pizzeria.json" },
       { key: "piscina",    file: "./data/piscina.json" }
     ];
 
+    let fixedMenusData = null;
     let zones = {};
     let activeZone = "ristorante";
     let activeCatSlug = "";
@@ -626,13 +606,26 @@
       if (!z) return [];
       const raw = Array.isArray(z.sezioni) ? z.sezioni : [];
       const filtered = raw.filter(s => slugify(s.nome) !== "sec-coperto");
-      const hasMenuFissi = filtered.some(s => slugify(s.nome) === slugify("Menu fissi"));
-      return hasMenuFissi ? [...filtered] : [MENU_FISSI_SECTION, ...filtered];
+      const hasMenuFissiInZone = filtered.some(s => slugify(s.nome) === slugify("Menu fissi"));
+      if (hasMenuFissiInZone) return [...filtered];
+
+      const fixedSections = fixedMenusData?.attiva && Array.isArray(fixedMenusData.sezioni)
+        ? fixedMenusData.sezioni
+        : [];
+      return [...fixedSections, ...filtered];
     }
 
     async function init() {
-      const results = await Promise.all(
-        SOURCES.map(async s => {
+      const [fixedRes, ...zoneResults] = await Promise.all([
+        (async () => {
+          try {
+            const res = await fetch(`${MENU_FISSI_FILE}?v=${VERSION}`, { cache: "no-store" });
+            return res.ok ? await res.json() : null;
+          } catch {
+            return null;
+          }
+        })(),
+        ...SOURCES.map(async s => {
           try {
             const res = await fetch(`${s.file}?v=${VERSION}`, { cache: "no-store" });
             if (!res.ok) return null;
@@ -641,9 +634,10 @@
             return null;
           }
         })
-      );
+      ]);
 
-      results.forEach(r => {
+      fixedMenusData = fixedRes;
+      zoneResults.forEach(r => {
         if (r && r.data) zones[r.key] = r.data;
       });
 
