@@ -150,14 +150,15 @@
       padding: 10px 14px;
       margin-bottom: 16px;
       background: var(--paper);
+      opacity: 1;
       border: 1px solid var(--line);
       border-radius: 14px;
-      box-shadow: 0 6px 18px rgba(29, 36, 32, .10);
+      box-shadow: 0 6px 18px rgba(29, 36, 32, .12);
       scrollbar-width: none;
       -webkit-overflow-scrolling: touch;
       scroll-behavior: auto;
-      -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%);
-      mask-image: linear-gradient(90deg, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%);
+      -webkit-mask-image: none;
+      mask-image: none;
     }
     .section-pager::-webkit-scrollbar { display: none; }
     .sec-page-btn {
@@ -227,6 +228,7 @@
     }
     .page-card {
       border-top: 4px solid var(--gold);
+      overflow: visible;
       scroll-margin-top: calc(var(--header-h) + var(--nav-h) + var(--pager-h) + 14px);
     }
     .page-header {
@@ -246,16 +248,28 @@
       color: var(--forest);
     }
     .subsec-header {
-      position: static;
+      position: sticky;
+      top: calc(var(--header-h) + var(--nav-h) + var(--pager-h));
+      z-index: 20;
       margin: 22px 0 6px;
-      padding: 8px 12px;
+      padding: 9px 14px;
       border-left: 4px solid var(--gold);
-      background: #fbf7ef;
+      border-bottom: 1px solid var(--gold-soft);
+      background: var(--paper);
+      opacity: 1;
       border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(29, 36, 32, .08);
       font-family: Georgia, "Times New Roman", serif;
       font-size: 18px;
       font-weight: 700;
       color: var(--forest);
+      transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+    }
+    .subsec-header.is-stuck {
+      background: var(--forest);
+      color: #f9f6ef;
+      border-left-color: #e6cf9e;
+      border-bottom-color: var(--gold);
     }
     .item {
       display: flex;
@@ -888,115 +902,6 @@
       { id: "amari-std", nome: "Amari", descrizione: "Selezione di amari della casa", prezzo: 3.00, disponibile: true, subsezione: "Whiskey, Grappa e Amari" }
     ];
 
-    const EXTRA_WINES = [
-      {
-        id: "vino-elfo-frizzante-bianco-750",
-        nome: "Elfo Frizzante Salento IGP Bianco",
-        descrizione: "750 ml · ca. 11,5% vol. — Fresco, floreale e di pronta beva; ideale per aperitivi, fritture e antipasti leggeri.",
-        prezzo: 17.00,
-        disponibile: true,
-        subsezione: "Bianchi e Bollicine"
-      },
-      {
-        id: "vino-poggio-maru-vermentino-2025",
-        nome: "Poggio Marù Vermentino IGP Puglia",
-        descrizione: "2025 · ca. 12,5% vol. — Secco, sapido e minerale con note di agrumi e fiori bianchi; perfetto con crudi, pesce e primi di mare.",
-        prezzo: 17.00,
-        disponibile: true,
-        subsezione: "Bianchi e Bollicine"
-      },
-      {
-        id: "vino-elfo-chardonnay-bianco-750",
-        nome: "Elfo Chardonnay Salento IGP Bianco",
-        descrizione: "750 ml · ca. 12,5% vol. — Morbido e armonico con sentori di mela gialla, pera e agrumi; accompagna antipasti, mare e carni bianche.",
-        prezzo: 17.00,
-        disponibile: true,
-        subsezione: "Bianchi e Bollicine"
-      },
-
-      {
-        id: "vino-poggio-maru-primitivo-rosato-2025",
-        nome: "Poggio Marù Primitivo Salento IGP Rosato",
-        descrizione: "2025 · ca. 12,5% vol. — Fresco e fruttato con note di piccoli frutti rossi e frutto della passione; versatile a tutto pasto.",
-        prezzo: 17.00,
-        disponibile: true,
-        subsezione: "Rosati"
-      },
-      {
-        id: "vino-poggio-maru-susumaniello-rosato-2025",
-        nome: "Poggio Marù Susumaniello IGP Puglia Rosato",
-        descrizione: "2025 · ca. 12,5% vol. — Profumi di melograno e ciliegia con sorso sapido e vivace; ottimo su antipasti, pizza e cucina estiva.",
-        prezzo: 17.00,
-        disponibile: true,
-        subsezione: "Rosati"
-      },
-      {
-        id: "vino-elfo-negroamaro-rosato-750",
-        nome: "Elfo Negroamaro Salento IGP Rosato",
-        descrizione: "750 ml · ca. 12,5% vol. — Fragranze di ciliegia fresca e lampone, leggero ed equilibrato; indicato per aperitivi e piatti saporiti ma non invadenti.",
-        prezzo: 17.00,
-        disponibile: true,
-        subsezione: "Rosati"
-      },
-      {
-        id: "vino-elfo-susumaniello-rosato-750",
-        nome: "Elfo Susumaniello Salento IGP Rosato",
-        descrizione: "750 ml · ca. 12,5% vol. — Fruttato e scattante con buona freschezza; ideale con primi leggeri, carni bianche e formaggi freschi.",
-        prezzo: 17.00,
-        disponibile: true,
-        subsezione: "Rosati"
-      },
-
-      {
-        id: "vino-poggio-maru-negroamaro-2025",
-        nome: "Poggio Marù Negroamaro Salento IGP",
-        descrizione: "2025 · 13,5% vol. — Strutturato e speziato con note di frutti rossi, caffè e liquirizia; si abbina a primi piatti, pizza e carni bianche.",
-        prezzo: 17.00,
-        disponibile: true,
-        subsezione: "Rossi"
-      },
-      {
-        id: "vino-elfo-negroamaro-rosso-750",
-        nome: "Elfo Negroamaro Salento IGP Rosso",
-        descrizione: "750 ml · ca. 13%–13,5% vol. — Rubino armonico con sentori di frutti rossi maturi e spezie dolci; adatto a sughi di terra e carni alla griglia.",
-        prezzo: 17.00,
-        disponibile: true,
-        subsezione: "Rossi"
-      },
-      {
-        id: "vino-poggio-maru-nero-di-troia-2024",
-        nome: "Poggio Marù Nero di Troia Puglia IGP",
-        descrizione: "2024 · 13% vol. — Intenso e avvolgente con prugna, pepe nero e tabacco; perfetto con primi di carne, agnello e formaggi stagionati.",
-        prezzo: 17.00,
-        disponibile: true,
-        subsezione: "Rossi"
-      },
-      {
-        id: "vino-elfo-primitivo-rosso-750",
-        nome: "Elfo Primitivo Salento IGP Rosso",
-        descrizione: "750 ml · ca. 14% vol. — Caldo e morbido con confettura di frutti rossi e spezie; compagno ideale per arrosti, grigliate e stagionati.",
-        prezzo: 17.00,
-        disponibile: true,
-        subsezione: "Rossi"
-      },
-      {
-        id: "vino-poggio-maru-susumaniello-rosso-2024",
-        nome: "Poggio Marù Susumaniello IGP Puglia Rosso",
-        descrizione: "2024 · 13,5% vol. — Profondo e morbido con amarena, bosco e leggere spezie; valorizza brasati, carni rosse e piatti della tradizione.",
-        prezzo: 17.00,
-        disponibile: true,
-        subsezione: "Rossi"
-      },
-      {
-        id: "vino-elfo-susumaniello-rosso-750",
-        nome: "Elfo Susumaniello Salento IGP Rosso",
-        descrizione: "750 ml · ca. 13,5%–14% vol. — Ricco e bilanciato con note di piccoli frutti neri e sottobosco; ottimo con secondi strutturati.",
-        prezzo: 17.00,
-        disponibile: true,
-        subsezione: "Rossi"
-      }
-    ];
-
     const EXTRA_PRIMI = [
       { id: "orecchiette-cime-di-rapa", nome: "Orecchiette alle cime di rapa", descrizione: "Pasta fresca pugliese con cime di rapa", prezzo: 10.00, disponibile: true },
       { id: "cavatelli-funghi-salsiccia", nome: "Cavatelli funghi e salsiccia", descrizione: "Pasta fresca pugliese con funghi e salsiccia", prezzo: 10.00, disponibile: true },
@@ -1359,22 +1264,34 @@
     }
 
     function splitWineSection(sections) {
+      const hasExplicitWineSection = sections.some(s => slugify(s.nome) === "sec-vini");
+      if (hasExplicitWineSection) return sections;
+
+      const collectedWines = [];
       const out = [];
 
       for (const sec of sections) {
-        if (slugify(sec.nome) === "sec-vini") {
-          continue;
-        }
         if (!isDrinksSection(sec.nome)) {
           out.push(sec);
           continue;
         }
         const items = Array.isArray(sec.piatti) ? sec.piatti : [];
+        const wines = items.filter(isWineItem).map(p => {
+          const copy = { ...p };
+          delete copy.subsezione;
+          return copy;
+        });
         const remaining = items.filter(p => !isWineItem(p));
+        collectedWines.push(...wines);
         out.push({ ...sec, piatti: remaining });
+        if (wines.length) {
+          out.push({ nome: "Vini", piatti: wines });
+        }
       }
 
-      out.push({ nome: "Vini", piatti: EXTRA_WINES });
+      if (collectedWines.length && !out.some(s => slugify(s.nome) === "sec-vini")) {
+        out.push({ nome: "Vini", piatti: collectedWines });
+      }
       return out;
     }
 
@@ -1477,18 +1394,46 @@
         syncStickyHeights();
       }
     }
-    window.addEventListener("resize", syncStickyHeights);
 
     function syncStickyHeights() {
       const headerEl = document.querySelector("header");
       const navEl = document.querySelector("nav");
+      const pagerEl = document.querySelector(".section-pager");
       if (headerEl) {
         document.documentElement.style.setProperty("--header-h", headerEl.getBoundingClientRect().height + "px");
       }
       if (navEl) {
         document.documentElement.style.setProperty("--nav-h", navEl.getBoundingClientRect().height + "px");
       }
+      if (pagerEl) {
+        document.documentElement.style.setProperty("--pager-h", pagerEl.getBoundingClientRect().height + "px");
+      }
+      updateActiveSubsecHeader();
     }
+
+    function updateActiveSubsecHeader() {
+      const headers = Array.from(document.querySelectorAll(".subsec-header"));
+      if (!headers.length) return;
+      const headerH = document.querySelector("header")?.getBoundingClientRect().height || 0;
+      const navH = document.querySelector("nav")?.getBoundingClientRect().height || 0;
+      const pagerH = document.querySelector(".section-pager")?.getBoundingClientRect().height || 0;
+      const stickyTop = headerH + navH + pagerH;
+
+      let activeIdx = -1;
+      headers.forEach((h, i) => {
+        const rect = h.getBoundingClientRect();
+        if (rect.top <= stickyTop + 2) {
+          activeIdx = i;
+        }
+      });
+
+      headers.forEach((h, i) => {
+        h.classList.toggle("is-stuck", i === activeIdx);
+      });
+    }
+
+    window.addEventListener("scroll", updateActiveSubsecHeader, { passive: true });
+    window.addEventListener("resize", syncStickyHeights);
 
     function setView(next) {
       view = next;
@@ -1567,6 +1512,7 @@
       const prevScrollLeft = pager ? pager.scrollLeft : 0;
       activeSectionIndex = Math.max(0, index);
       render();
+      syncStickyHeights();
       const nextPager = document.querySelector(".section-pager");
       if (nextPager) nextPager.scrollLeft = prevScrollLeft;
       centerActiveSectionTab(true);
