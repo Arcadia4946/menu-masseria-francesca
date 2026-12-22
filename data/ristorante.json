@@ -22,6 +22,14 @@
           "prezzo": 15.0,
           "disponibile": true,
           "foto": ""
+        },
+        {
+          "id": "ant-3",
+          "nome": "Impepata di Cozze Tarantine",
+          "descrizione": "",
+          "prezzo": 12.0,
+          "disponibile": true,
+          "foto": ""
         }
       ]
     },
@@ -40,6 +48,14 @@
           "id": "pri-2",
           "nome": "Ravioli Ripieni di Ricotta",
           "descrizione": "Con sugo rustico di pomodoro della masseria e basilico fresco.",
+          "prezzo": 12.0,
+          "disponibile": true,
+          "foto": ""
+        },
+        {
+          "id": "pri-3",
+          "nome": "Orecchiette alle Cime di Rapa",
+          "descrizione": "",
           "prezzo": 12.0,
           "disponibile": true,
           "foto": ""
@@ -62,6 +78,69 @@
           "nome": "Tagliata di Manzo Rucola e Grana",
           "descrizione": "",
           "prezzo": 15.0,
+          "disponibile": true,
+          "foto": ""
+        },
+        {
+          "id": "sec-3",
+          "nome": "Grigliata Mista di Carne",
+          "descrizione": "",
+          "prezzo": 18.0,
+          "disponibile": true,
+          "foto": ""
+        }
+      ]
+    },
+    {
+      "nome": "Contorni",
+      "piatti": [
+        {
+          "id": "con-1",
+          "nome": "Patate al Forno",
+          "descrizione": "",
+          "prezzo": 5.0,
+          "disponibile": true,
+          "foto": ""
+        },
+        {
+          "id": "con-2",
+          "nome": "Insalata Mista di Stagione",
+          "descrizione": "",
+          "prezzo": 5.0,
+          "disponibile": true,
+          "foto": ""
+        }
+      ]
+    },
+    {
+      "nome": "Dessert",
+      "piatti": [
+        {
+          "id": "des-1",
+          "nome": "Dolce della Casa",
+          "descrizione": "",
+          "prezzo": 6.0,
+          "disponibile": true,
+          "foto": ""
+        }
+      ]
+    },
+    {
+      "nome": "Bevande",
+      "piatti": [
+        {
+          "id": "bev-1",
+          "nome": "Acqua Naturale / Frizzante",
+          "descrizione": "",
+          "prezzo": 2.5,
+          "disponibile": true,
+          "foto": ""
+        },
+        {
+          "id": "bev-2",
+          "nome": "Calice di Vino Locale",
+          "descrizione": "",
+          "prezzo": 5.0,
           "disponibile": true,
           "foto": ""
         }
