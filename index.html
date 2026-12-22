@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Masseria Francesca — Menù Digitale</title>
   <meta name="description" content="Menù fissi, piatti alla carta e informazioni a Crispiano (TA).">
-  <link rel="icon" href="./logo.jpg?v=44">
+  <link rel="icon" href="./logo.jpg?v=45">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Masseria Francesca — Menù Digitale">
   <meta property="og:description" content="Menù fissi, piatti alla carta e informazioni a Crispiano (TA).">
-  <meta property="og:image" content="https://arcadia4946.github.io/menu-masseria-francesca/logo.jpg?v=44">
+  <meta property="og:image" content="https://arcadia4946.github.io/menu-masseria-francesca/logo.jpg?v=45">
   <meta property="og:url" content="https://arcadia4946.github.io/menu-masseria-francesca/">
   <style>
     :root {
@@ -144,6 +144,8 @@
       border-radius: 14px;
       box-shadow: 0 6px 18px rgba(29, 36, 32, .08);
       scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      scroll-behavior: smooth;
     }
     .section-pager::-webkit-scrollbar { display: none; }
     .sec-page-btn {
@@ -156,7 +158,7 @@
       font-weight: 700;
       font-size: 13.5px;
       cursor: pointer;
-      transition: .15s ease;
+      transition: background-color .2s ease, color .2s ease, border-color .2s ease, box-shadow .2s ease;
     }
     .sec-page-btn.fixed-tab {
       border-color: var(--gold);
@@ -761,7 +763,7 @@
   </div>
 
   <script>
-    const VERSION = "44";
+    const VERSION = "45";
     const LOGO_URL = `./logo-albero.png?v=${VERSION}`;
     const LOGO_FALLBACK_URL = `./logo.jpg?v=${VERSION}`;
     const MENU_FISSI_FILE = "./data/menu-fissi.json";
@@ -1151,14 +1153,18 @@
     }
 
     function centerActiveSectionTab(smooth = true) {
-      const activeBtn = document.querySelector(".section-pager .sec-page-btn.active");
-      if (activeBtn) {
-        activeBtn.scrollIntoView({
-          behavior: smooth ? "smooth" : "auto",
-          inline: "center",
-          block: "nearest"
+      const pager = document.querySelector(".section-pager");
+      const activeBtn = pager?.querySelector(".sec-page-btn.active");
+      if (!pager || !activeBtn) return;
+      requestAnimationFrame(() => {
+        const maxScroll = Math.max(0, pager.scrollWidth - pager.clientWidth);
+        const rawTarget = activeBtn.offsetLeft - (pager.clientWidth - activeBtn.offsetWidth) / 2;
+        const targetLeft = Math.max(0, Math.min(maxScroll, rawTarget));
+        pager.scrollTo({
+          left: targetLeft,
+          behavior: smooth ? "smooth" : "auto"
         });
-      }
+      });
     }
 
     function openSectionPage(index) {
@@ -1270,7 +1276,7 @@
               ? '<p class="muted">Nessun piatto selezionato al momento.</p>'
               : rows.map(r => `
                 <div class="waiter-row">
-                  <div><strong>${r.qty}×</strong> ${r.nome} <span class="muted">(${r.zoneTitle})</span></div>
+                  <div><strong>${r.qty}×</strong> ${r.nome}</div>
                   <strong>${formatEur(r.prezzo * r.qty)}</strong>
                 </div>`).join("")}
             <p style="margin-top:16px;font-size:20px;"><strong>Totale stimato: ${formatEur(total)}</strong></p>
