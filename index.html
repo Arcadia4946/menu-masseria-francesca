@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Masseria Francesca — Menù Digitale</title>
   <meta name="description" content="Menù degustazione, piatti alla carta e informazioni a Crispiano (TA).">
-  <link rel="icon" href="./logo-albero.png?v=53">
+  <link rel="icon" href="./logo-albero.png?v=54">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Masseria Francesca — Menù Digitale">
   <meta property="og:description" content="Menù degustazione, piatti alla carta e informazioni a Crispiano (TA).">
-  <meta property="og:image" content="https://arcadia4946.github.io/menu-masseria-francesca/logo-albero.png?v=53">
+  <meta property="og:image" content="https://arcadia4946.github.io/menu-masseria-francesca/logo-albero.png?v=54">
   <meta property="og:url" content="https://arcadia4946.github.io/menu-masseria-francesca/">
   <style>
     :root {
@@ -37,7 +37,7 @@
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       background: radial-gradient(circle at top, #f8f5ee 0%, var(--bg) 65%);
       color: var(--ink);
-      padding-bottom: 88px;
+      padding-bottom: calc(96px + env(safe-area-inset-bottom));
       user-select: none;
       -webkit-user-select: none;
       -webkit-touch-callout: none;
@@ -143,7 +143,7 @@
       display: flex;
       gap: 8px;
       overflow-x: auto;
-      padding: 10px;
+      padding: 10px 14px;
       margin-bottom: 16px;
       background: rgba(251, 249, 245, .96);
       backdrop-filter: blur(8px);
@@ -153,6 +153,8 @@
       scrollbar-width: none;
       -webkit-overflow-scrolling: touch;
       scroll-behavior: auto;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%);
     }
     .section-pager::-webkit-scrollbar { display: none; }
     .sec-page-btn {
@@ -265,9 +267,11 @@
     .item img {
       width: 82px;
       height: 82px;
+      aspect-ratio: 1 / 1;
       object-fit: cover;
       border-radius: 10px;
       border: 1px solid var(--line);
+      background: var(--paper);
       flex-shrink: 0;
     }
     .meta { flex: 1; min-width: 0; }
@@ -295,6 +299,7 @@
       color: var(--muted);
       font-size: 15px;
       line-height: 1.58;
+      max-width: 62ch;
     }
     .fixed-menu-card {
       flex-direction: column;
@@ -359,7 +364,7 @@
       letter-spacing: normal;
       text-transform: none;
       color: var(--forest);
-      margin-bottom: 5px;
+      margin-bottom: 6px;
     }
     .course-text {
       font-family: inherit;
@@ -367,6 +372,7 @@
       font-weight: 400;
       line-height: 1.65;
       color: var(--ink);
+      max-width: 62ch;
     }
     .alt-divider {
       display: flex;
@@ -407,20 +413,26 @@
       padding-top: 16px;
       border-top: 1px solid var(--gold-soft);
     }
+    .fixed-menu-footer .price {
+      background: #fbf4e4;
+      border: 1px solid var(--gold-soft);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 18.5px;
+    }
     .allergens {
-      margin-top: 8px;
-      color: #6b4b23;
-      font-size: 14px;
-      line-height: 1.42;
-      background: #fbf5e8;
-      border: 1px solid #e4cfa8;
-      border-radius: 8px;
-      padding: 6px 11px;
-      display: inline-block;
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: 12.5px;
+      line-height: 1.4;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      display: block;
     }
     .allergens strong {
       font-weight: 600;
-      color: #6b4b23;
+      color: var(--gold);
     }
     .price {
       font-weight: 700;
@@ -433,6 +445,12 @@
       align-items: center;
       gap: 10px;
       flex-shrink: 0;
+    }
+    .item:not(.fixed-menu-card) .controls {
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      min-width: 104px;
     }
     .qty {
       display: flex;
@@ -731,15 +749,20 @@
       border-bottom: 1px dashed var(--line);
       font-size: 18px;
     }
+    .empty-order {
+      text-align: center;
+      padding: 12px 4px 4px;
+    }
     .total-bar {
       position: fixed;
       left: 0;
       right: 0;
       bottom: 0;
-      background: var(--forest);
+      background: rgba(39, 56, 46, .92);
+      backdrop-filter: blur(10px);
       color: #fff;
       border-top: 2px solid var(--gold);
-      padding: 12px 18px;
+      padding: 12px 18px calc(12px + env(safe-area-inset-bottom));
       z-index: 30;
     }
     .total-bar-inner {
@@ -779,7 +802,13 @@
       .fixed-menu-title { font-size: 21px; gap: 10px; }
       .fixed-menu-title::before, .fixed-menu-title::after { width: 20px; }
       .item:not(.fixed-menu-card) { flex-wrap: wrap; }
-      .item:not(.fixed-menu-card) .controls { width: 100%; justify-content: space-between; padding-top: 4px; }
+      .item:not(.fixed-menu-card) .controls {
+        flex-direction: row;
+        width: 100%;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 4px;
+      }
     }
   </style>
 </head>
@@ -810,9 +839,8 @@
   </div>
 
   <script>
-    const VERSION = "53";
+    const VERSION = "54";
     const LOGO_URL = `./logo-albero.png?v=${VERSION}`;
-    const LOGO_FALLBACK_URL = `./logo.jpg?v=${VERSION}`;
     const MENU_FISSI_FILE = "./data/menu-fissi.json";
     const INFO_FILE = "./data/info.json";
 
@@ -1399,7 +1427,7 @@
                 <img
                   src="${LOGO_URL}"
                   alt="Logo albero Masseria Francesca"
-                  onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${LOGO_FALLBACK_URL}';this.style.objectFit='cover';}else{this.style.display='none';this.nextElementSibling.style.display='block';}">
+                  onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
                 <span class="logo-fallback" style="display:none;">MF</span>
               </div>
               <p class="info-tagline">${infoData.tagline}</p>
@@ -1466,14 +1494,19 @@
           <div class="card waiter-box">
             <h2>Riepilogo</h2>
             ${rows.length === 0
-              ? '<p class="muted">Nessun piatto selezionato al momento.</p>'
+              ? `<div class="empty-order">
+                   <p class="muted">Nessun piatto selezionato al momento.</p>
+                   <button class="btn-gold" onclick="setView('menu')">Vai al menù</button>
+                 </div>`
               : rows.map(r => `
                 <div class="waiter-row">
                   <div><strong>${r.qty}×</strong> ${r.nome}</div>
                   <strong>${formatEur(r.prezzo * r.qty)}</strong>
                 </div>`).join("")}
-            <p style="margin-top:16px;font-size:20px;"><strong>Totale stimato: ${formatEur(total)}</strong></p>
-            <button class="btn-outline" onclick="cart={};saveCart();render();">Svuota ordine</button>
+            ${rows.length > 0 ? `
+              <p style="margin-top:16px;font-size:20px;"><strong>Totale stimato: ${formatEur(total)}</strong></p>
+              <button class="btn-outline" onclick="cart={};saveCart();render();">Svuota ordine</button>
+            ` : ""}
           </div>`;
         return;
       }
