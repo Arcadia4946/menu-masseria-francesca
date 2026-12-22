@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Masseria Francesca — Menu Digitale</title>
   <meta name="description" content="Menu fissi, piatti alla carta e informazioni a Crispiano (TA).">
-  <link rel="icon" href="./img/logo.jpg?v=13">
+  <link rel="icon" href="./img/logo.jpg?v=14">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Masseria Francesca — Menu Digitale">
   <meta property="og:description" content="Menu fissi, piatti alla carta e informazioni a Crispiano (TA).">
-  <meta property="og:image" content="https://arcadia4946.github.io/menu-masseria-francesca/img/logo.jpg?v=13">
+  <meta property="og:image" content="https://arcadia4946.github.io/menu-masseria-francesca/img/logo.jpg?v=14">
   <meta property="og:url" content="https://arcadia4946.github.io/menu-masseria-francesca/">
   <style>
     :root {
@@ -25,7 +25,6 @@
       --danger-bg: #f8ece9;
       --danger-ink: #8a352a;
       --nav-h: 56px;
-      --cats-h: 54px;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -128,44 +127,37 @@
       text-align: center;
       color: var(--muted);
       font-size: 13.5px;
-      margin: 0 0 12px;
+      margin: 0 0 14px;
     }
-    .sticky-cats-wrap {
-      position: sticky;
-      top: var(--nav-h);
-      z-index: 22;
-      background: var(--bg);
-      padding: 6px 0 10px;
-      margin-bottom: 12px;
-      border-bottom: 1px solid var(--line);
-    }
-    .sticky-cats {
+    .section-pager {
       display: flex;
       gap: 8px;
       overflow-x: auto;
-      padding: 8px 10px;
+      padding: 10px;
+      margin-bottom: 18px;
       background: var(--paper);
       border: 1px solid var(--line);
-      border-radius: 12px;
+      border-radius: 14px;
       scrollbar-width: none;
     }
-    .sticky-cats::-webkit-scrollbar { display: none; }
-    .cat-pill {
+    .section-pager::-webkit-scrollbar { display: none; }
+    .sec-page-btn {
       flex: 0 0 auto;
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--forest);
-      background: var(--card);
       border: 1px solid var(--gold-soft);
-      padding: 6px 13px;
+      background: var(--card);
+      color: var(--forest);
+      padding: 8px 14px;
       border-radius: 999px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
       transition: .15s ease;
     }
-    .cat-pill.active {
+    .sec-page-btn.active {
       background: var(--forest);
       color: #fff;
       border-color: var(--forest);
+      box-shadow: 0 4px 10px rgba(39, 56, 46, .16);
     }
     .card {
       background: var(--card);
@@ -175,27 +167,38 @@
       margin-bottom: 20px;
       box-shadow: 0 8px 24px rgba(29, 36, 32, .05);
     }
-    .macro-card {
+    .page-card {
       border-top: 4px solid var(--gold);
-      scroll-margin-top: calc(var(--nav-h) + var(--cats-h) + 20px);
     }
-    .macro-header {
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
       padding-bottom: 12px;
-      margin-bottom: 6px;
+      margin-bottom: 10px;
       border-bottom: 1px solid var(--line);
     }
     .sec-title {
       margin: 0;
       font-family: Georgia, "Times New Roman", serif;
-      font-size: 21px;
+      font-size: 22px;
       font-weight: 600;
       color: var(--forest);
+    }
+    .page-counter {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      white-space: nowrap;
     }
     .item {
       display: flex;
       justify-content: space-between;
       gap: 14px;
-      padding: 13px 0;
+      padding: 14px 0;
       border-bottom: 1px dashed var(--line);
       align-items: center;
     }
@@ -212,7 +215,7 @@
     .meta { flex: 1; min-width: 0; }
     .dish-name {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: 16px;
+      font-size: 16.5px;
       font-weight: 600;
       color: var(--ink);
     }
@@ -229,13 +232,83 @@
       vertical-align: middle;
     }
     .desc {
-      margin-top: 4px;
+      margin-top: 5px;
       color: var(--muted);
       font-size: 13.5px;
-      line-height: 1.45;
+      line-height: 1.5;
+    }
+    /* Grafica dedicata per Menu fissi */
+    .fixed-menu-card {
+      flex-direction: column;
+      align-items: stretch;
+      background: linear-gradient(180deg, #fffdf9 0%, var(--paper) 100%);
+      border: 1px solid var(--gold-soft);
+      border-left: 4px solid var(--gold);
+      border-radius: 14px;
+      padding: 18px;
+      margin: 12px 0;
+      border-bottom: 1px solid var(--gold-soft) !important;
+    }
+    .fixed-menu-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      flex-wrap: wrap;
+    }
+    .fixed-menu-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--forest);
+    }
+    .fixed-price-pill {
+      background: var(--forest);
+      color: #f9f6ef;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 16px;
+      border: 1px solid var(--gold);
+    }
+    .course-grid {
+      display: grid;
+      gap: 10px;
+    }
+    .course-row {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .course-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 3px;
+    }
+    .course-text {
+      font-size: 13.8px;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+    .fixed-menu-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--line);
     }
     .allergens {
-      margin-top: 5px;
+      margin-top: 6px;
       color: #5a4830;
       font-size: 12.5px;
       line-height: 1.35;
@@ -278,6 +351,28 @@
     }
     .qty button:disabled { background: #c5cac6; cursor: not-allowed; }
     .qty span { min-width: 18px; text-align: center; font-weight: 700; font-size: 14px; }
+    .page-nav-footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+    .page-nav-btn {
+      border: 1px solid var(--forest);
+      background: var(--paper);
+      color: var(--forest);
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+    .page-nav-btn:disabled {
+      opacity: .4;
+      cursor: not-allowed;
+    }
     .notice {
       background: #fbf5e6;
       border: 1px solid #ead8b3;
@@ -493,8 +588,8 @@
     .muted { color: var(--muted); font-size: 13.5px; }
     @media (max-width: 600px) {
       nav { justify-content: flex-start; }
-      .item { flex-wrap: wrap; }
-      .controls { width: 100%; justify-content: space-between; padding-top: 4px; }
+      .item:not(.fixed-menu-card) { flex-wrap: wrap; }
+      .item:not(.fixed-menu-card) .controls { width: 100%; justify-content: space-between; padding-top: 4px; }
     }
   </style>
 </head>
@@ -525,7 +620,7 @@
   </div>
 
   <script>
-    const VERSION = "13";
+    const VERSION = "14";
     const LOGO_URL = `./img/logo.jpg?v=${VERSION}`;
     const MENU_FISSI_FILE = "./data/menu-fissi.json";
     const PHONE_DISPLAY = "+39 329 384 8270";
@@ -545,7 +640,7 @@
     let fixedMenusData = null;
     let zones = {};
     let activeZone = "ristorante";
-    let activeCatSlug = "";
+    let activeSectionIndex = 0;
     let view = "info";
     let cart = JSON.parse(localStorage.getItem("mf_cart_v1") || "{}");
 
@@ -569,6 +664,34 @@
         return val.trim();
       }
       return "Chiedere al personale";
+    }
+
+    function parseFixedMenuCourses(desc) {
+      const text = String(desc || "").trim();
+      if (!text) return [];
+      const labels = [
+        { key: "antipasto", re: /antipasto\s*:\s*/i, label: "Antipasto" },
+        { key: "primo",     re: /primo(?:\s+piatto)?\s*:\s*/i, label: "Primo piatto" },
+        { key: "secondo",   re: /secondo(?:\s+piatto)?\s*:\s*/i, label: "Secondo piatto" },
+        { key: "dolce",     re: /dolce\s*:\s*/i, label: "Dolce" },
+        { key: "bevande",   re: /bevande(?:\s+incluse)?\s*:\s*/i, label: "Bevande incluse" }
+      ];
+      const hits = [];
+      for (const l of labels) {
+        const m = text.match(l.re);
+        if (m && typeof m.index === "number") {
+          hits.push({ label: l.label, start: m.index, contentStart: m.index + m[0].length });
+        }
+      }
+      if (!hits.length) return [{ label: "Dettagli", content: text }];
+      hits.sort((a, b) => a.start - b.start);
+      return hits.map((h, i) => {
+        const end = i + 1 < hits.length ? hits[i + 1].start : text.length;
+        return {
+          label: h.label,
+          content: text.slice(h.contentStart, end).trim().replace(/\.\s*$/, "")
+        };
+      });
     }
 
     function saveCart() {
@@ -658,13 +781,10 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function jumpToSection(slug) {
-      activeCatSlug = slug;
-      document.querySelectorAll(".cat-pill").forEach(el => {
-        el.classList.toggle("active", el.dataset.slug === slug);
-      });
-      const target = document.getElementById(slug);
-      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    function openSectionPage(index) {
+      activeSectionIndex = Math.max(0, index);
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function copyPhone(btn) {
@@ -695,30 +815,6 @@
       }
       saveCart();
       render();
-    }
-
-    function bindScrollSpy() {
-      const cards = Array.from(document.querySelectorAll(".macro-card"));
-      if (!cards.length) return;
-      const onScroll = () => {
-        const offset = 136;
-        let currentSlug = cards[0].id;
-        for (const card of cards) {
-          if (card.getBoundingClientRect().top <= offset) {
-            currentSlug = card.id;
-          }
-        }
-        if (currentSlug !== activeCatSlug) {
-          activeCatSlug = currentSlug;
-          document.querySelectorAll(".cat-pill").forEach(el => {
-            el.classList.toggle("active", el.dataset.slug === currentSlug);
-          });
-        }
-      };
-      window.removeEventListener("scroll", window.__mfScrollSpy);
-      window.__mfScrollSpy = onScroll;
-      window.addEventListener("scroll", onScroll, { passive: true });
-      onScroll();
     }
 
     function render() {
@@ -804,7 +900,7 @@
 
       const zoneButtons = SOURCES
         .filter(s => zones[s.key]?.attiva)
-        .map(s => `<button class="zone-btn ${activeZone === s.key ? "active" : ""}" onclick="activeZone='${s.key}';activeCatSlug='';render();">${zones[s.key].titolo}</button>`)
+        .map(s => `<button class="zone-btn ${activeZone === s.key ? "active" : ""}" onclick="activeZone='${s.key}';activeSectionIndex=0;render();">${zones[s.key].titolo}</button>`)
         .join("");
 
       const currentZone = zones[activeZone];
@@ -814,58 +910,93 @@
       }
 
       const sections = buildZoneSections(activeZone);
-      if (!activeCatSlug && sections.length) activeCatSlug = slugify(sections[0].nome);
+      if (!sections.length) {
+        app.innerHTML = `<div class="card"><div class="notice">Nessuna sezione disponibile al momento.</div></div>`;
+        return;
+      }
 
-      const stickyCatsHtml = sections
-        .map(sec => {
-          const slug = slugify(sec.nome);
-          const isActive = slug === activeCatSlug;
-          return `<a class="cat-pill ${isActive ? "active" : ""}" data-slug="${slug}" href="#${slug}" onclick="event.preventDefault();jumpToSection('${slug}');">${sec.nome}</a>`;
-        })
-        .join("");
+      if (activeSectionIndex >= sections.length) activeSectionIndex = 0;
+      const sec = sections[activeSectionIndex];
+      const isFixedMenuPage = slugify(sec.nome) === slugify("Menu fissi");
+      const dishes = sec.piatti || [];
 
-      const sectionsHtml = sections.map(sec => {
-        const slug = slugify(sec.nome);
-        const dishes = sec.piatti || [];
+      const pagerHtml = `
+        <div class="section-pager" role="navigation" aria-label="Pagine del menu">
+          ${sections.map((s, idx) => `
+            <button
+              type="button"
+              class="sec-page-btn ${idx === activeSectionIndex ? "active" : ""}"
+              onclick="openSectionPage(${idx})"
+            >${s.nome}</button>
+          `).join("")}
+        </div>`;
+
+      const dishesHtml = dishes.map(p => {
+        const k = `${activeZone}:${p.id}`;
+        const qty = cart[k]?.qty || 0;
+        const isOff = p.disponibile === false;
+        const allergensText = formatAllergens(p.allergeni);
+        const qtyControl = `
+          <div class="qty">
+            <button onclick='changeQty("${activeZone}", ${JSON.stringify(p).replace(/'/g, "&#39;")}, -1)' ${isOff ? "disabled" : ""}>−</button>
+            <span>${qty}</span>
+            <button onclick='changeQty("${activeZone}", ${JSON.stringify(p).replace(/'/g, "&#39;")}, 1)' ${isOff ? "disabled" : ""}>+</button>
+          </div>`;
+
+        if (isFixedMenuPage) {
+          const courses = parseFixedMenuCourses(p.descrizione);
+          return `
+            <div class="item fixed-menu-card ${isOff ? "off" : ""}">
+              <div class="fixed-menu-top">
+                <div class="fixed-menu-title">${p.nome}${isOff ? '<span class="badge-off">Esaurito</span>' : ""}</div>
+                <div class="fixed-price-pill">${formatEur(p.prezzo)} / persona</div>
+              </div>
+              <div class="course-grid">
+                ${courses.map(c => `
+                  <div class="course-row">
+                    <div class="course-label">${c.label}</div>
+                    <div class="course-text">${c.content}</div>
+                  </div>
+                `).join("")}
+              </div>
+              <div class="fixed-menu-footer">
+                <div class="allergens" style="margin-top:0;"><strong>Allergeni:</strong> ${allergensText}</div>
+                ${qtyControl}
+              </div>
+            </div>`;
+        }
+
         return `
-          <section id="${slug}" class="card macro-card">
-            <div class="macro-header">
-              <h3 class="sec-title">${sec.nome}</h3>
+          <div class="item ${isOff ? "off" : ""}">
+            ${p.foto ? `<img src="${p.foto}" alt="${p.nome}">` : ""}
+            <div class="meta">
+              <div class="dish-name">${p.nome}${isOff ? '<span class="badge-off">Esaurito</span>' : ""}</div>
+              ${p.descrizione ? `<div class="desc">${p.descrizione}</div>` : ""}
+              <div class="allergens"><strong>Allergeni:</strong> ${allergensText}</div>
             </div>
-            ${dishes.map(p => {
-              const k = `${activeZone}:${p.id}`;
-              const qty = cart[k]?.qty || 0;
-              const isOff = p.disponibile === false;
-              const allergensText = formatAllergens(p.allergeni);
-              return `
-                <div class="item ${isOff ? "off" : ""}">
-                  ${p.foto ? `<img src="${p.foto}" alt="${p.nome}">` : ""}
-                  <div class="meta">
-                    <div class="dish-name">${p.nome}${isOff ? '<span class="badge-off">Esaurito</span>' : ""}</div>
-                    ${p.descrizione ? `<div class="desc">${p.descrizione}</div>` : ""}
-                    <div class="allergens"><strong>Allergeni:</strong> ${allergensText}</div>
-                  </div>
-                  <div class="controls">
-                    <div class="price">${formatEur(p.prezzo)}</div>
-                    <div class="qty">
-                      <button onclick='changeQty("${activeZone}", ${JSON.stringify(p).replace(/'/g, "&#39;")}, -1)' ${isOff ? "disabled" : ""}>−</button>
-                      <span>${qty}</span>
-                      <button onclick='changeQty("${activeZone}", ${JSON.stringify(p).replace(/'/g, "&#39;")}, 1)' ${isOff ? "disabled" : ""}>+</button>
-                    </div>
-                  </div>
-                </div>`;
-            }).join("")}
-          </section>`;
+            <div class="controls">
+              <div class="price">${formatEur(p.prezzo)}</div>
+              ${qtyControl}
+            </div>
+          </div>`;
       }).join("");
 
       app.innerHTML = `
         <div class="zone-tabs">${zoneButtons}</div>
         <p class="menu-summary">Coperto 2€</p>
-        ${stickyCatsHtml ? `<div class="sticky-cats-wrap"><div class="sticky-cats">${stickyCatsHtml}</div></div>` : ""}
+        ${pagerHtml}
         ${currentZone.avviso ? `<div class="notice">${currentZone.avviso}</div>` : ""}
-        ${sectionsHtml}`;
-
-      bindScrollSpy();
+        <section class="card page-card">
+          <div class="page-header">
+            <h3 class="sec-title">${sec.nome}</h3>
+            <span class="page-counter">Pagina ${activeSectionIndex + 1} di ${sections.length}</span>
+          </div>
+          ${dishesHtml}
+          <div class="page-nav-footer">
+            <button type="button" class="page-nav-btn" onclick="openSectionPage(${activeSectionIndex - 1})" ${activeSectionIndex === 0 ? "disabled" : ""}>← Sezione precedente</button>
+            <button type="button" class="page-nav-btn" onclick="openSectionPage(${activeSectionIndex + 1})" ${activeSectionIndex >= sections.length - 1 ? "disabled" : ""}>Sezione successiva →</button>
+          </div>
+        </section>`;
     }
 
     init();
