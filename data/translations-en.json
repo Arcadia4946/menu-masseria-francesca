@@ -6,12 +6,197 @@
   },
   "sections": {
     "Antipasti": "Starters",
-    "Primi piatti": "First courses",
-    "Secondi piatti": "Main courses",
-    "Dolci": "Desserts",
-    "Bevande": "Drinks"
+    "Primi Piatti": "First courses",
+    "Secondi Piatti": "Main courses",
+    "Contorni": "Side dishes",
+    "Dessert": "Desserts",
+    "Bevande": "Drinks",
+    "Vini": "Wines"
   },
-  "subsections": {},
+  "subsections": {
+    "Whiskey, Grappa e Amari": "Whiskey, Grappa & Amari",
+    "Al calice e caraffa": "By the glass & carafe",
+    "Bianchi e Bollicine": "Whites & Sparkling",
+    "Rosati": "Rosés",
+    "Rossi": "Reds"
+  },
   "notices": {},
-  "items": {}
+  "items": {
+    "ant-1": {
+      "nome": "Traditional Taranto Seafood Starters Tasting",
+      "descrizione": "Grilled octopus over mashed potatoes and cuttlefish tagliatelle with ice-chilled fennel julienne."
+    },
+    "ant-2": {
+      "nome": "Masseria Mixed Platter",
+      "descrizione": "Local cured meats, cow's milk ricotta, Murgia burratina, Apulian focaccia, and potato-cream parcel."
+    },
+    "pri-1": {
+      "nome": "Paccheri alla Pescatora",
+      "descrizione": "With seafood, selected crustaceans, and fresh cherry tomatoes. — No mussels"
+    },
+    "pri-2": {
+      "nome": "Ricotta-Filled Ravioli",
+      "descrizione": "With rustic farmhouse tomato sauce and fresh basil."
+    },
+    "pri-3": {
+      "nome": "Orecchiette with Turnip Tops",
+      "descrizione": ""
+    },
+    "cavatelli-funghi-salsiccia": {
+      "nome": "Cavatelli with mushrooms and sausage",
+      "descrizione": "Fresh Apulian pasta with mushrooms and sausage"
+    },
+    "risotto-alla-pescatora": {
+      "nome": "Seafood risotto (minimum 2 servings)",
+      "descrizione": "Prepared to order with selected seafood"
+    },
+    "lasagna-al-forno-masseria": {
+      "nome": "Baked farmhouse lasagna",
+      "descrizione": "Egg pasta sheets with traditional ragù, local dairy, and tomato sauce"
+    },
+    "sec-1": {
+      "nome": "Fried Squid and Prawns",
+      "descrizione": "Served with fresh seasonal salad."
+    },
+    "sec-2": {
+      "nome": "Sliced Beef with Rocket and Grana",
+      "descrizione": ""
+    },
+    "sec-3": {
+      "nome": "Mixed Grilled Meats",
+      "descrizione": ""
+    },
+    "cotoletta-pollo-patatine-fritte": {
+      "nome": "Chicken cutlet and french fries",
+      "descrizione": ""
+    },
+    "filetto-orata-crosta-zucchine": {
+      "nome": "Sea bream fillet in zucchini crust",
+      "descrizione": "Gratinated sea bream fillet with crispy zucchini"
+    },
+    "tartare-gambero-rosa": {
+      "nome": "Pink prawn tartare",
+      "descrizione": "Fresh pink prawns seasoned raw"
+    },
+    "con-1": {
+      "nome": "Baked Potatoes",
+      "descrizione": ""
+    },
+    "con-2": {
+      "nome": "Seasonal Mixed Salad",
+      "descrizione": ""
+    },
+    "patatine-fritte-std": {
+      "nome": "French fries",
+      "descrizione": "Golden and crispy"
+    },
+    "polpette-della-nonna-al-sugo": {
+      "nome": "Nonnas meatballs in tomato sauce",
+      "descrizione": "Traditional house recipe in tomato sauce"
+    },
+    "polpette-con-cipolla": {
+      "nome": "Meatballs with onion",
+      "descrizione": "Slow-cooked with stewed sweet onion"
+    },
+    "des-1": {
+      "nome": "House Dessert",
+      "descrizione": ""
+    },
+    "frutta-std": {
+      "nome": "Fruit",
+      "descrizione": "Selection of fresh seasonal fruit"
+    },
+    "bev-1": {
+      "nome": "Still / Sparkling Water",
+      "descrizione": ""
+    },
+    "bibite-lattina-vetro-33": {
+      "nome": "Canned/bottled soft drinks 0.33 L",
+      "descrizione": "Assorted non-alcoholic drinks"
+    },
+    "birra-peroni-66": {
+      "nome": "Peroni Beer 66 cl",
+      "descrizione": "Bottled pale lager"
+    },
+    "peroni-nastro-azzurro-33": {
+      "nome": "Peroni Nastro Azzurro 33 cl",
+      "descrizione": "Bottled premium lager"
+    },
+    "caffe-espresso": {
+      "nome": "Espresso coffee",
+      "descrizione": "House espresso"
+    },
+    "grappa-std": {
+      "nome": "Grappa",
+      "descrizione": "White or cask-aged grappa"
+    },
+    "whiskey-std": {
+      "nome": "Whiskey",
+      "descrizione": "Served neat or on the rocks"
+    },
+    "amari-std": {
+      "nome": "Amari",
+      "descrizione": "Selection of house herbal liqueurs"
+    },
+    "bev-2": {
+      "nome": "Glass of Wine",
+      "descrizione": ""
+    },
+    "vino-della-casa-500": {
+      "nome": "House wine 500 ml",
+      "descrizione": "House wine in carafe"
+    },
+    "vino-elfo-frizzante-bianco-750": {
+      "nome": "Elfo Frizzante Salento IGP White",
+      "descrizione": "750 ml · approx. 11.5% vol. — Fresh, floral, and easy-drinking; ideal for aperitifs, fried dishes, and light starters."
+    },
+    "vino-poggio-maru-vermentino-2025": {
+      "nome": "Poggio Marù Vermentino IGP Puglia",
+      "descrizione": "2025 · approx. 12.5% vol. — Dry, savory, and mineral with citrus and white flower notes; great with raw seafood, fish, and seafood pasta."
+    },
+    "vino-elfo-chardonnay-bianco-750": {
+      "nome": "Elfo Chardonnay Salento IGP White",
+      "descrizione": "750 ml · approx. 12.5% vol. — Soft and harmonious with hints of yellow apple, pear, and citrus; pairs with starters, seafood, and white meats."
+    },
+    "vino-poggio-maru-primitivo-rosato-2025": {
+      "nome": "Poggio Marù Primitivo Salento IGP Rosé",
+      "descrizione": "2025 · approx. 12.5% vol. — Fresh and fruity with red berry and passionfruit notes; versatile throughout the meal."
+    },
+    "vino-poggio-maru-susumaniello-rosato-2025": {
+      "nome": "Poggio Marù Susumaniello IGP Puglia Rosé",
+      "descrizione": "2025 · approx. 12.5% vol. — Aromas of pomegranate and cherry with a savory, lively sip; great with starters, pizza, and summer dishes."
+    },
+    "vino-elfo-negroamaro-rosato-750": {
+      "nome": "Elfo Negroamaro Salento IGP Rosé",
+      "descrizione": "750 ml · approx. 12.5% vol. — Notes of fresh cherry and raspberry, light and balanced; suited for aperitifs and flavorful yet delicate dishes."
+    },
+    "vino-elfo-susumaniello-rosato-750": {
+      "nome": "Elfo Susumaniello Salento IGP Rosé",
+      "descrizione": "750 ml · approx. 12.5% vol. — Fruity and crisp with good freshness; ideal with light first courses, white meats, and fresh cheeses."
+    },
+    "vino-poggio-maru-negroamaro-2025": {
+      "nome": "Poggio Marù Negroamaro Salento IGP",
+      "descrizione": "2025 · 13.5% vol. — Structured and spicy with notes of red berries, coffee, and licorice; pairs with first courses, pizza, and white meats."
+    },
+    "vino-elfo-negroamaro-rosso-750": {
+      "nome": "Elfo Negroamaro Salento IGP Red",
+      "descrizione": "750 ml · approx. 13%–13.5% vol. — Harmonious ruby with ripe red fruit and sweet spice; well suited to meat sauces and grilled meats."
+    },
+    "vino-poggio-maru-nero-di-troia-2024": {
+      "nome": "Poggio Marù Nero di Troia Puglia IGP",
+      "descrizione": "2024 · 13% vol. — Intense and enveloping with plum, black pepper, and tobacco; great with meat pastas, lamb, and aged cheeses."
+    },
+    "vino-elfo-primitivo-rosso-750": {
+      "nome": "Elfo Primitivo Salento IGP Red",
+      "descrizione": "750 ml · approx. 14% vol. — Warm and smooth with red fruit jam and spices; an ideal match for roasts, grills, and aged cheeses."
+    },
+    "vino-poggio-maru-susumaniello-rosso-2024": {
+      "nome": "Poggio Marù Susumaniello IGP Puglia Red",
+      "descrizione": "2024 · 13.5% vol. — Deep and supple with sour cherry, woodland notes, and light spice; enhances braises, red meats, and traditional dishes."
+    },
+    "vino-elfo-susumaniello-rosso-750-2": {
+      "nome": "Elfo Susumaniello Salento IGP Red",
+      "descrizione": "750 ml · approx. 13.5%–14% vol. — Rich and balanced with dark berry and undergrowth notes; great with structured main courses."
+    }
+  }
 }
