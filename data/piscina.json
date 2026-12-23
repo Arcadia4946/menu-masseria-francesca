@@ -2,6 +2,7 @@
   "id": "piscina",
   "titolo": "Piscina",
   "attiva": false,
+  "ignoraExtraLegacy": true,
   "avviso": "Area piscina attualmente non attiva.",
   "sezioni": [
     {
