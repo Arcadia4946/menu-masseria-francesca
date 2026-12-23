@@ -206,14 +206,6 @@
           "disponibile": true
         },
         {
-          "id": "bev-2",
-          "nome": "Calice di Vino",
-          "descrizione": "",
-          "prezzo": 5.0,
-          "disponibile": true,
-          "foto": ""
-        },
-        {
           "id": "birra-peroni-66",
           "nome": "Birra Peroni 66 cl",
           "descrizione": "Birra chiara in bottiglia",
@@ -225,13 +217,6 @@
           "nome": "Peroni Nastro Azzurro 33 cl",
           "descrizione": "Birra premium lager in bottiglia",
           "prezzo": 3.0,
-          "disponibile": true
-        },
-        {
-          "id": "vino-della-casa-500",
-          "nome": "Vino della casa 500 ml",
-          "descrizione": "Vino della casa in caraffa",
-          "prezzo": 8.0,
           "disponibile": true
         },
         {
@@ -270,6 +255,23 @@
     {
       "nome": "Vini",
       "piatti": [
+        {
+          "id": "vino-della-casa-500",
+          "nome": "Vino della casa 500 ml",
+          "descrizione": "Vino della casa in caraffa",
+          "prezzo": 8.0,
+          "disponibile": true,
+          "subsezione": "Al calice e caraffa"
+        },
+        {
+          "id": "bev-2",
+          "nome": "Calice di Vino",
+          "descrizione": "",
+          "prezzo": 5.0,
+          "disponibile": true,
+          "foto": "",
+          "subsezione": "Al calice e caraffa"
+        },
         {
           "id": "vino-elfo-frizzante-bianco-750",
           "nome": "Elfo Frizzante Salento IGP Bianco",
