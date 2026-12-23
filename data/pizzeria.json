@@ -2,6 +2,7 @@
   "id": "pizzeria",
   "titolo": "Pizzeria",
   "attiva": false,
+  "ignoraExtraLegacy": true,
   "avviso": "Il forno pizza è attivo solo nelle serate programmate.",
   "sezioni": [
     {
