@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Masseria Francesca — Menù Digitale</title>
   <meta name="description" content="Menù degustazione, piatti alla carta e informazioni a Crispiano (TA).">
-  <link rel="icon" href="./logo-albero.png?v=60">
+  <link rel="icon" href="./logo-albero.png?v=61">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Masseria Francesca — Menù Digitale">
   <meta property="og:description" content="Menù degustazione, piatti alla carta e informazioni a Crispiano (TA).">
-  <meta property="og:image" content="https://masseriafrancesca.github.io/MasseriaFrancescaMenu/logo-albero.png?v=60">
+  <meta property="og:image" content="https://masseriafrancesca.github.io/MasseriaFrancescaMenu/logo-albero.png?v=61">
   <meta property="og:url" content="https://masseriafrancesca.github.io/MasseriaFrancescaMenu/">
   <style>
     :root {
@@ -888,7 +888,7 @@
   </div>
 
   <script>
-    const VERSION = "60";
+    const VERSION = "61";
     const LOGO_URL = `./logo-albero.png?v=${VERSION}`;
     const MENU_FISSI_FILE = "./data/menu-fissi.json";
     const INFO_FILE = "./data/info.json";
@@ -1026,8 +1026,14 @@
       return new Set();
     }
 
+    function isNonFoodItem(item) {
+      const id = String(item?.id || "").toLowerCase();
+      const hay = `${item?.nome || ""} ${item?.descrizione || ""}`.toLowerCase();
+      return id === "pis-1" || /lettino|ombrellone|postazione/.test(hay);
+    }
+
     function inferAllergens(item, sectionName) {
-      const hay = `${sectionName || ""} ${item?.nome || ""} ${item?.descrizione || ""}`.toLowerCase();
+      const hay = `${sectionName || ""} ${item?.subsezione || ""} ${item?.nome || ""}`.toLowerCase();
       const found = [];
 
       const rules = [
@@ -1043,7 +1049,7 @@
         { label: "Sedano", re: /\b(sedano)\b/ },
         { label: "Senape", re: /\b(senape|mostarda)\b/ },
         { label: "Sesamo", re: /\b(sesamo|tahina)\b/ },
-        { label: "Solfiti", re: /\b(vino|prosecco|spumante|aceto|sfumat\w* al vino|solfiti)\b/ },
+        { label: "Solfiti", re: /\b(vino|vini|calice|prosecco|spumante|aceto|sfumat\w* al vino|solfiti)\b/ },
         { label: "Lupini", re: /\b(lupini)\b/ }
       ];
 
@@ -1064,6 +1070,7 @@
     }
 
     function formatAllergens(item, sectionName) {
+      if (isNonFoodItem(item) && !item?.allergeni) return "";
       const val = item?.allergeni;
       if (Array.isArray(val)) {
         const clean = val.map(x => String(x || "").trim()).filter(Boolean);
@@ -1579,7 +1586,7 @@
             <div class="meta">
               <div class="dish-name">${p.nome}${isOff ? '<span class="badge-off">Esaurito</span>' : ""}</div>
               ${p.descrizione ? `<div class="desc">${p.descrizione}</div>` : ""}
-              <div class="allergens"><strong>Allergeni:</strong> ${allergensText}</div>
+              ${allergensText ? `<div class="allergens"><strong>Allergeni:</strong> ${allergensText}</div>` : ""}
             </div>
             <div class="controls">
               <div class="price">${formatEur(p.prezzo)}</div>
