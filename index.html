@@ -924,6 +924,7 @@
     let activeZone = "ristorante";
     let activeSectionIndex = 0;
     let pagerAnimId = 0;
+    let scrollAnimId = 0;
     let view = "info";
     let cart = (() => {
       try {
@@ -1314,23 +1315,67 @@
       const navEl = document.querySelector("nav");
       const pagerEl = document.querySelector(".section-pager");
       const cardEl = document.querySelector(".page-card");
-      const navH = navEl ? navEl.getBoundingClientRect().height : 56;
-      const pagerH = pagerEl ? pagerEl.getBoundingClientRect().height : 58;
       const headerEl = document.querySelector("header");
       const headerH = headerEl ? headerEl.getBoundingClientRect().height : 0;
+      const navH = navEl ? navEl.getBoundingClientRect().height : 56;
+      const pagerH = pagerEl ? pagerEl.getBoundingClientRect().height : 58;
       const offset = headerH + navH + pagerH + 14;
 
-      if (!cardEl) {
-        window.scrollTo({ top: 0, behavior: "auto" });
+      if (scrollAnimId) {
+        cancelAnimationFrame(scrollAnimId);
+        scrollAnimId = 0;
+      }
+
+      const targetY = cardEl
+        ? Math.max(0, window.scrollY + cardEl.getBoundingClientRect().top - offset)
+        : 0;
+
+      const startY = window.scrollY;
+      const delta = targetY - startY;
+      if (Math.abs(delta) < 2) {
+        window.scrollTo(0, targetY);
         return;
       }
 
-      const targetY = Math.max(0, window.scrollY + cardEl.getBoundingClientRect().top - offset);
-      const htmlEl = document.documentElement;
-      const prevBehavior = htmlEl.style.scrollBehavior;
-      htmlEl.style.scrollBehavior = "auto";
-      window.scrollTo({ top: targetY, behavior: "auto" });
-      htmlEl.style.scrollBehavior = prevBehavior;
+      const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (prefersReduced) {
+        window.scrollTo(0, targetY);
+        return;
+      }
+
+      const duration = Math.min(950, Math.max(520, Math.abs(delta) * 0.45));
+      const startTime = performance.now();
+      const easeInOutCubic = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+      const cleanupListeners = () => {
+        window.removeEventListener("wheel", cancelOnUserScroll);
+        window.removeEventListener("touchstart", cancelOnUserScroll);
+      };
+
+      function cancelOnUserScroll() {
+        if (scrollAnimId) {
+          cancelAnimationFrame(scrollAnimId);
+          scrollAnimId = 0;
+        }
+        cleanupListeners();
+      }
+
+      window.addEventListener("wheel", cancelOnUserScroll, { passive: true });
+      window.addEventListener("touchstart", cancelOnUserScroll, { passive: true });
+
+      const step = now => {
+        const progress = Math.min(1, (now - startTime) / duration);
+        window.scrollTo(0, startY + delta * easeInOutCubic(progress));
+        if (progress < 1) {
+          scrollAnimId = requestAnimationFrame(step);
+        } else {
+          scrollAnimId = 0;
+          cleanupListeners();
+          updateActiveSubsecHeader();
+        }
+      };
+
+      scrollAnimId = requestAnimationFrame(step);
     }
 
     function openSectionPage(index) {
