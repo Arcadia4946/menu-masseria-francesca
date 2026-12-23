@@ -15,7 +15,10 @@
           "disponibile": true,
           "foto": "",
           "allergeni": [
-            "Molluschi"
+            "Pesce",
+            "Molluschi",
+            "Latte e derivati",
+            "Possibili crostacei"
           ]
         },
         {
@@ -27,7 +30,8 @@
           "foto": "",
           "allergeni": [
             "Glutine",
-            "Latte"
+            "Latte e derivati",
+            "Possibili uova e solfiti"
           ]
         }
       ]
@@ -45,6 +49,7 @@
           "allergeni": [
             "Glutine",
             "Crostacei",
+            "Pesce",
             "Molluschi"
           ]
         },
@@ -57,8 +62,8 @@
           "foto": "",
           "allergeni": [
             "Glutine",
-            "Latte",
-            "Uova"
+            "Uova",
+            "Latte e derivati"
           ]
         },
         {
@@ -80,7 +85,7 @@
           "disponibile": true,
           "allergeni": [
             "Glutine",
-            "Solfiti"
+            "Possibili latte e solfiti"
           ]
         },
         {
@@ -91,7 +96,9 @@
           "disponibile": true,
           "allergeni": [
             "Crostacei",
-            "Molluschi"
+            "Pesce",
+            "Molluschi",
+            "Possibili latte, sedano e solfiti"
           ]
         },
         {
@@ -102,8 +109,9 @@
           "disponibile": true,
           "allergeni": [
             "Glutine",
-            "Latte",
-            "Uova"
+            "Uova",
+            "Latte e derivati",
+            "Sedano"
           ]
         }
       ]
@@ -121,7 +129,8 @@
           "allergeni": [
             "Glutine",
             "Crostacei",
-            "Molluschi"
+            "Molluschi",
+            "Possibili uova"
           ]
         },
         {
@@ -132,7 +141,7 @@
           "disponibile": true,
           "foto": "",
           "allergeni": [
-            "Latte"
+            "Latte e derivati"
           ]
         },
         {
@@ -143,7 +152,7 @@
           "disponibile": true,
           "foto": "",
           "allergeni": [
-            "Da verificare con il personale"
+            "Da verificare in base a marinature e condimenti"
           ]
         },
         {
@@ -154,7 +163,8 @@
           "disponibile": true,
           "allergeni": [
             "Glutine",
-            "Uova"
+            "Uova",
+            "Possibili latte e derivati"
           ]
         },
         {
@@ -164,8 +174,7 @@
           "prezzo": 15.0,
           "disponibile": true,
           "allergeni": [
-            "Pesce",
-            "Glutine"
+            "Pesce"
           ]
         },
         {
@@ -191,7 +200,7 @@
           "disponibile": true,
           "foto": "",
           "allergeni": [
-            "Nessun allergene noto"
+            "Nessun allergene evidente dagli ingredienti indicati"
           ]
         },
         {
@@ -202,7 +211,7 @@
           "disponibile": true,
           "foto": "",
           "allergeni": [
-            "Nessun allergene noto"
+            "Nessun allergene evidente dagli ingredienti indicati"
           ]
         },
         {
@@ -212,7 +221,7 @@
           "prezzo": 5.0,
           "disponibile": true,
           "allergeni": [
-            "Glutine"
+            "Nessun allergene evidente dagli ingredienti indicati"
           ]
         },
         {
@@ -222,9 +231,7 @@
           "prezzo": 10.0,
           "disponibile": true,
           "allergeni": [
-            "Glutine",
-            "Uova",
-            "Latte"
+            "Da verificare: possibili glutine, uova, latte e derivati"
           ]
         },
         {
@@ -234,9 +241,7 @@
           "prezzo": 10.0,
           "disponibile": true,
           "allergeni": [
-            "Glutine",
-            "Uova",
-            "Latte"
+            "Da verificare: possibili glutine, uova, latte e derivati"
           ]
         }
       ]
@@ -252,7 +257,7 @@
           "disponibile": true,
           "foto": "",
           "allergeni": [
-            "Da verificare con il personale"
+            "Da verificare in base alla ricetta"
           ]
         },
         {
@@ -262,7 +267,7 @@
           "prezzo": 6.0,
           "disponibile": true,
           "allergeni": [
-            "Nessun allergene noto"
+            "Nessun allergene evidente dalla descrizione"
           ]
         }
       ]
@@ -276,35 +281,50 @@
           "descrizione": "",
           "prezzo": 2.5,
           "disponibile": true,
-          "foto": ""
+          "foto": "",
+          "allergeni": [
+            "Nessun allergene noto"
+          ]
         },
         {
           "id": "bibite-lattina-vetro-33",
           "nome": "Bibite in lattina/vetro 0,33 cl",
           "descrizione": "Bibite analcoliche assortite",
           "prezzo": 3.0,
-          "disponibile": true
+          "disponibile": true,
+          "allergeni": [
+            "Nessun allergene noto"
+          ]
         },
         {
           "id": "birra-peroni-66",
           "nome": "Birra Peroni 66 cl",
           "descrizione": "Birra chiara in bottiglia",
           "prezzo": 4.5,
-          "disponibile": true
+          "disponibile": true,
+          "allergeni": [
+            "Nessun allergene noto"
+          ]
         },
         {
           "id": "peroni-nastro-azzurro-33",
           "nome": "Peroni Nastro Azzurro 33 cl",
           "descrizione": "Birra premium lager in bottiglia",
           "prezzo": 3.0,
-          "disponibile": true
+          "disponibile": true,
+          "allergeni": [
+            "Nessun allergene noto"
+          ]
         },
         {
           "id": "caffe-espresso",
           "nome": "Caffè espresso",
           "descrizione": "Caffè espresso della casa",
           "prezzo": 1.5,
-          "disponibile": true
+          "disponibile": true,
+          "allergeni": [
+            "Nessun allergene noto"
+          ]
         },
         {
           "id": "grappa-std",
@@ -312,7 +332,10 @@
           "descrizione": "Grappa bianca o barricata",
           "prezzo": 5.0,
           "disponibile": true,
-          "subsezione": "Whiskey, Grappa e Amari"
+          "subsezione": "Whiskey, Grappa e Amari",
+          "allergeni": [
+            "Nessun allergene noto"
+          ]
         },
         {
           "id": "whiskey-std",
@@ -320,7 +343,10 @@
           "descrizione": "Servito liscio o con ghiaccio",
           "prezzo": 5.0,
           "disponibile": true,
-          "subsezione": "Whiskey, Grappa e Amari"
+          "subsezione": "Whiskey, Grappa e Amari",
+          "allergeni": [
+            "Nessun allergene noto"
+          ]
         },
         {
           "id": "amari-std",
@@ -328,7 +354,10 @@
           "descrizione": "Selezione di amari della casa",
           "prezzo": 3.0,
           "disponibile": true,
-          "subsezione": "Whiskey, Grappa e Amari"
+          "subsezione": "Whiskey, Grappa e Amari",
+          "allergeni": [
+            "Nessun allergene noto"
+          ]
         }
       ]
     },
@@ -342,7 +371,10 @@
           "prezzo": 5.0,
           "disponibile": true,
           "foto": "",
-          "subsezione": "Al calice e caraffa"
+          "subsezione": "Al calice e caraffa",
+          "allergeni": [
+            "Solfiti"
+          ]
         },
         {
           "id": "vino-della-casa-500",
@@ -350,7 +382,10 @@
           "descrizione": "Vino della casa in caraffa",
           "prezzo": 8.0,
           "disponibile": true,
-          "subsezione": "Al calice e caraffa"
+          "subsezione": "Al calice e caraffa",
+          "allergeni": [
+            "Solfiti"
+          ]
         },
         {
           "id": "vino-elfo-frizzante-bianco-750",
@@ -358,7 +393,10 @@
           "descrizione": "750 ml · ca. 11,5% vol. — Fresco, floreale e di pronta beva; ideale per aperitivi, fritture e antipasti leggeri.",
           "prezzo": 17.0,
           "disponibile": true,
-          "subsezione": "Bianchi e Bollicine"
+          "subsezione": "Bianchi e Bollicine",
+          "allergeni": [
+            "Solfiti"
+          ]
         },
         {
           "id": "vino-poggio-maru-vermentino-2025",
@@ -366,7 +404,10 @@
           "descrizione": "2025 · ca. 12,5% vol. — Secco, sapido e minerale con note di agrumi e fiori bianchi; perfetto con crudi, pesce e primi di mare.",
           "prezzo": 17.0,
           "disponibile": true,
-          "subsezione": "Bianchi e Bollicine"
+          "subsezione": "Bianchi e Bollicine",
+          "allergeni": [
+            "Solfiti"
+          ]
         },
         {
           "id": "vino-elfo-chardonnay-bianco-750",
@@ -374,7 +415,10 @@
           "descrizione": "750 ml · ca. 12,5% vol. — Morbido e armonico con sentori di mela gialla, pera e agrumi; accompagna antipasti, mare e carni bianche.",
           "prezzo": 17.0,
           "disponibile": true,
-          "subsezione": "Bianchi e Bollicine"
+          "subsezione": "Bianchi e Bollicine",
+          "allergeni": [
+            "Solfiti"
+          ]
         },
         {
           "id": "vino-poggio-maru-primitivo-rosato-2025",
@@ -382,7 +426,10 @@
           "descrizione": "2025 · ca. 12,5% vol. — Fresco e fruttato con note di piccoli frutti rossi e frutto della passione; versatile a tutto pasto.",
           "prezzo": 17.0,
           "disponibile": true,
-          "subsezione": "Rosati"
+          "subsezione": "Rosati",
+          "allergeni": [
+            "Solfiti"
+          ]
         },
         {
           "id": "vino-poggio-maru-susumaniello-rosato-2025",
@@ -390,7 +437,10 @@
           "descrizione": "2025 · ca. 12,5% vol. — Profumi di melograno e ciliegia con sorso sapido e vivace; ottimo su antipasti, pizza e cucina estiva.",
           "prezzo": 17.0,
           "disponibile": true,
-          "subsezione": "Rosati"
+          "subsezione": "Rosati",
+          "allergeni": [
+            "Solfiti"
+          ]
         },
         {
           "id": "vino-elfo-negroamaro-rosato-750",
@@ -398,7 +448,10 @@
           "descrizione": "750 ml · ca. 12,5% vol. — Fragranze di ciliegia fresca e lampone, leggero ed equilibrato; indicato per aperitivi e piatti saporiti ma non invadenti.",
           "prezzo": 17.0,
           "disponibile": true,
-          "subsezione": "Rosati"
+          "subsezione": "Rosati",
+          "allergeni": [
+            "Solfiti"
+          ]
         },
         {
           "id": "vino-elfo-susumaniello-rosato-750",
@@ -406,7 +459,10 @@
           "descrizione": "750 ml · ca. 12,5% vol. — Fruttato e scattante con buona freschezza; ideale con primi leggeri, carni bianche e formaggi freschi.",
           "prezzo": 17.0,
           "disponibile": true,
-          "subsezione": "Rosati"
+          "subsezione": "Rosati",
+          "allergeni": [
+            "Solfiti"
+          ]
         },
         {
           "id": "vino-poggio-maru-negroamaro-2025",
@@ -414,7 +470,10 @@
           "descrizione": "2025 · 13,5% vol. — Strutturato e speziato con note di frutti rossi, caffè e liquirizia; si abbina a primi piatti, pizza e carni bianche.",
           "prezzo": 17.0,
           "disponibile": true,
-          "subsezione": "Rossi"
+          "subsezione": "Rossi",
+          "allergeni": [
+            "Solfiti"
+          ]
         },
         {
           "id": "vino-elfo-negroamaro-rosso-750",
@@ -422,7 +481,10 @@
           "descrizione": "750 ml · ca. 13%–13,5% vol. — Rubino armonico con sentori di frutti rossi maturi e spezie dolci; adatto a sughi di terra e carni alla griglia.",
           "prezzo": 17.0,
           "disponibile": true,
-          "subsezione": "Rossi"
+          "subsezione": "Rossi",
+          "allergeni": [
+            "Solfiti"
+          ]
         },
         {
           "id": "vino-poggio-maru-nero-di-troia-2024",
@@ -430,7 +492,10 @@
           "descrizione": "2024 · 13% vol. — Intenso e avvolgente con prugna, pepe nero e tabacco; perfetto con primi di carne, agnello e formaggi stagionati.",
           "prezzo": 17.0,
           "disponibile": true,
-          "subsezione": "Rossi"
+          "subsezione": "Rossi",
+          "allergeni": [
+            "Solfiti"
+          ]
         },
         {
           "id": "vino-elfo-primitivo-rosso-750",
@@ -438,7 +503,10 @@
           "descrizione": "750 ml · ca. 14% vol. — Caldo e morbido con confettura di frutti rossi e spezie; compagno ideale per arrosti, grigliate e stagionati.",
           "prezzo": 17.0,
           "disponibile": true,
-          "subsezione": "Rossi"
+          "subsezione": "Rossi",
+          "allergeni": [
+            "Solfiti"
+          ]
         },
         {
           "id": "vino-poggio-maru-susumaniello-rosso-2024",
@@ -446,7 +514,10 @@
           "descrizione": "2024 · 13,5% vol. — Profondo e morbido con amarena, bosco e leggere spezie; valorizza brasati, carni rosse e piatti della tradizione.",
           "prezzo": 17.0,
           "disponibile": true,
-          "subsezione": "Rossi"
+          "subsezione": "Rossi",
+          "allergeni": [
+            "Solfiti"
+          ]
         },
         {
           "id": "vino-elfo-susumaniello-rosso-750-2",
@@ -454,7 +525,10 @@
           "descrizione": "750 ml · ca. 13,5%–14% vol. — Ricco e bilanciato con note di piccoli frutti neri e sottobosco; ottimo con secondi strutturati.",
           "prezzo": 17.0,
           "disponibile": true,
-          "subsezione": "Rossi"
+          "subsezione": "Rossi",
+          "allergeni": [
+            "Solfiti"
+          ]
         }
       ]
     }
