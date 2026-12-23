@@ -2,6 +2,7 @@
   "id": "ristorante",
   "titolo": "Ristorante",
   "attiva": true,
+  "ignoraExtraLegacy": true,
   "avviso": "",
   "sezioni": [
     {
@@ -264,6 +265,115 @@
           "prezzo": 3.0,
           "disponibile": true,
           "subsezione": "Whiskey, Grappa e Amari"
+        }
+      ]
+    },
+    {
+      "nome": "Vini",
+      "piatti": [
+        {
+          "id": "vino-elfo-frizzante-bianco-750",
+          "nome": "Elfo Frizzante Salento IGP Bianco",
+          "descrizione": "750 ml · ca. 11,5% vol. — Fresco, floreale e di pronta beva; ideale per aperitivi, fritture e antipasti leggeri.",
+          "prezzo": 17.0,
+          "disponibile": true,
+          "subsezione": "Bianchi e Bollicine"
+        },
+        {
+          "id": "vino-poggio-maru-vermentino-2025",
+          "nome": "Poggio Marù Vermentino IGP Puglia",
+          "descrizione": "2025 · ca. 12,5% vol. — Secco, sapido e minerale con note di agrumi e fiori bianchi; perfetto con crudi, pesce e primi di mare.",
+          "prezzo": 17.0,
+          "disponibile": true,
+          "subsezione": "Bianchi e Bollicine"
+        },
+        {
+          "id": "vino-elfo-chardonnay-bianco-750",
+          "nome": "Elfo Chardonnay Salento IGP Bianco",
+          "descrizione": "750 ml · ca. 12,5% vol. — Morbido e armonico con sentori di mela gialla, pera e agrumi; accompagna antipasti, mare e carni bianche.",
+          "prezzo": 17.0,
+          "disponibile": true,
+          "subsezione": "Bianchi e Bollicine"
+        },
+        {
+          "id": "vino-poggio-maru-primitivo-rosato-2025",
+          "nome": "Poggio Marù Primitivo Salento IGP Rosato",
+          "descrizione": "2025 · ca. 12,5% vol. — Fresco e fruttato con note di piccoli frutti rossi e frutto della passione; versatile a tutto pasto.",
+          "prezzo": 17.0,
+          "disponibile": true,
+          "subsezione": "Rosati"
+        },
+        {
+          "id": "vino-poggio-maru-susumaniello-rosato-2025",
+          "nome": "Poggio Marù Susumaniello IGP Puglia Rosato",
+          "descrizione": "2025 · ca. 12,5% vol. — Profumi di melograno e ciliegia con sorso sapido e vivace; ottimo su antipasti, pizza e cucina estiva.",
+          "prezzo": 17.0,
+          "disponibile": true,
+          "subsezione": "Rosati"
+        },
+        {
+          "id": "vino-elfo-negroamaro-rosato-750",
+          "nome": "Elfo Negroamaro Salento IGP Rosato",
+          "descrizione": "750 ml · ca. 12,5% vol. — Fragranze di ciliegia fresca e lampone, leggero ed equilibrato; indicato per aperitivi e piatti saporiti ma non invadenti.",
+          "prezzo": 17.0,
+          "disponibile": true,
+          "subsezione": "Rosati"
+        },
+        {
+          "id": "vino-elfo-susumaniello-rosato-750",
+          "nome": "Elfo Susumaniello Salento IGP Rosato",
+          "descrizione": "750 ml · ca. 12,5% vol. — Fruttato e scattante con buona freschezza; ideale con primi leggeri, carni bianche e formaggi freschi.",
+          "prezzo": 17.0,
+          "disponibile": true,
+          "subsezione": "Rosati"
+        },
+        {
+          "id": "vino-poggio-maru-negroamaro-2025",
+          "nome": "Poggio Marù Negroamaro Salento IGP",
+          "descrizione": "2025 · 13,5% vol. — Strutturato e speziato con note di frutti rossi, caffè e liquirizia; si abbina a primi piatti, pizza e carni bianche.",
+          "prezzo": 17.0,
+          "disponibile": true,
+          "subsezione": "Rossi"
+        },
+        {
+          "id": "vino-elfo-negroamaro-rosso-750",
+          "nome": "Elfo Negroamaro Salento IGP Rosso",
+          "descrizione": "750 ml · ca. 13%–13,5% vol. — Rubino armonico con sentori di frutti rossi maturi e spezie dolci; adatto a sughi di terra e carni alla griglia.",
+          "prezzo": 17.0,
+          "disponibile": true,
+          "subsezione": "Rossi"
+        },
+        {
+          "id": "vino-poggio-maru-nero-di-troia-2024",
+          "nome": "Poggio Marù Nero di Troia Puglia IGP",
+          "descrizione": "2024 · 13% vol. — Intenso e avvolgente con prugna, pepe nero e tabacco; perfetto con primi di carne, agnello e formaggi stagionati.",
+          "prezzo": 17.0,
+          "disponibile": true,
+          "subsezione": "Rossi"
+        },
+        {
+          "id": "vino-elfo-primitivo-rosso-750",
+          "nome": "Elfo Primitivo Salento IGP Rosso",
+          "descrizione": "750 ml · ca. 14% vol. — Caldo e morbido con confettura di frutti rossi e spezie; compagno ideale per arrosti, grigliate e stagionati.",
+          "prezzo": 17.0,
+          "disponibile": true,
+          "subsezione": "Rossi"
+        },
+        {
+          "id": "vino-poggio-maru-susumaniello-rosso-2024",
+          "nome": "Poggio Marù Susumaniello IGP Puglia Rosso",
+          "descrizione": "2024 · 13,5% vol. — Profondo e morbido con amarena, bosco e leggere spezie; valorizza brasati, carni rosse e piatti della tradizione.",
+          "prezzo": 17.0,
+          "disponibile": true,
+          "subsezione": "Rossi"
+        },
+        {
+          "id": "vino-elfo-susumaniello-rosso-750",
+          "nome": "Elfo Susumaniello Salento IGP Rosso",
+          "descrizione": "750 ml · ca. 13,5%–14% vol. — Ricco e bilanciato con note di piccoli frutti neri e sottobosco; ottimo con secondi strutturati.",
+          "prezzo": 17.0,
+          "disponibile": true,
+          "subsezione": "Rossi"
         }
       ]
     }
