@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Masseria Francesca — Menù Digitale</title>
   <meta name="description" content="Menù degustazione, piatti alla carta e informazioni a Crispiano (TA).">
-  <link rel="icon" href="./logo-albero.png?v=61">
+  <link rel="icon" href="./logo-albero.png?v=62">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Masseria Francesca — Menù Digitale">
   <meta property="og:description" content="Menù degustazione, piatti alla carta e informazioni a Crispiano (TA).">
-  <meta property="og:image" content="https://masseriafrancesca.github.io/MasseriaFrancescaMenu/logo-albero.png?v=61">
+  <meta property="og:image" content="https://masseriafrancesca.github.io/MasseriaFrancescaMenu/logo-albero.png?v=62">
   <meta property="og:url" content="https://masseriafrancesca.github.io/MasseriaFrancescaMenu/">
   <style>
     :root {
@@ -879,7 +879,7 @@
   </div>
 
   <script>
-    const VERSION = "61";
+    const VERSION = "62";
     const LOGO_URL = `./logo-albero.png?v=${VERSION}`;
     const MENU_FISSI_FILE = "./data/menu-fissi.json";
     const INFO_FILE = "./data/info.json";
@@ -1220,7 +1220,7 @@
     function renderCourseContent(content, highlightAlt = false) {
       const raw = String(content || "").trim();
       if (!raw) return "";
-      const parts = raw.split(/\s*(?:\(\s*)?in\s+alternativa(?:\s+a)?\s*:?\s*(?:\)\s*)?|\s*(?:\(\s*)?oppure\s*:?\s*(?:\)\s*)?/i);
+      const parts = raw.split(/\s*(?:\(\s*)?(?:in\s+alternativa|alternative)(?:\s+a)?\s*:?\s*(?:\)\s*)?|\s*(?:\(\s*)?oppure\s*:?\s*(?:\)\s*)?/i);
       if (parts.length === 1) {
         return cleanAlternativeText(raw);
       }
@@ -1251,6 +1251,42 @@
       return id === "pis-1" || /lettino|ombrellone|postazione/.test(hay);
     }
 
+    const ALLERGEN_EN_MAP = [
+      { re: /\b(glutine|gluten)\b/i, en: "Gluten" },
+      { re: /\b(latte\s+e\s+derivati|latticini|lattosio|dairy|milk)\b/i, en: "Milk & dairy" },
+      { re: /\b(latte)\b/i, en: "Milk" },
+      { re: /\b(uova|uovo|eggs?)\b/i, en: "Eggs" },
+      { re: /\b(pesce|fish)\b/i, en: "Fish" },
+      { re: /\b(crostacei|crustaceans?)\b/i, en: "Crustaceans" },
+      { re: /\b(molluschi|molluscs?|mollusks?)\b/i, en: "Molluscs" },
+      { re: /\b(sedano|celery)\b/i, en: "Celery" },
+      { re: /\b(solfiti|sulphites?|sulfites?)\b/i, en: "Sulfites" },
+      { re: /\b(frutta\s+a\s+guscio|frutta\s+secca|tree\s+nuts?|nuts?)\b/i, en: "Tree nuts" },
+      { re: /\b(arachidi|peanuts?)\b/i, en: "Peanuts" },
+      { re: /\b(soia|soy|soya)\b/i, en: "Soy" },
+      { re: /\b(senape|mustard)\b/i, en: "Mustard" },
+      { re: /\b(sesamo|sesame)\b/i, en: "Sesame" },
+      { re: /\b(lupini|lupin)\b/i, en: "Lupin" },
+      { re: /nessun\s+allergene\s+noto|no\s+known\s+allergens/i, en: "No known allergens" }
+    ];
+
+    function translateAllergenLabel(label) {
+      const raw = String(label || "").trim();
+      if (!raw || lang !== "en") return raw;
+      const dict = translationsEn?.allergens;
+      if (dict && typeof dict === "object") {
+        if (dict[raw]) return dict[raw];
+        const lowerRaw = raw.toLowerCase();
+        for (const [k, v] of Object.entries(dict)) {
+          if (String(k).toLowerCase() === lowerRaw && v) return v;
+        }
+      }
+      for (const entry of ALLERGEN_EN_MAP) {
+        if (entry.re.test(raw)) return entry.en;
+      }
+      return raw;
+    }
+
     function inferAllergens(item, sectionName) {
       const tr = t();
       const hay = `${sectionName || ""} ${item?.subsezione || ""} ${item?.nome || ""}`.toLowerCase();
@@ -1279,12 +1315,28 @@
 
     function formatAllergens(item, sectionName) {
       if (isNonFoodItem(item) && !item?.allergeni) return "";
+      if (lang === "en") {
+        const trItem = translationsEn?.items?.[item?.id];
+        const enOverride = item?.allergeni_en ?? trItem?.allergeni;
+        if (Array.isArray(enOverride)) {
+          const cleanEn = enOverride.map(x => String(x || "").trim()).filter(Boolean);
+          if (cleanEn.length) return cleanEn.join(", ");
+        } else if (typeof enOverride === "string" && enOverride.trim()) {
+          return enOverride.trim();
+        }
+      }
       const val = item?.allergeni;
       if (Array.isArray(val)) {
         const clean = val.map(x => String(x || "").trim()).filter(Boolean);
-        if (clean.length) return clean.join(", ");
+        if (clean.length) {
+          return (lang === "en" ? clean.map(translateAllergenLabel) : clean).join(", ");
+        }
       } else if (typeof val === "string" && val.trim()) {
-        return val.trim();
+        const trimmed = val.trim();
+        if (lang === "en") {
+          return trimmed.split(/\s*,\s*/).map(translateAllergenLabel).join(", ");
+        }
+        return trimmed;
       }
       return inferAllergens(item, sectionName);
     }
