@@ -1,22 +1,26 @@
 {
-  "id": "piscina",
-  "titolo": "Piscina",
+  "id": "pizzeria",
+  "titolo": "Pizzeria",
   "attiva": false,
-  "ignoraExtraLegacy": true,
-  "avviso": "Area piscina attualmente non attiva.",
+  "avviso": "Il forno pizza è attivo solo nelle serate programmate.",
   "sezioni": [
     {
-      "nome": "Postazioni & Bar",
+      "nome": "Pizze Classiche",
       "piatti": [
         {
-          "id": "pis-1",
-          "nome": "Lettino + Ombrellone (Giornaliero)",
-          "descrizione": "",
-          "prezzo": 15.0,
+          "id": "piz-1",
+          "nome": "Margherita della Masseria",
+          "descrizione": "Pomodoro, fior di latte, basilico, olio EVO.",
+          "prezzo": 8.0,
           "disponibile": true,
-          "foto": ""
+          "foto": "",
+          "allergeni": [
+            "Glutine",
+            "Latte"
+          ]
         }
       ]
     }
-  ]
+  ],
+  "ignoraExtraLegacy": true
 }
