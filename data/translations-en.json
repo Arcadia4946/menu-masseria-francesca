@@ -5,6 +5,7 @@
     "piscina": "Pool Bar"
   },
   "sections": {
+    "Menù Fissi": "Tasting Menus",
     "Antipasti": "Starters",
     "Primi Piatti": "First courses",
     "Secondi Piatti": "Main courses",
@@ -22,6 +23,14 @@
   },
   "notices": {},
   "items": {
+    "menu-di-mare": {
+      "nome": "Seafood Tasting Menu",
+      "descrizione": "Antipasto: tasting of traditional Taranto seafood starters with grilled octopus over mashed potatoes and cuttlefish tagliatelle with ice-chilled fennel julienne. Primo: paccheri alla pescatora and fresh cherry tomatoes — No mussels. Secondo: fried squid and prawns with fresh seasonal salad (In alternativa: sea bream fillet in zucchini crust). Dolce: selection of artisanal house desserts. Bevande incluse: water, house white wine (1 bottle per 3 guests), soft drinks, and coffee."
+    },
+    "menu-di-terra": {
+      "nome": "Land Tasting Menu",
+      "descrizione": "Antipasto: mixed platter with local cured meats, cow's milk ricotta, Murgia burratina, Apulian focaccia, and potato-cream parcel. Primo: ricotta-filled ravioli with rustic farmhouse tomato sauce and fresh basil (In alternativa: baked farmhouse lasagna). Secondo: Nonna's meatballs in tomato sauce (In alternativa: meatballs with onion). Dolce: selection of artisanal house desserts. Bevande incluse: water, house wine (1 bottle per 3 guests), soft drinks, and coffee."
+    },
     "ant-1": {
       "nome": "Traditional Taranto Seafood Starters Tasting",
       "descrizione": "Grilled octopus over mashed potatoes and cuttlefish tagliatelle with ice-chilled fennel julienne."
@@ -91,7 +100,7 @@
       "descrizione": "Golden and crispy"
     },
     "polpette-della-nonna-al-sugo": {
-      "nome": "Nonnas meatballs in tomato sauce",
+      "nome": "Nonna's meatballs in tomato sauce",
       "descrizione": "Traditional house recipe in tomato sauce"
     },
     "polpette-con-cipolla": {
