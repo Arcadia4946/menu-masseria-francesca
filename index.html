@@ -194,6 +194,50 @@
       border-color: var(--forest);
       box-shadow: 0 4px 10px rgba(39, 56, 46, .16);
     }
+    .diet-filter-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #fff;
+      border: 1px solid var(--line, #e2dacb);
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin: 10px 0 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,.04);
+    }
+    .diet-filter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .diet-chip {
+      border: 1px solid var(--forest, #27382e);
+      background: transparent;
+      color: var(--forest, #27382e);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color .15s ease, color .15s ease;
+    }
+    .diet-chip.active {
+      background: var(--forest, #27382e);
+      color: #fff;
+    }
+    .diet-filter-note {
+      font-size: 12px;
+      color: #6b7280;
+    }
+    .diet-empty-notice {
+      padding: 18px;
+      text-align: center;
+      color: #4b5563;
+      font-size: 14px;
+    }
     .fixed-spotlight {
       display: flex;
       justify-content: space-between;
@@ -922,9 +966,36 @@
     let fixedMenusData = null;
     let zones = {};
     let activeZone = "ristorante";
+    let glutenFreeOnly = false;
+
+    function setGlutenFreeFilter(enabled) {
+      glutenFreeOnly = Boolean(enabled);
+      if (typeof trackMenuEvent === "function") {
+        trackMenuEvent("filter_allergen", { filter: glutenFreeOnly ? "gluten_free" : "all" });
+      }
+      render();
+    }
+
+    function getAllergenHay(item, sectionName) {
+      const val = item?.allergeni;
+      if (Array.isArray(val) && val.length) {
+        return val.map(x => String(x || "").trim()).join(" ").toLowerCase();
+      }
+      if (typeof val === "string" && val.trim()) {
+        return val.trim().toLowerCase();
+      }
+      return String(formatAllergens(item, sectionName) || "").toLowerCase();
+    }
+
+    function matchesGlutenFilter(item, sectionName) {
+      if (!glutenFreeOnly) return true;
+      const hay = getAllergenHay(item, sectionName);
+      if (/glutine/.test(hay) && !/senza\s+glutine|no\s+glutine/.test(hay)) return false;
+      return true;
+    }
+
     let activeSectionIndex = 0;
     let pagerAnimId = 0;
-    let scrollAnimId = 0;
     let view = "info";
     let cart = (() => {
       try {
@@ -1315,67 +1386,23 @@
       const navEl = document.querySelector("nav");
       const pagerEl = document.querySelector(".section-pager");
       const cardEl = document.querySelector(".page-card");
-      const headerEl = document.querySelector("header");
-      const headerH = headerEl ? headerEl.getBoundingClientRect().height : 0;
       const navH = navEl ? navEl.getBoundingClientRect().height : 56;
       const pagerH = pagerEl ? pagerEl.getBoundingClientRect().height : 58;
+      const headerEl = document.querySelector("header");
+      const headerH = headerEl ? headerEl.getBoundingClientRect().height : 0;
       const offset = headerH + navH + pagerH + 14;
 
-      if (scrollAnimId) {
-        cancelAnimationFrame(scrollAnimId);
-        scrollAnimId = 0;
-      }
-
-      const targetY = cardEl
-        ? Math.max(0, window.scrollY + cardEl.getBoundingClientRect().top - offset)
-        : 0;
-
-      const startY = window.scrollY;
-      const delta = targetY - startY;
-      if (Math.abs(delta) < 2) {
-        window.scrollTo(0, targetY);
+      if (!cardEl) {
+        window.scrollTo({ top: 0, behavior: "auto" });
         return;
       }
 
-      const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (prefersReduced) {
-        window.scrollTo(0, targetY);
-        return;
-      }
-
-      const duration = Math.min(950, Math.max(520, Math.abs(delta) * 0.45));
-      const startTime = performance.now();
-      const easeInOutCubic = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-
-      const cleanupListeners = () => {
-        window.removeEventListener("wheel", cancelOnUserScroll);
-        window.removeEventListener("touchstart", cancelOnUserScroll);
-      };
-
-      function cancelOnUserScroll() {
-        if (scrollAnimId) {
-          cancelAnimationFrame(scrollAnimId);
-          scrollAnimId = 0;
-        }
-        cleanupListeners();
-      }
-
-      window.addEventListener("wheel", cancelOnUserScroll, { passive: true });
-      window.addEventListener("touchstart", cancelOnUserScroll, { passive: true });
-
-      const step = now => {
-        const progress = Math.min(1, (now - startTime) / duration);
-        window.scrollTo(0, startY + delta * easeInOutCubic(progress));
-        if (progress < 1) {
-          scrollAnimId = requestAnimationFrame(step);
-        } else {
-          scrollAnimId = 0;
-          cleanupListeners();
-          updateActiveSubsecHeader();
-        }
-      };
-
-      scrollAnimId = requestAnimationFrame(step);
+      const targetY = Math.max(0, window.scrollY + cardEl.getBoundingClientRect().top - offset);
+      const htmlEl = document.documentElement;
+      const prevBehavior = htmlEl.style.scrollBehavior;
+      htmlEl.style.scrollBehavior = "auto";
+      window.scrollTo({ top: targetY, behavior: "auto" });
+      htmlEl.style.scrollBehavior = prevBehavior;
     }
 
     function openSectionPage(index) {
@@ -1548,7 +1575,8 @@
       const fixedIdx = sections.findIndex(s => isTastingMenuSection(s.nome));
       const isFixedMenuPage = isTastingMenuSection(sec.nome);
       const sectionTitle = formatTastingSectionTitle(sec.nome);
-      const dishes = sec.piatti || [];
+      const rawDishes = sec.piatti || [];
+      const dishes = rawDishes.filter(p => matchesGlutenFilter(p, sec.nome));
 
       const pagerHtml = `
         <div class="section-pager" role="navigation" aria-label="Pagine del menù">
@@ -1645,12 +1673,19 @@
         <p class="menu-summary">Servizio: 2,00 €</p>
         ${pagerHtml}
         ${spotlightHtml}
+        <div class="diet-filter-box" role="region" aria-label="Filtro senza glutine">
+          <div class="diet-filter-chips">
+            <button type="button" class="diet-chip ${!glutenFreeOnly ? "active" : ""}" onclick="setGlutenFreeFilter(false)">Tutti</button>
+            <button type="button" class="diet-chip ${glutenFreeOnly ? "active" : ""}" onclick="setGlutenFreeFilter(true)">Senza glutine</button>
+          </div>
+          <div class="diet-filter-note">${dishes.length}/${rawDishes.length} voci · Verificare sempre con il personale</div>
+        </div>
         ${currentZone.avviso ? `<div class="notice">${currentZone.avviso}</div>` : ""}
         <section class="card page-card">
           <div class="page-header">
             <h3 class="sec-title">${sectionTitle}</h3>
           </div>
-          ${dishesHtml}
+          ${dishesHtml || `<div class="diet-empty-notice">Nessuna voce senza glutine in questa sezione.</div>`}
         </section>`;
     }
 
