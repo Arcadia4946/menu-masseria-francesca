@@ -1,0 +1,17 @@
+{
+  "zones": {
+    "ristorante": "Restaurant",
+    "pizzeria": "Pizzeria",
+    "piscina": "Pool Bar"
+  },
+  "sections": {
+    "Antipasti": "Starters",
+    "Primi piatti": "First courses",
+    "Secondi piatti": "Main courses",
+    "Dolci": "Desserts",
+    "Bevande": "Drinks"
+  },
+  "subsections": {},
+  "notices": {},
+  "items": {}
+}
