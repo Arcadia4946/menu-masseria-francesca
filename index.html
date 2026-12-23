@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Masseria Francesca — Menù Digitale</title>
   <meta name="description" content="Menù degustazione, piatti alla carta e informazioni a Crispiano (TA).">
-  <link rel="icon" href="./logo-albero.png?v=59">
+  <link rel="icon" href="./logo-albero.png?v=60">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Masseria Francesca — Menù Digitale">
   <meta property="og:description" content="Menù degustazione, piatti alla carta e informazioni a Crispiano (TA).">
-  <meta property="og:image" content="https://masseriafrancesca.github.io/MasseriaFrancescaMenu/logo-albero.png?v=59">
+  <meta property="og:image" content="https://masseriafrancesca.github.io/MasseriaFrancescaMenu/logo-albero.png?v=60">
   <meta property="og:url" content="https://masseriafrancesca.github.io/MasseriaFrancescaMenu/">
   <style>
     :root {
@@ -888,7 +888,7 @@
   </div>
 
   <script>
-    const VERSION = "59";
+    const VERSION = "60";
     const LOGO_URL = `./logo-albero.png?v=${VERSION}`;
     const MENU_FISSI_FILE = "./data/menu-fissi.json";
     const INFO_FILE = "./data/info.json";
@@ -916,158 +916,6 @@
       { key: "ristorante", file: "./data/ristorante.json" },
       { key: "pizzeria",   file: "./data/pizzeria.json" },
       { key: "piscina",    file: "./data/piscina.json" }
-    ];
-
-    const EXTRA_DRINKS = [
-      { id: "birra-peroni-66", nome: "Birra Peroni 66 cl", descrizione: "Birra chiara in bottiglia", prezzo: 4.50, disponibile: true },
-      { id: "peroni-nastro-azzurro-33", nome: "Peroni Nastro Azzurro 33 cl", descrizione: "Birra premium lager in bottiglia", prezzo: 3.00, disponibile: true },
-      { id: "bibite-lattina-vetro-33", nome: "Bibite in lattina/vetro 0,33 cl", descrizione: "Bibite analcoliche assortite", prezzo: 3.00, disponibile: true },
-      { id: "vino-della-casa-500", nome: "Vino della casa 500 ml", descrizione: "Vino della casa in caraffa", prezzo: 8.00, disponibile: true },
-      { id: "caffe-espresso", nome: "Caffè espresso", descrizione: "Caffè espresso della casa", prezzo: 1.50, disponibile: true }
-    ];
-
-    const EXTRA_SPIRITS = [
-      { id: "grappa-std", nome: "Grappa", descrizione: "Grappa bianca o barricata", prezzo: 5.00, disponibile: true, subsezione: "Whiskey, Grappa e Amari" },
-      { id: "whiskey-std", nome: "Whiskey", descrizione: "Servito liscio o con ghiaccio", prezzo: 5.00, disponibile: true, subsezione: "Whiskey, Grappa e Amari" },
-      { id: "amari-std", nome: "Amari", descrizione: "Selezione di amari della casa", prezzo: 3.00, disponibile: true, subsezione: "Whiskey, Grappa e Amari" }
-    ];
-
-    const EXTRA_WINES = [
-      {
-        id: "vino-elfo-frizzante-bianco-750",
-        nome: "Elfo Frizzante Salento IGP Bianco",
-        descrizione: "750 ml · ca. 11,5% vol. — Fresco, floreale e di pronta beva; ideale per aperitivi, fritture e antipasti leggeri.",
-        prezzo: 17.00,
-        disponibile: true,
-        subsezione: "Bianchi e Bollicine"
-      },
-      {
-        id: "vino-poggio-maru-vermentino-2025",
-        nome: "Poggio Marù Vermentino IGP Puglia",
-        descrizione: "2025 · ca. 12,5% vol. — Secco, sapido e minerale con note di agrumi e fiori bianchi; perfetto con crudi, pesce e primi di mare.",
-        prezzo: 17.00,
-        disponibile: true,
-        subsezione: "Bianchi e Bollicine"
-      },
-      {
-        id: "vino-elfo-chardonnay-bianco-750",
-        nome: "Elfo Chardonnay Salento IGP Bianco",
-        descrizione: "750 ml · ca. 12,5% vol. — Morbido e armonico con sentori di mela gialla, pera e agrumi; accompagna antipasti, mare e carni bianche.",
-        prezzo: 17.00,
-        disponibile: true,
-        subsezione: "Bianchi e Bollicine"
-      },
-      {
-        id: "vino-poggio-maru-primitivo-rosato-2025",
-        nome: "Poggio Marù Primitivo Salento IGP Rosato",
-        descrizione: "2025 · ca. 12,5% vol. — Fresco e fruttato con note di piccoli frutti rossi e frutto della passione; versatile a tutto pasto.",
-        prezzo: 17.00,
-        disponibile: true,
-        subsezione: "Rosati"
-      },
-      {
-        id: "vino-poggio-maru-susumaniello-rosato-2025",
-        nome: "Poggio Marù Susumaniello IGP Puglia Rosato",
-        descrizione: "2025 · ca. 12,5% vol. — Profumi di melograno e ciliegia con sorso sapido e vivace; ottimo su antipasti, pizza e cucina estiva.",
-        prezzo: 17.00,
-        disponibile: true,
-        subsezione: "Rosati"
-      },
-      {
-        id: "vino-elfo-negroamaro-rosato-750",
-        nome: "Elfo Negroamaro Salento IGP Rosato",
-        descrizione: "750 ml · ca. 12,5% vol. — Fragranze di ciliegia fresca e lampone, leggero ed equilibrato; indicato per aperitivi e piatti saporiti ma non invadenti.",
-        prezzo: 17.00,
-        disponibile: true,
-        subsezione: "Rosati"
-      },
-      {
-        id: "vino-elfo-susumaniello-rosato-750",
-        nome: "Elfo Susumaniello Salento IGP Rosato",
-        descrizione: "750 ml · ca. 12,5% vol. — Fruttato e scattante con buona freschezza; ideale con primi leggeri, carni bianche e formaggi freschi.",
-        prezzo: 17.00,
-        disponibile: true,
-        subsezione: "Rosati"
-      },
-      {
-        id: "vino-poggio-maru-negroamaro-2025",
-        nome: "Poggio Marù Negroamaro Salento IGP",
-        descrizione: "2025 · 13,5% vol. — Strutturato e speziato con note di frutti rossi, caffè e liquirizia; si abbina a primi piatti, pizza e carni bianche.",
-        prezzo: 17.00,
-        disponibile: true,
-        subsezione: "Rossi"
-      },
-      {
-        id: "vino-elfo-negroamaro-rosso-750",
-        nome: "Elfo Negroamaro Salento IGP Rosso",
-        descrizione: "750 ml · ca. 13%–13,5% vol. — Rubino armonico con sentori di frutti rossi maturi e spezie dolci; adatto a sughi di terra e carni alla griglia.",
-        prezzo: 17.00,
-        disponibile: true,
-        subsezione: "Rossi"
-      },
-      {
-        id: "vino-poggio-maru-nero-di-troia-2024",
-        nome: "Poggio Marù Nero di Troia Puglia IGP",
-        descrizione: "2024 · 13% vol. — Intenso e avvolgente con prugna, pepe nero e tabacco; perfetto con primi di carne, agnello e formaggi stagionati.",
-        prezzo: 17.00,
-        disponibile: true,
-        subsezione: "Rossi"
-      },
-      {
-        id: "vino-elfo-primitivo-rosso-750",
-        nome: "Elfo Primitivo Salento IGP Rosso",
-        descrizione: "750 ml · ca. 14% vol. — Caldo e morbido con confettura di frutti rossi e spezie; compagno ideale per arrosti, grigliate e stagionati.",
-        prezzo: 17.00,
-        disponibile: true,
-        subsezione: "Rossi"
-      },
-      {
-        id: "vino-poggio-maru-susumaniello-rosso-2024",
-        nome: "Poggio Marù Susumaniello IGP Puglia Rosso",
-        descrizione: "2024 · 13,5% vol. — Profondo e morbido con amarena, bosco e leggere spezie; valorizza brasati, carni rosse e piatti della tradizione.",
-        prezzo: 17.00,
-        disponibile: true,
-        subsezione: "Rossi"
-      },
-      {
-        id: "vino-elfo-susumaniello-rosso-750",
-        nome: "Elfo Susumaniello Salento IGP Rosso",
-        descrizione: "750 ml · ca. 13,5%–14% vol. — Ricco e bilanciato con note di piccoli frutti neri e sottobosco; ottimo con secondi strutturati.",
-        prezzo: 17.00,
-        disponibile: true,
-        subsezione: "Rossi"
-      }
-    ];
-
-    const EXTRA_PRIMI = [
-      { id: "orecchiette-cime-di-rapa", nome: "Orecchiette alle cime di rapa", descrizione: "Pasta fresca pugliese con cime di rapa", prezzo: 10.00, disponibile: true },
-      { id: "cavatelli-funghi-salsiccia", nome: "Cavatelli funghi e salsiccia", descrizione: "Pasta fresca pugliese con funghi e salsiccia", prezzo: 10.00, disponibile: true },
-      { id: "risotto-alla-pescatora", nome: "Risotto alla pescatora (minimo 2 porzioni)", descrizione: "Preparato al momento con frutti di mare selezionati", prezzo: 18.00, disponibile: true },
-      {
-        id: "lasagna-al-forno-masseria",
-        nome: "Lasagna al forno della masseria",
-        descrizione: "Sfoglia all'uovo con ragù tradizionale, latticini locali e sugo di pomodoro",
-        prezzo: 12.00,
-        disponibile: true
-      }
-    ];
-
-    const EXTRA_SECONDI = [
-      { id: "cotoletta-pollo-patatine-fritte", nome: "Cotoletta di pollo e patatine fritte", descrizione: "", prezzo: 8.00, disponibile: true },
-      { id: "filetto-orata-crosta-zucchine", nome: "Filetto di orata in crosta di zucchine", descrizione: "Filetto di orata gratinato con zucchine croccanti", prezzo: 15.00, disponibile: true },
-      { id: "tartare-gambero-rosa", nome: "Tartare di gambero rosa", descrizione: "Gambero rosa fresco condito a crudo", prezzo: 12.00, disponibile: true }
-    ];
-
-    const EXTRA_CONTORNI = [
-      { id: "insalata-mista-di-stagione", nome: "Insalata mista di stagione", descrizione: "Insalata fresca di stagione", prezzo: 4.00, disponibile: true },
-      { id: "patatine-fritte-std", nome: "Patatine fritte", descrizione: "Dorate e croccanti", prezzo: 5.00, disponibile: true },
-      { id: "polpette-della-nonna-al-sugo", nome: "Polpette della nonna al sugo", descrizione: "Ricetta tradizionale della casa in salsa di pomodoro", prezzo: 10.00, disponibile: true },
-      { id: "polpette-con-cipolla", nome: "Polpette con cipolla", descrizione: "Cotte lentamente con cipolla dolce stufata", prezzo: 10.00, disponibile: true }
-    ];
-
-    const EXTRA_DESSERT = [
-      { id: "dolce-della-casa", nome: "Dolce della casa", descrizione: "Preparazione artigianale della masseria", prezzo: 5.00, disponibile: true },
-      { id: "frutta-std", nome: "Frutta", descrizione: "Selezione di frutta fresca di stagione", prezzo: 6.00, disponibile: true }
     ];
 
     let infoData = { ...DEFAULT_INFO };
@@ -1109,15 +957,6 @@
     function isTastingMenuSection(name) {
       const slug = slugify(name);
       return slug === "sec-menu-fissi" || slug === "sec-menu-degustazione";
-    }
-
-    function isDrinksSection(name) {
-      return slugify(name).includes("bevande");
-    }
-
-    function isWineItem(item) {
-      const hay = `${item?.nome || ""} ${item?.descrizione || ""}`.toLowerCase();
-      return /\bvino\b|\bcalice\b|\bprosecco\b|\bbollicine\b|\bprimitivo\b|\bnegroamaro\b|\bchardonnay\b/.test(hay);
     }
 
     function formatTastingSectionTitle(name) {
@@ -1263,163 +1102,6 @@
       });
     }
 
-    function mergeUniqueByName(existing, additions) {
-      const seen = new Set(existing.map(p => String(p.nome || "").trim().toLowerCase()));
-      const merged = [...existing];
-      for (const item of additions) {
-        const key = String(item.nome || "").trim().toLowerCase();
-        if (!seen.has(key)) {
-          seen.add(key);
-          merged.push(item);
-        }
-      }
-      return merged;
-    }
-
-    function moveDrinksUnderStillWater(items) {
-      const isCanOrBottleDrink = p => /bibite\s+in\s+lattina/i.test(String(p.nome || ""));
-      const drinksToMove = items.filter(isCanOrBottleDrink);
-      if (!drinksToMove.length) return items;
-
-      const remaining = items.filter(p => !isCanOrBottleDrink(p));
-      const waterIdx = remaining.findIndex(p => /acqua\s+naturale/i.test(String(p.nome || "")));
-
-      if (waterIdx === -1) {
-        return [...drinksToMove, ...remaining];
-      }
-      return [
-        ...remaining.slice(0, waterIdx + 1),
-        ...drinksToMove,
-        ...remaining.slice(waterIdx + 1)
-      ];
-    }
-
-    function applyMenuCustomizations(sections) {
-      return sections.map(sec => {
-        const slug = slugify(sec.nome);
-        let items = Array.isArray(sec.piatti) ? [...sec.piatti] : [];
-
-        if (slug.includes("antipast")) {
-          items = items.filter(p => !/impepata\s+di\s+cozze\s+tarantine/i.test(String(p.nome || "")));
-        } else if (slug.includes("bevande")) {
-          items = items.map(p => {
-            const isWineGlass = /calice\s+di\s+vino/i.test(`${p.nome || ""} ${p.descrizione || ""}`);
-            if (!isWineGlass) return p;
-            return {
-              ...p,
-              nome: String(p.nome || "").replace(/\s*\blocale\b/gi, "").replace(/\s{2,}/g, " ").trim(),
-              descrizione: String(p.descrizione || "").replace(/\s*\blocale\b/gi, "").replace(/\s{2,}/g, " ").trim()
-            };
-          });
-
-          items = mergeUniqueByName(items, EXTRA_DRINKS);
-          items = moveDrinksUnderStillWater(items);
-
-          const nonSpirits = items.filter(p => !/\b(whiskey|whisky|grappa|amari)\b/i.test(p.nome || ""));
-          const existingSpirits = items.filter(p => /\b(whiskey|whisky|grappa|amari)\b/i.test(p.nome || ""));
-          const orderRank = name => {
-            const n = String(name || "").toLowerCase();
-            if (n.includes("grappa")) return 0;
-            if (n.includes("whiskey") || n.includes("whisky")) return 1;
-            if (n.includes("amari") || n.includes("amaro")) return 2;
-            return 3;
-          };
-          const spiritsMap = new Map();
-          for (const s of [...EXTRA_SPIRITS, ...existingSpirits]) {
-            const k = orderRank(s.nome);
-            if (!spiritsMap.has(k)) spiritsMap.set(k, { ...s, subsezione: "Whiskey, Grappa e Amari" });
-          }
-          const orderedSpirits = Array.from(spiritsMap.entries())
-            .sort((a, b) => a[0] - b[0])
-            .map(([, v]) => v);
-          items = [...nonSpirits, ...orderedSpirits];
-        } else if (slug.includes("primi")) {
-          items = items.map(p => {
-            const name = String(p.nome || "");
-            if (/orecchiette\s+alle\s+cime\s+di\s+rapa/i.test(name)) {
-              return { ...p, prezzo: 10.00 };
-            }
-            if (/paccher[ie]\s+alla\s+pescatora/i.test(name)) {
-              const parenMatch = name.match(/\(([^)]*senza\s+cozze[^)]*)\)/i);
-              const cleanName = name.replace(/\s*\([^)]*senza\s+cozze[^)]*\)\s*/gi, " ").replace(/\s{2,}/g, " ").trim();
-              const note = parenMatch ? toSentenceCaseDish(parenMatch[1]) : "Senza cozze";
-              const desc = String(p.descrizione || "").trim();
-              const nextDesc = /senza\s+cozze/i.test(desc)
-                ? desc
-                : (desc ? `${desc} — ${note}` : note);
-              return { ...p, nome: cleanName, descrizione: nextDesc };
-            }
-            if (/lasagn[ae]\s+al\s+forno\s+della\s+masseria/i.test(name)) {
-              return {
-                ...p,
-                descrizione: "Sfoglia all'uovo con ragù tradizionale, latticini locali e sugo di pomodoro"
-              };
-            }
-            return p;
-          });
-          items = mergeUniqueByName(items, EXTRA_PRIMI);
-        } else if (slug.includes("secondi")) {
-          items = items
-            .filter(p => {
-              const n = String(p.nome || "").trim().toLowerCase();
-              return n !== "cotoletta e patatine fritte";
-            })
-            .map(p => {
-              const n = String(p.nome || "").trim().toLowerCase();
-              if (n.includes("cotoletta di pollo")) {
-                return { ...p, descrizione: "" };
-              }
-              return p;
-            });
-          items = mergeUniqueByName(items, EXTRA_SECONDI);
-        } else if (slug.includes("contorni")) {
-          items = items
-            .filter(p => {
-              const name = String(p.nome || "").trim().toLowerCase();
-              return name !== "insalata";
-            })
-            .map(p => {
-              const name = String(p.nome || "").trim().toLowerCase();
-              if (name.includes("insalata mista")) {
-                return { ...p, nome: "Insalata mista di stagione", prezzo: 4.00 };
-              }
-              return p;
-            });
-          items = mergeUniqueByName(items, EXTRA_CONTORNI);
-        } else if (slug.includes("dessert") || slug.includes("dolci")) {
-          items = items.map(p => {
-            if (/dolce\s+della\s+casa/i.test(p.nome || "")) {
-              return { ...p, prezzo: 5.00 };
-            }
-            return p;
-          });
-          items = mergeUniqueByName(items, EXTRA_DESSERT);
-        }
-
-        return { ...sec, piatti: items };
-      });
-    }
-
-    function splitWineSection(sections) {
-      const out = [];
-
-      for (const sec of sections) {
-        if (slugify(sec.nome) === "sec-vini") {
-          continue;
-        }
-        if (!isDrinksSection(sec.nome)) {
-          out.push(sec);
-          continue;
-        }
-        const items = Array.isArray(sec.piatti) ? sec.piatti : [];
-        const remaining = items.filter(p => !isWineItem(p));
-        out.push({ ...sec, piatti: remaining });
-      }
-
-      out.push({ nome: "Vini", piatti: EXTRA_WINES });
-      return out;
-    }
-
     function saveCart() {
       try {
         localStorage.setItem("mf_cart_v1", JSON.stringify(cart));
@@ -1464,8 +1146,7 @@
             ...(fixedMenusData?.attiva && Array.isArray(fixedMenusData.sezioni) ? fixedMenusData.sezioni : []),
             ...filtered
           ];
-      if (z.ignoraExtraLegacy) return base;
-      return splitWineSection(applyMenuCustomizations(base));
+      return base;
     }
 
     async function fetchJsonWithTimeout(url, timeoutMs = 6000) {
