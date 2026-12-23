@@ -2,7 +2,6 @@
   "id": "ristorante",
   "titolo": "Ristorante",
   "attiva": true,
-  "ignoraExtraLegacy": true,
   "avviso": "",
   "sezioni": [
     {
@@ -368,7 +367,7 @@
           "subsezione": "Rossi"
         },
         {
-          "id": "vino-elfo-susumaniello-rosso-750",
+          "id": "vino-elfo-susumaniello-rosso-750-2",
           "nome": "Elfo Susumaniello Salento IGP Rosso",
           "descrizione": "750 ml · ca. 13,5%–14% vol. — Ricco e bilanciato con note di piccoli frutti neri e sottobosco; ottimo con secondi strutturati.",
           "prezzo": 17.0,
@@ -377,5 +376,6 @@
         }
       ]
     }
-  ]
+  ],
+  "ignoraExtraLegacy": true
 }
