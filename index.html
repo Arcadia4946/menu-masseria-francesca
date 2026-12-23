@@ -966,12 +966,21 @@
     let fixedMenusData = null;
     let zones = {};
     let activeZone = "ristorante";
-    let glutenFreeOnly = false;
+    const activeDietFilters = new Set(); // "gluten_free", "lactose_free"
 
-    function setGlutenFreeFilter(enabled) {
-      glutenFreeOnly = Boolean(enabled);
+    function toggleDietFilter(key) {
+      if (activeDietFilters.has(key)) activeDietFilters.delete(key);
+      else activeDietFilters.add(key);
       if (typeof trackMenuEvent === "function") {
-        trackMenuEvent("filter_allergen", { filter: glutenFreeOnly ? "gluten_free" : "all" });
+        trackMenuEvent("filter_allergen", { filters: Array.from(activeDietFilters).join(",") || "all" });
+      }
+      render();
+    }
+
+    function clearDietFilters() {
+      activeDietFilters.clear();
+      if (typeof trackMenuEvent === "function") {
+        trackMenuEvent("filter_allergen", { filters: "all" });
       }
       render();
     }
@@ -987,10 +996,15 @@
       return String(formatAllergens(item, sectionName) || "").toLowerCase();
     }
 
-    function matchesGlutenFilter(item, sectionName) {
-      if (!glutenFreeOnly) return true;
+    function matchesDietFilters(item, sectionName) {
+      if (!activeDietFilters.size) return true;
       const hay = getAllergenHay(item, sectionName);
-      if (/glutine/.test(hay) && !/senza\s+glutine|no\s+glutine/.test(hay)) return false;
+      if (activeDietFilters.has("gluten_free")) {
+        if (/glutine/.test(hay) && !/senza\s+glutine|no\s+glutine/.test(hay)) return false;
+      }
+      if (activeDietFilters.has("lactose_free")) {
+        if (/(lattosio|latte|latticini)/.test(hay) && !/senza\s+lattosio|senza\s+latte/.test(hay)) return false;
+      }
       return true;
     }
 
@@ -1576,7 +1590,7 @@
       const isFixedMenuPage = isTastingMenuSection(sec.nome);
       const sectionTitle = formatTastingSectionTitle(sec.nome);
       const rawDishes = sec.piatti || [];
-      const dishes = rawDishes.filter(p => matchesGlutenFilter(p, sec.nome));
+      const dishes = rawDishes.filter(p => matchesDietFilters(p, sec.nome));
 
       const pagerHtml = `
         <div class="section-pager" role="navigation" aria-label="Pagine del menù">
@@ -1673,10 +1687,11 @@
         <p class="menu-summary">Servizio: 2,00 €</p>
         ${pagerHtml}
         ${spotlightHtml}
-        <div class="diet-filter-box" role="region" aria-label="Filtro senza glutine">
+        <div class="diet-filter-box" role="region" aria-label="Filtro intolleranze">
           <div class="diet-filter-chips">
-            <button type="button" class="diet-chip ${!glutenFreeOnly ? "active" : ""}" onclick="setGlutenFreeFilter(false)">Tutti</button>
-            <button type="button" class="diet-chip ${glutenFreeOnly ? "active" : ""}" onclick="setGlutenFreeFilter(true)">Senza glutine</button>
+            <button type="button" class="diet-chip ${activeDietFilters.size === 0 ? "active" : ""}" onclick="clearDietFilters()">Tutti</button>
+            <button type="button" class="diet-chip ${activeDietFilters.has("gluten_free") ? "active" : ""}" onclick="toggleDietFilter('gluten_free')">Senza glutine</button>
+            <button type="button" class="diet-chip ${activeDietFilters.has("lactose_free") ? "active" : ""}" onclick="toggleDietFilter('lactose_free')">Senza lattosio/latte</button>
           </div>
           <div class="diet-filter-note">${dishes.length}/${rawDishes.length} voci · Verificare sempre con il personale</div>
         </div>
@@ -1685,7 +1700,7 @@
           <div class="page-header">
             <h3 class="sec-title">${sectionTitle}</h3>
           </div>
-          ${dishesHtml || `<div class="diet-empty-notice">Nessuna voce senza glutine in questa sezione.</div>`}
+          ${dishesHtml || `<div class="diet-empty-notice">Nessuna voce compatibile con il filtro selezionato in questa sezione.</div>`}
         </section>`;
     }
 
