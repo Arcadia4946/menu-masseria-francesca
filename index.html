@@ -9,8 +9,8 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Masseria Francesca — Menù Digitale">
   <meta property="og:description" content="Menù degustazione, piatti alla carta e informazioni a Crispiano (TA).">
-  <meta property="og:image" content="https://arcadia4946.github.io/menu-masseria-francesca/logo-albero.png?v=58">
-  <meta property="og:url" content="https://arcadia4946.github.io/menu-masseria-francesca/">
+  <meta property="og:image" content="https://masseriafrancesca.github.io/MasseriaFrancescaMenu/logo-albero.png?v=58">
+  <meta property="og:url" content="https://masseriafrancesca.github.io/MasseriaFrancescaMenu/">
   <style>
     :root {
       --header-h: 112px;
@@ -1564,7 +1564,7 @@
       try {
         if (typeof window.gtag === "function") {
           window.gtag("event", name, {
-            menu_url: "https://arcadia4946.github.io/menu-masseria-francesca/",
+            menu_url: window.location.origin + window.location.pathname,
             ...params
           });
         }
