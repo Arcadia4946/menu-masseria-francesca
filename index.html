@@ -32,8 +32,6 @@
     html {
       scroll-behavior: smooth;
       scroll-padding-top: calc(var(--header-h) + var(--nav-h) + var(--pager-h) + 12px);
-    }
-    html {
       overflow-x: clip;
     }
     body {
@@ -56,6 +54,34 @@
       padding: 18px 18px 16px;
       text-align: center;
       border-bottom: 3px solid var(--gold);
+    }
+    .lang-toggle {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      display: inline-flex;
+      align-items: center;
+      background: rgba(15, 24, 19, 0.65);
+      border: 1px solid rgba(230, 207, 158, 0.55);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: #e6cf9e;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      padding: 4px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color .15s ease, color .15s ease;
+    }
+    .lang-btn.active {
+      background: var(--gold);
+      color: #fff;
     }
     .crest {
       display: inline-block;
@@ -415,32 +441,24 @@
       background: var(--gold);
       opacity: .65;
     }
-    .course-flow {
-      display: flex;
-      flex-direction: column;
-    }
+    .course-flow { display: flex; flex-direction: column; }
     .course-row {
       padding: 15px 4px;
       border-bottom: 1px dashed var(--line);
       font-weight: 400;
       color: var(--ink);
     }
-    .course-row:last-child {
-      border-bottom: 0;
-    }
+    .course-row:last-child { border-bottom: 0; }
     .course-label {
       font-family: Georgia, "Times New Roman", serif;
       font-size: 18px;
       font-weight: 600;
-      letter-spacing: normal;
-      text-transform: none;
       color: var(--forest);
       margin-bottom: 6px;
     }
     .course-text {
       font-family: inherit;
       font-size: 15.5px;
-      font-weight: 400;
       line-height: 1.65;
       color: var(--ink);
       max-width: 62ch;
@@ -469,9 +487,6 @@
       font-family: Georgia, "Times New Roman", serif;
       font-style: italic;
       font-size: 13px;
-      font-weight: 400;
-      letter-spacing: normal;
-      text-transform: none;
       white-space: nowrap;
     }
     .fixed-menu-footer {
@@ -496,27 +511,16 @@
       color: var(--muted);
       font-size: 12.5px;
       line-height: 1.4;
-      background: transparent;
-      border: 0;
-      padding: 0;
       display: block;
     }
-    .allergens strong {
-      font-weight: 600;
-      color: var(--gold);
-    }
+    .allergens strong { font-weight: 600; color: var(--gold); }
     .price {
       font-weight: 700;
       font-size: 17.5px;
       color: var(--forest);
       white-space: nowrap;
     }
-    .controls {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-shrink: 0;
-    }
+    .controls { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
     .item:not(.fixed-menu-card) .controls {
       flex-direction: column;
       align-items: flex-end;
@@ -566,11 +570,6 @@
       align-items: center;
       justify-content: center;
       width: min(216px, 100%);
-      height: auto;
-      border: 0;
-      background: transparent;
-      padding: 0;
-      overflow: visible;
       margin-bottom: 6px;
     }
     .logo-wrap img {
@@ -578,7 +577,6 @@
       height: auto;
       max-height: 216px;
       object-fit: contain;
-      filter: none;
     }
     .logo-fallback {
       font-family: Georgia, "Times New Roman", serif;
@@ -593,7 +591,6 @@
       font-style: italic;
       font-size: 17px;
       color: var(--gold);
-      letter-spacing: .03em;
     }
     .info-story {
       max-width: 660px;
@@ -630,10 +627,7 @@
       gap: 8px 18px;
       font-size: 14px;
     }
-    .hours-pill strong {
-      color: var(--forest);
-      font-weight: 700;
-    }
+    .hours-pill strong { color: var(--forest); font-weight: 700; }
     .phone-card {
       display: flex;
       flex-direction: column;
@@ -647,12 +641,6 @@
       margin-bottom: 14px;
       border: 1px solid var(--gold);
     }
-    .phone-meta {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-    }
     .phone-label {
       font-size: 11px;
       text-transform: uppercase;
@@ -665,16 +653,9 @@
       font-weight: 700;
       color: #fff;
       text-decoration: none;
-      line-height: 1.2;
     }
-    .phone-actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-    .phone-call-btn,
-    .phone-wa-btn {
+    .phone-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+    .phone-call-btn, .phone-wa-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -685,14 +666,8 @@
       padding: 10px 18px;
       border-radius: 12px;
     }
-    .phone-call-btn {
-      background: var(--gold);
-      color: #fff;
-    }
-    .phone-wa-btn {
-      background: #25d366;
-      color: #102016;
-    }
+    .phone-call-btn { background: var(--gold); color: #fff; }
+    .phone-wa-btn { background: #25d366; color: #102016; }
     .location-card {
       display: grid;
       gap: 12px;
@@ -726,21 +701,14 @@
       font-size: 16px;
       font-weight: 600;
       color: var(--forest);
-      line-height: 1.35;
     }
-    .social-links {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
-    }
+    .social-links { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
     .social-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       min-height: 44px;
       flex: 1 1 170px;
-      text-align: center;
       text-decoration: none;
       font-weight: 700;
       font-size: 14px;
@@ -750,48 +718,33 @@
       background: var(--paper);
       color: var(--forest);
     }
-    .review-cta-wrap {
-      margin-bottom: 14px;
-    }
+    .review-cta-wrap { margin-bottom: 14px; }
     .social-btn.primary {
       display: flex;
       width: 100%;
       background: var(--forest);
       color: #fff;
       border-color: var(--forest);
-      box-shadow: 0 8px 20px rgba(39, 56, 46, .18);
     }
     .map-frame {
-      position: relative;
       width: 100%;
       height: 260px;
       border: 1px solid var(--gold-soft);
       border-radius: 14px;
       overflow: hidden;
       background: var(--paper);
-      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .75), 0 6px 16px rgba(29, 36, 32, .06);
     }
-    .map-frame iframe {
-      width: 100%;
-      height: 100%;
-      border: 0;
-      display: block;
-    }
+    .map-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
     .map-caption {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
-      padding: 2px 4px 0;
       font-size: 12.5px;
       color: var(--muted);
     }
-    .map-caption a {
-      color: var(--forest);
-      font-weight: 700;
-      text-decoration: none;
-    }
+    .map-caption a { color: var(--forest); font-weight: 700; text-decoration: none; }
     .map-link {
       display: inline-flex;
       align-items: center;
@@ -807,11 +760,7 @@
       text-decoration: none;
       white-space: nowrap;
     }
-    .waiter-box h2, .info-box h2 {
-      margin: 0 0 10px;
-      font-family: Georgia, "Times New Roman", serif;
-      color: var(--forest);
-    }
+    .waiter-box h2, .info-box h2 { margin: 0 0 10px; font-family: Georgia, "Times New Roman", serif; color: var(--forest); }
     .waiter-row {
       display: flex;
       justify-content: space-between;
@@ -820,10 +769,7 @@
       border-bottom: 1px dashed var(--line);
       font-size: 18px;
     }
-    .empty-order {
-      text-align: center;
-      padding: 12px 4px 4px;
-    }
+    .empty-order { text-align: center; padding: 12px 4px 4px; }
     body.view-info .total-bar { display: none; }
     body.view-info { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
     .total-bar {
@@ -867,9 +813,8 @@
     }
     .muted { color: var(--muted); font-size: 14px; }
     @media (max-width: 600px) {
-      .section-pager {
-        padding: 10px 14px;
-      }
+      .lang-toggle { top: 10px; right: 10px; }
+      .section-pager { padding: 10px 14px; }
       nav { justify-content: center; gap: 6px; padding: 8px 10px; }
       nav button { padding: 8px 12px; font-size: 13px; }
       .location-head { grid-template-columns: 1fr; justify-items: center; text-align: center; }
@@ -900,14 +845,16 @@
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-QH5JYQ7RY8"></script>
   <script>
     gtag('js', new Date());
-    gtag('config', 'G-QH5JYQ7RY8', {
-      send_page_view: true
-    });
+    gtag('config', 'G-QH5JYQ7RY8', { send_page_view: true });
   </script>
 </head>
 <body>
   <header>
-    <div class="crest">Crispiano • Puglia</div>
+    <div class="lang-toggle" role="group" aria-label="Language / Lingua">
+      <button type="button" id="lang-it" class="lang-btn active" onclick="setLang('it')">IT</button>
+      <button type="button" id="lang-en" class="lang-btn" onclick="setLang('en')">EN</button>
+    </div>
+    <div class="crest" id="crest-label">Crispiano • Puglia</div>
     <h1>MASSERIA FRANCESCA</h1>
   </header>
 
@@ -924,10 +871,10 @@
   <div class="total-bar">
     <div class="total-bar-inner">
       <div>
-        <div class="muted" style="color:#e6cf9e;font-size:12px;">Totale stimato</div>
+        <div id="bar-total-label" class="muted" style="color:#e6cf9e;font-size:12px;">Totale stimato</div>
         <strong id="bar-total" style="font-size:18px;">0,00 €</strong>
       </div>
-      <button class="btn-gold" onclick="setView('ordine')">Vedi riepilogo</button>
+      <button id="bar-summary-btn" class="btn-gold" onclick="setView('ordine')">Vedi riepilogo</button>
     </div>
   </div>
 
@@ -936,10 +883,102 @@
     const LOGO_URL = `./logo-albero.png?v=${VERSION}`;
     const MENU_FISSI_FILE = "./data/menu-fissi.json";
     const INFO_FILE = "./data/info.json";
+    const TRANSLATIONS_FILE = "./data/translations-en.json";
+
+    const UI_TEXT = {
+      it: {
+        title: "Masseria Francesca — Menù Digitale",
+        description: "Menù degustazione, piatti alla carta e informazioni a Crispiano (TA).",
+        crest: "Crispiano • Puglia",
+        tabInfo: "Info",
+        tabMenu: "Menù",
+        tabOrder: "Ordine",
+        barTotal: "Totale stimato",
+        barSummary: "Vedi riepilogo",
+        loading: "Caricamento in corso…",
+        serviceFee: "Servizio: 2,00 €",
+        allFilter: "Tutti",
+        glutenFree: "Senza glutine",
+        lactoseFree: "Senza lattosio/latte",
+        filterNote: (shown, total) => `${shown}/${total} voci · Verificare sempre con il personale`,
+        emptyFilter: "Nessuna voce compatibile con il filtro selezionato in questa sezione.",
+        noActiveZone: "Nessuna sezione attiva al momento.",
+        noSections: "Nessuna sezione disponibile al momento.",
+        spotlightTitle: "Menù Degustazione di mare e terra",
+        spotlightSub: "Percorsi completi con bevande incluse",
+        spotlightBtn: "Scopri i menù",
+        tastingSection: "Menù Degustazione",
+        seaMenu: "Menù di mare",
+        landMenu: "Menù di terra",
+        altChip: "In alternativa",
+        soldOut: "Esaurito",
+        allergensLabel: "Allergeni:",
+        verifyStaff: "Da verificare con il personale",
+        traces: "(possibili tracce in cucina)",
+        drinkNoAllergens: "Nessun allergene noto (salvo solfiti se indicato)",
+        summaryTitle: "Riepilogo",
+        emptyOrder: "Nessun piatto selezionato al momento.",
+        goMenu: "Vai al menù",
+        clearOrder: "Svuota ordine",
+        hoursTitle: "Orari",
+        bookingLabel: "Prenotazioni & Informazioni",
+        callNow: "Chiama ora",
+        reviewBtn: "Lascia una recensione",
+        whereBadge: "Dove siamo",
+        directionsBtn: "Indicazioni Maps",
+        openMaps: "Apri in Google Maps →",
+        tagline: "Il gusto autentico della Puglia",
+        desc: "Nel cuore della campagna pugliese, Masseria Francesca è un luogo dove ritrovare il piacere della buona cucina e dell'ospitalità di una volta. Tra sapori della tradizione, ingredienti del territorio e attenzione per ogni dettaglio, vi accogliamo in un ambiente dove sentirsi a casa."
+      },
+      en: {
+        title: "Masseria Francesca — Digital Menu",
+        description: "Tasting menus, à la carte dishes, and visitor info in Crispiano (TA).",
+        crest: "Crispiano • Apulia",
+        tabInfo: "Info",
+        tabMenu: "Menu",
+        tabOrder: "Order",
+        barTotal: "Estimated total",
+        barSummary: "View summary",
+        loading: "Loading…",
+        serviceFee: "Cover charge: €2.00",
+        allFilter: "All",
+        glutenFree: "Gluten-free",
+        lactoseFree: "Lactose/dairy-free",
+        filterNote: (shown, total) => `${shown}/${total} items · Always confirm with staff`,
+        emptyFilter: "No items match the selected filter in this section.",
+        noActiveZone: "No active section at the moment.",
+        noSections: "No sections available at the moment.",
+        spotlightTitle: "Seafood & Land Tasting Menus",
+        spotlightSub: "Complete courses with beverages included",
+        spotlightBtn: "Explore menus",
+        tastingSection: "Tasting Menus",
+        seaMenu: "Seafood menu",
+        landMenu: "Land menu",
+        altChip: "Alternative",
+        soldOut: "Sold out",
+        allergensLabel: "Allergens:",
+        verifyStaff: "Please confirm with staff",
+        traces: "(possible cross-contact in kitchen)",
+        drinkNoAllergens: "No known allergens (except sulfites if stated)",
+        summaryTitle: "Order summary",
+        emptyOrder: "No dishes selected yet.",
+        goMenu: "Go to menu",
+        clearOrder: "Clear order",
+        hoursTitle: "Opening hours",
+        bookingLabel: "Bookings & Information",
+        callNow: "Call now",
+        reviewBtn: "Leave a review",
+        whereBadge: "Find us",
+        directionsBtn: "Maps directions",
+        openMaps: "Open in Google Maps →",
+        tagline: "The authentic taste of Apulia",
+        desc: "In the heart of the Apulian countryside, Masseria Francesca is a place to rediscover good cooking and warm hospitality. With traditional flavors, local ingredients, and care for every detail, we welcome you to feel right at home."
+      }
+    };
 
     const DEFAULT_INFO = {
-      tagline: "Il gusto autentico della Puglia",
-      descrizione: "Nel cuore della campagna pugliese, Masseria Francesca è un luogo dove ritrovare il piacere della buona cucina e dell'ospitalità di una volta. Tra sapori della tradizione, ingredienti del territorio e attenzione per ogni dettaglio, vi accogliamo in un ambiente dove sentirsi a casa.",
+      tagline: UI_TEXT.it.tagline,
+      descrizione: UI_TEXT.it.desc,
       telefonoDisplay: "+39 329 384 8270",
       telefonoHref: "tel:+393293848270",
       whatsappUrl: "https://wa.me/393293848270?text=Ciao%20Masseria%20Francesca%2C%20vorrei%20informazioni%20per%20prenotare.",
@@ -957,22 +996,135 @@
     };
 
     const SOURCES = [
-      { key: "ristorante", file: "./data/ristorante.json" },
-      { key: "pizzeria",   file: "./data/pizzeria.json" },
-      { key: "piscina",    file: "./data/piscina.json" }
+      { key: "ristorante", file: "./data/ristorante.json", en: "Restaurant" },
+      { key: "pizzeria",   file: "./data/pizzeria.json",   en: "Pizzeria" },
+      { key: "piscina",    file: "./data/piscina.json",    en: "Pool Bar" }
     ];
 
+    let lang = (() => {
+      try {
+        const saved = localStorage.getItem("mf_lang_v1");
+        return saved === "en" ? "en" : "it";
+      } catch {
+        return "it";
+      }
+    })();
+
     let infoData = { ...DEFAULT_INFO };
+    let translationsEn = null;
     let fixedMenusData = null;
     let zones = {};
     let activeZone = "ristorante";
-    const activeDietFilters = new Set(); // "gluten_free", "lactose_free"
+    const activeDietFilters = new Set();
+
+    function t() { return UI_TEXT[lang] || UI_TEXT.it; }
+
+    function setLang(nextLang) {
+      lang = nextLang === "en" ? "en" : "it";
+      try { localStorage.setItem("mf_lang_v1", lang); } catch {}
+      document.documentElement.lang = lang;
+      if (typeof trackMenuEvent === "function") {
+        trackMenuEvent("switch_language", { lang });
+      }
+      applyStaticLang();
+      updateTotals();
+      render();
+      syncStickyHeights();
+    }
+
+    function applyStaticLang() {
+      const tr = t();
+      document.title = tr.title;
+      document.getElementById("lang-it")?.classList.toggle("active", lang === "it");
+      document.getElementById("lang-en")?.classList.toggle("active", lang === "en");
+      document.getElementById("crest-label").textContent = tr.crest;
+      document.getElementById("tab-info").firstChild.textContent = tr.tabInfo;
+      document.getElementById("tab-menu").firstChild.textContent = tr.tabMenu;
+      const ordBtn = document.getElementById("tab-ordine");
+      const countEl = document.getElementById("cart-count");
+      const currentCount = countEl ? countEl.textContent : "0";
+      ordBtn.innerHTML = `${tr.tabOrder} (<span id="cart-count">${currentCount}</span>)`;
+      document.getElementById("bar-total-label").textContent = tr.barTotal;
+      document.getElementById("bar-summary-btn").textContent = tr.barSummary;
+    }
+
+    function getZoneTitle(zoneKey) {
+      const z = zones[zoneKey];
+      if (!z) return zoneKey;
+      if (lang === "en") {
+        if (z.titolo_en) return z.titolo_en;
+        if (translationsEn?.zones?.[zoneKey]) return translationsEn.zones[zoneKey];
+        const src = SOURCES.find(s => s.key === zoneKey);
+        if (src) return src.en;
+      }
+      return z.titolo;
+    }
+
+    function getSectionTitle(sec) {
+      if (isTastingMenuSection(sec.nome)) return t().tastingSection;
+      if (lang === "en") {
+        if (sec.nome_en) return sec.nome_en;
+        if (translationsEn?.sections?.[sec.nome]) return translationsEn.sections[sec.nome];
+      }
+      return sec.nome;
+    }
+
+    function getDishName(p) {
+      if (lang === "en") {
+        if (p.nome_en) return p.nome_en;
+        const trItem = translationsEn?.items?.[p.id];
+        if (trItem?.nome) return trItem.nome;
+      }
+      return p.nome;
+    }
+
+    function getDishDesc(p) {
+      if (lang === "en") {
+        if (p.descrizione_en) return p.descrizione_en;
+        const trItem = translationsEn?.items?.[p.id];
+        if (trItem?.descrizione) return trItem.descrizione;
+      }
+      return p.descrizione;
+    }
+
+    function getSubsecName(p) {
+      if (lang === "en") {
+        if (p.subsezione_en) return p.subsezione_en;
+        if (p.subsezione && translationsEn?.subsections?.[p.subsezione]) {
+          return translationsEn.subsections[p.subsezione];
+        }
+      }
+      return p.subsezione;
+    }
+
+    function getZoneNotice(zoneKey, currentZone) {
+      if (lang === "en") {
+        if (currentZone?.avviso_en) return currentZone.avviso_en;
+        if (translationsEn?.notices?.[zoneKey]) return translationsEn.notices[zoneKey];
+      }
+      return currentZone?.avviso || "";
+    }
+
+    function getCartItemName(row) {
+      if (lang === "en") {
+        const zItems = zones?.[row.zoneKey]?.sezioni;
+        if (Array.isArray(zItems)) {
+          for (const sec of zItems) {
+            const found = (sec.piatti || []).find(p => p.id === row.id);
+            if (found) return getDishName(found);
+          }
+        }
+        const trItem = translationsEn?.items?.[row.id];
+        if (trItem?.nome) return trItem.nome;
+      }
+      return row.nome;
+    }
 
     function toggleDietFilter(key) {
       if (activeDietFilters.has(key)) activeDietFilters.delete(key);
       else activeDietFilters.add(key);
       if (typeof trackMenuEvent === "function") {
-        trackMenuEvent("filter_allergen", { filters: Array.from(activeDietFilters).join(",") || "all" });
+        trackMenuEvent("filter_allergen", { filters: Array.from(activeDietFilters).join(",") || "all", lang });
       }
       render();
     }
@@ -980,7 +1132,7 @@
     function clearDietFilters() {
       activeDietFilters.clear();
       if (typeof trackMenuEvent === "function") {
-        trackMenuEvent("filter_allergen", { filters: "all" });
+        trackMenuEvent("filter_allergen", { filters: "all", lang });
       }
       render();
     }
@@ -1000,10 +1152,10 @@
       if (!activeDietFilters.size) return true;
       const hay = getAllergenHay(item, sectionName);
       if (activeDietFilters.has("gluten_free")) {
-        if (/glutine/.test(hay) && !/senza\s+glutine|no\s+glutine/.test(hay)) return false;
+        if (/(glutine|gluten)/.test(hay) && !/senza\s+glutine|no\s+glutine|gluten[- ]free/.test(hay)) return false;
       }
       if (activeDietFilters.has("lactose_free")) {
-        if (/(lattosio|latte|latticini)/.test(hay) && !/senza\s+lattosio|senza\s+latte/.test(hay)) return false;
+        if (/(lattosio|latte|latticini|lactose|dairy)/.test(hay) && !/senza\s+lattosio|senza\s+latte|lactose[- ]free|dairy[- ]free/.test(hay)) return false;
       }
       return true;
     }
@@ -1045,35 +1197,16 @@
       return slug === "sec-menu-fissi" || slug === "sec-menu-degustazione";
     }
 
-    function formatTastingSectionTitle(name) {
-      return isTastingMenuSection(name) ? "Menù Degustazione" : name;
-    }
-
     function formatTastingCardTitle(name) {
       const clean = String(name || "").replace(/\s+/g, " ").trim();
       const lower = clean.toLowerCase();
-      if (lower.includes("mare")) return "Menù di mare";
-      if (lower.includes("terra")) return "Menù di terra";
-      return toSentenceCaseDish(clean.replace(/^men[uù]\s+(?:fisso|degustazione)\s+/i, "Menù "));
+      if (lower.includes("mare")) return t().seaMenu;
+      if (lower.includes("terra")) return t().landMenu;
+      return clean;
     }
 
     function formatEur(n) {
       return Number(n || 0).toFixed(2).replace(".", ",") + " €";
-    }
-
-    function toSentenceCaseDish(text) {
-      const clean = String(text || "").replace(/\s+/g, " ").trim();
-      if (!clean) return "";
-      return clean
-        .split(/(\s*[,;/]\s*)/)
-        .map(part => {
-          if (/^\s*[,;/]\s*$/.test(part)) return part;
-          const trimmed = part.trim();
-          if (!trimmed) return "";
-          const lower = trimmed.toLowerCase();
-          return lower.charAt(0).toUpperCase() + lower.slice(1);
-        })
-        .join("");
     }
 
     function cleanAlternativeText(text) {
@@ -1089,13 +1222,13 @@
       if (!raw) return "";
       const parts = raw.split(/\s*(?:\(\s*)?in\s+alternativa(?:\s+a)?\s*:?\s*(?:\)\s*)?|\s*(?:\(\s*)?oppure\s*:?\s*(?:\)\s*)?/i);
       if (parts.length === 1) {
-        return toSentenceCaseDish(cleanAlternativeText(raw));
+        return cleanAlternativeText(raw);
       }
       const chipClass = highlightAlt ? "alt-chip featured" : "alt-chip";
-      const chipLabel = "In alternativa";
+      const chipLabel = t().altChip;
       return parts
         .map((part, idx) => {
-          const formatted = toSentenceCaseDish(cleanAlternativeText(part));
+          const formatted = cleanAlternativeText(part);
           if (!formatted) return "";
           if (idx === 0) return `<div>${formatted}</div>`;
           return `
@@ -1107,8 +1240,8 @@
 
     function getFixedMenuAltLabels(menuName) {
       const name = String(menuName || "").toLowerCase();
-      if (name.includes("mare")) return new Set(["Secondi piatti"]);
-      if (name.includes("terra")) return new Set(["Primi piatti", "Secondi piatti"]);
+      if (name.includes("mare")) return new Set(["Secondi piatti", "Main courses"]);
+      if (name.includes("terra")) return new Set(["Primi piatti", "Secondi piatti", "First courses", "Main courses"]);
       return new Set();
     }
 
@@ -1119,40 +1252,29 @@
     }
 
     function inferAllergens(item, sectionName) {
+      const tr = t();
       const hay = `${sectionName || ""} ${item?.subsezione || ""} ${item?.nome || ""}`.toLowerCase();
       const found = [];
 
       const rules = [
-        { label: "Glutine", re: /\b(pasta|paccheri|pacchere|ravioli|lasagne|lasagna|spaghetti|rigatoni|penne|tagliatelle|orecchiette|gnocchi|pane|focaccia|pizza|impasto|impasti|frittura|fritto|impanat\w*|crosta|farro|orzo|biscott\w*|torta|crostata|panzerott\w*|calzone|birra)\b/ },
-        { label: "Latte", re: /\b(mozzarella|burrata|burratina|ricotta|stracciatella|formaggio|parmigiano|pecorino|grana|caciocavallo|provola|scamorza|panna|burro|besciamella|latticini|yogurt|gelato|mascarpone)\b/ },
-        { label: "Uova", re: /\b(uova|uovo|carbonara|frittata|maionese|zabaione|tiramisu|tiramisù|pan di spagna|sfoglia|cotoletta|polpette)\b/ },
-        { label: "Pesce", re: /\b(orata|branzino|spigola|tonno|salmone|alici|acciughe|sarde|baccala|baccalà|stoccafisso|sgombro|spada|triglia|pesce)\b/ },
-        { label: "Crostacei", re: /\b(gamberi|gamberetti|gambero|mazzancolle|scampi|astice|aragosta|granchio|crostacei)\b/ },
-        { label: "Molluschi", re: /\b(polpo|seppia|seppie|calamari|totani|cozze|vongole|lupini di mare|ostriche|lumache|molluschi|pescatora)\b/ },
-        { label: "Frutta a guscio", re: /\b(mandorle|noci|nocciole|pistacchi|pinoli|anacardi|noci pecan|frutta secca|frutta a guscio)\b/ },
-        { label: "Arachidi", re: /\b(arachidi|noccioline|burro d'arachidi)\b/ },
-        { label: "Soia", re: /\b(soia|salsa di soia|tofu|edamame)\b/ },
-        { label: "Sedano", re: /\b(sedano)\b/ },
-        { label: "Senape", re: /\b(senape|mostarda)\b/ },
-        { label: "Sesamo", re: /\b(sesamo|tahina)\b/ },
-        { label: "Solfiti", re: /\b(vino|vini|calice|prosecco|spumante|aceto|sfumat\w* al vino|solfiti)\b/ },
-        { label: "Lupini", re: /\b(lupini)\b/ }
+        { label: lang === "en" ? "Gluten" : "Glutine", re: /\b(pasta|paccheri|pacchere|ravioli|lasagne|lasagna|spaghetti|rigatoni|penne|tagliatelle|orecchiette|gnocchi|pane|focaccia|pizza|impasto|impasti|frittura|fritto|impanat\w*|crosta|farro|orzo|biscott\w*|torta|crostata|panzerott\w*|calzone|birra)\b/ },
+        { label: lang === "en" ? "Milk" : "Latte", re: /\b(mozzarella|burrata|burratina|ricotta|stracciatella|formaggio|parmigiano|pecorino|grana|caciocavallo|provola|scamorza|panna|burro|besciamella|latticini|yogurt|gelato|mascarpone)\b/ },
+        { label: lang === "en" ? "Eggs" : "Uova", re: /\b(uova|uovo|carbonara|frittata|maionese|zabaione|tiramisu|tiramisù|pan di spagna|sfoglia|cotoletta|polpette)\b/ },
+        { label: lang === "en" ? "Fish" : "Pesce", re: /\b(orata|branzino|spigola|tonno|salmone|alici|acciughe|sarde|baccala|baccalà|stoccafisso|sgombro|spada|triglia|pesce)\b/ },
+        { label: lang === "en" ? "Crustaceans" : "Crostacei", re: /\b(gamberi|gamberetti|gambero|mazzancolle|scampi|astice|aragosta|granchio|crostacei)\b/ },
+        { label: lang === "en" ? "Molluscs" : "Molluschi", re: /\b(polpo|seppia|seppie|calamari|totani|cozze|vongole|lupini di mare|ostriche|lumache|molluschi|pescatora)\b/ },
+        { label: lang === "en" ? "Tree nuts" : "Frutta a guscio", re: /\b(mandorle|noci|nocciole|pistacchi|pinoli|anacardi|noci pecan|frutta secca|frutta a guscio)\b/ },
+        { label: lang === "en" ? "Sulfites" : "Solfiti", re: /\b(vino|vini|calice|prosecco|spumante|aceto|sfumat\w* al vino|solfiti)\b/ }
       ];
 
       for (const r of rules) {
         if (r.re.test(hay)) found.push(r.label);
       }
-
-      if (found.length) {
-        return `${found.join(", ")} (possibili tracce in cucina)`;
-      }
+      if (found.length) return `${found.join(", ")} ${tr.traces}`;
 
       const isDrink = /\b(bevande|bibite|acqua|birra|caff[eè]|amaro|amari|liquore|whiskey|whisky|grappa|cocktail|drink|succhi|t[eè])\b/.test(hay);
-      if (isDrink) {
-        return "Nessun allergene noto (salvo solfiti se indicato)";
-      }
-
-      return "Da verificare con il personale";
+      if (isDrink) return tr.drinkNoAllergens;
+      return tr.verifyStaff;
     }
 
     function formatAllergens(item, sectionName) {
@@ -1171,11 +1293,11 @@
       const text = String(desc || "").trim();
       if (!text) return [];
       const labels = [
-        { re: /antipasto\s*:\s*/i, label: "Antipasti" },
-        { re: /primo(?:\s+piatto)?\s*:\s*/i, label: "Primi piatti" },
-        { re: /secondo(?:\s+piatto)?\s*:\s*/i, label: "Secondi piatti" },
-        { re: /dolce\s*:\s*/i, label: "Dolci" },
-        { re: /bevande(?:\s+incluse)?\s*:\s*/i, label: "Bevande incluse" }
+        { re: /antipasto\s*:\s*/i, label: lang === "en" ? "Starters" : "Antipasti" },
+        { re: /primo(?:\s+piatto)?\s*:\s*/i, label: lang === "en" ? "First courses" : "Primi piatti" },
+        { re: /secondo(?:\s+piatto)?\s*:\s*/i, label: lang === "en" ? "Main courses" : "Secondi piatti" },
+        { re: /dolce\s*:\s*/i, label: lang === "en" ? "Desserts" : "Dolci" },
+        { re: /bevande(?:\s+incluse)?\s*:\s*/i, label: lang === "en" ? "Drinks included" : "Bevande incluse" }
       ];
       const hits = [];
       for (const l of labels) {
@@ -1184,7 +1306,7 @@
           hits.push({ label: l.label, start: m.index, contentStart: m.index + m[0].length });
         }
       }
-      if (!hits.length) return [{ label: "Dettagli", content: text }];
+      if (!hits.length) return [{ label: lang === "en" ? "Details" : "Dettagli", content: text }];
       hits.sort((a, b) => a.start - b.start);
       return hits.map((h, i) => {
         const end = i + 1 < hits.length ? hits[i + 1].start : text.length;
@@ -1196,9 +1318,7 @@
     }
 
     function saveCart() {
-      try {
-        localStorage.setItem("mf_cart_v1", JSON.stringify(cart));
-      } catch {}
+      try { localStorage.setItem("mf_cart_v1", JSON.stringify(cart)); } catch {}
       updateTotals();
     }
 
@@ -1206,7 +1326,8 @@
       const rows = Object.values(cart || {});
       const totalQty = rows.reduce((acc, row) => acc + (Number(row.qty) || 0), 0);
       const totalEur = rows.reduce((acc, row) => acc + (Number(row.prezzo) || 0) * (Number(row.qty) || 0), 0);
-      document.getElementById("cart-count").textContent = totalQty;
+      const countEl = document.getElementById("cart-count");
+      if (countEl) countEl.textContent = totalQty;
       document.getElementById("bar-total").textContent = formatEur(totalEur);
     }
 
@@ -1233,23 +1354,19 @@
       const raw = Array.isArray(z.sezioni) ? z.sezioni : [];
       const filtered = raw.filter(s => slugify(s.nome) !== "sec-coperto");
       const hasMenuFissiInZone = filtered.some(s => isTastingMenuSection(s.nome));
-      const base = hasMenuFissiInZone
+      return hasMenuFissiInZone
         ? [...filtered]
         : [
             ...(fixedMenusData?.attiva && Array.isArray(fixedMenusData.sezioni) ? fixedMenusData.sezioni : []),
             ...filtered
           ];
-      return base;
     }
 
     async function fetchJsonWithTimeout(url, timeoutMs = 6000) {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), timeoutMs);
       try {
-        const res = await fetch(`${url}?v=${VERSION}`, {
-          cache: "no-store",
-          signal: controller.signal
-        });
+        const res = await fetch(`${url}?v=${VERSION}`, { cache: "no-store", signal: controller.signal });
         return res.ok ? await res.json() : null;
       } catch {
         return null;
@@ -1259,16 +1376,18 @@
     }
 
     async function init() {
+      document.documentElement.lang = lang;
+      applyStaticLang();
       try {
-        const [infoRes, fixedRes, ...zoneResults] = await Promise.all([
+        const [infoRes, fixedRes, trRes, ...zoneResults] = await Promise.all([
           fetchJsonWithTimeout(INFO_FILE),
           fetchJsonWithTimeout(MENU_FISSI_FILE),
+          fetchJsonWithTimeout(TRANSLATIONS_FILE),
           ...SOURCES.map(async s => {
             const data = await fetchJsonWithTimeout(s.file);
             return data ? { key: s.key, data } : null;
           })
         ]);
-
         if (infoRes && typeof infoRes === "object") {
           infoData = {
             ...DEFAULT_INFO,
@@ -1277,13 +1396,10 @@
           };
         }
         fixedMenusData = fixedRes;
-        zoneResults.forEach(r => {
-          if (r && r.data) zones[r.key] = r.data;
-        });
-
+        translationsEn = (trRes && typeof trRes === "object") ? trRes : null;
+        zoneResults.forEach(r => { if (r && r.data) zones[r.key] = r.data; });
         const firstActive = SOURCES.find(s => zones[s.key]?.attiva);
         if (firstActive) activeZone = firstActive.key;
-
         cleanInactiveCartItems();
       } catch (err) {
         console.error("Errore init:", err);
@@ -1299,37 +1415,22 @@
       const headerEl = document.querySelector("header");
       const navEl = document.querySelector("nav");
       const pagerEl = document.querySelector(".section-pager");
-      if (headerEl) {
-        document.documentElement.style.setProperty("--header-h", headerEl.getBoundingClientRect().height + "px");
-      }
-      if (navEl) {
-        document.documentElement.style.setProperty("--nav-h", navEl.getBoundingClientRect().height + "px");
-      }
-      if (pagerEl) {
-        document.documentElement.style.setProperty("--pager-h", pagerEl.getBoundingClientRect().height + "px");
-      }
+      if (headerEl) document.documentElement.style.setProperty("--header-h", headerEl.getBoundingClientRect().height + "px");
+      if (navEl) document.documentElement.style.setProperty("--nav-h", navEl.getBoundingClientRect().height + "px");
+      if (pagerEl) document.documentElement.style.setProperty("--pager-h", pagerEl.getBoundingClientRect().height + "px");
       updateActiveSubsecHeader();
     }
 
     function updateActiveSubsecHeader() {
       const headers = Array.from(document.querySelectorAll(".subsec-header"));
       if (!headers.length) return;
-      const headerH = document.querySelector("header")?.getBoundingClientRect().height || 0;
-      const navH = document.querySelector("nav")?.getBoundingClientRect().height || 0;
-      const pagerH = document.querySelector(".section-pager")?.getBoundingClientRect().height || 0;
-      const stickyTop = headerH + navH + pagerH;
-
+      const stickyTop =
+        (document.querySelector("header")?.getBoundingClientRect().height || 0) +
+        (document.querySelector("nav")?.getBoundingClientRect().height || 0) +
+        (document.querySelector(".section-pager")?.getBoundingClientRect().height || 0);
       let activeIdx = -1;
-      headers.forEach((h, i) => {
-        const rect = h.getBoundingClientRect();
-        if (rect.top <= stickyTop + 2) {
-          activeIdx = i;
-        }
-      });
-
-      headers.forEach((h, i) => {
-        h.classList.toggle("is-stuck", i === activeIdx);
-      });
+      headers.forEach((h, i) => { if (h.getBoundingClientRect().top <= stickyTop + 2) activeIdx = i; });
+      headers.forEach((h, i) => h.classList.toggle("is-stuck", i === activeIdx));
     }
 
     window.addEventListener("scroll", updateActiveSubsecHeader, { passive: true });
@@ -1340,6 +1441,7 @@
         if (typeof window.gtag === "function") {
           window.gtag("event", name, {
             menu_url: window.location.origin + window.location.pathname,
+            lang,
             ...params
           });
         }
@@ -1350,9 +1452,7 @@
       trackMenuEvent("view_tab", { tab: next });
       view = next;
       document.body.classList.toggle("view-info", next === "info");
-      ["info", "menu", "ordine"].forEach(v => {
-        document.getElementById("tab-" + v).classList.toggle("active", v === next);
-      });
+      ["info", "menu", "ordine"].forEach(v => document.getElementById("tab-" + v).classList.toggle("active", v === next));
       render();
       syncStickyHeights();
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1362,61 +1462,35 @@
       const pager = document.querySelector(".section-pager");
       const activeBtn = pager?.querySelector(".sec-page-btn.active");
       if (!pager || !activeBtn) return;
-
-      if (pagerAnimId) {
-        cancelAnimationFrame(pagerAnimId);
-        pagerAnimId = 0;
-      }
-
+      if (pagerAnimId) cancelAnimationFrame(pagerAnimId);
       const maxScroll = Math.max(0, pager.scrollWidth - pager.clientWidth);
-      const rawTarget = activeBtn.offsetLeft - (pager.clientWidth - activeBtn.offsetWidth) / 2;
-      const targetLeft = Math.max(0, Math.min(maxScroll, rawTarget));
+      const targetLeft = Math.max(0, Math.min(maxScroll, activeBtn.offsetLeft - (pager.clientWidth - activeBtn.offsetWidth) / 2));
       const startLeft = pager.scrollLeft;
       const delta = targetLeft - startLeft;
-
-      if (!smooth || Math.abs(delta) < 1) {
-        pager.scrollLeft = targetLeft;
-        return;
-      }
-
+      if (!smooth || Math.abs(delta) < 1) { pager.scrollLeft = targetLeft; return; }
       const duration = 260;
       const startTime = performance.now();
-      const easeOutCubic = t => 1 - Math.pow(1 - t, 3);
-
       const step = now => {
-        const progress = Math.min(1, (now - startTime) / duration);
-        pager.scrollLeft = startLeft + delta * easeOutCubic(progress);
-        if (progress < 1) {
-          pagerAnimId = requestAnimationFrame(step);
-        } else {
-          pagerAnimId = 0;
-        }
+        const p = Math.min(1, (now - startTime) / duration);
+        pager.scrollLeft = startLeft + delta * (1 - Math.pow(1 - p, 3));
+        if (p < 1) pagerAnimId = requestAnimationFrame(step);
       };
-
       pagerAnimId = requestAnimationFrame(step);
     }
 
     function scrollToSectionTop() {
-      const navEl = document.querySelector("nav");
-      const pagerEl = document.querySelector(".section-pager");
       const cardEl = document.querySelector(".page-card");
-      const navH = navEl ? navEl.getBoundingClientRect().height : 56;
-      const pagerH = pagerEl ? pagerEl.getBoundingClientRect().height : 58;
-      const headerEl = document.querySelector("header");
-      const headerH = headerEl ? headerEl.getBoundingClientRect().height : 0;
-      const offset = headerH + navH + pagerH + 14;
-
-      if (!cardEl) {
-        window.scrollTo({ top: 0, behavior: "auto" });
-        return;
-      }
-
+      if (!cardEl) return;
+      const offset =
+        (document.querySelector("header")?.getBoundingClientRect().height || 0) +
+        (document.querySelector("nav")?.getBoundingClientRect().height || 56) +
+        (document.querySelector(".section-pager")?.getBoundingClientRect().height || 58) + 14;
       const targetY = Math.max(0, window.scrollY + cardEl.getBoundingClientRect().top - offset);
       const htmlEl = document.documentElement;
-      const prevBehavior = htmlEl.style.scrollBehavior;
+      const prev = htmlEl.style.scrollBehavior;
       htmlEl.style.scrollBehavior = "auto";
       window.scrollTo({ top: targetY, behavior: "auto" });
-      htmlEl.style.scrollBehavior = prevBehavior;
+      htmlEl.style.scrollBehavior = prev;
     }
 
     function openSectionPage(index) {
@@ -1427,7 +1501,7 @@
       trackMenuEvent("view_menu_section", {
         zone: activeZone,
         section_index: safeIndex,
-        section_name: targetSec ? formatTastingSectionTitle(targetSec.nome) : ""
+        section_name: targetSec ? getSectionTitle(targetSec) : ""
       });
       activeSectionIndex = safeIndex;
       render();
@@ -1441,37 +1515,25 @@
     function changeQty(zoneKey, item, delta) {
       if (!zones[zoneKey]?.attiva || item.disponibile === false) return;
       const key = `${zoneKey}:${item.id}`;
-      const current = cart[key]?.qty || 0;
-      const nextQty = current + delta;
+      const nextQty = (cart[key]?.qty || 0) + delta;
       if (delta > 0) {
-        trackMenuEvent("add_to_order", {
-          zone: zoneKey,
-          item_id: item.id,
-          item_name: item.nome,
-          price: Number(item.prezzo) || 0
-        });
+        trackMenuEvent("add_to_order", { zone: zoneKey, item_id: item.id, item_name: item.nome, price: Number(item.prezzo) || 0 });
       }
-      if (nextQty <= 0) {
-        delete cart[key];
-      } else {
-        cart[key] = {
-          zoneKey,
-          zoneTitle: zones[zoneKey].titolo,
-          id: item.id,
-          nome: item.nome,
-          prezzo: Number(item.prezzo),
-          qty: nextQty
-        };
-      }
+      if (nextQty <= 0) delete cart[key];
+      else cart[key] = { zoneKey, zoneTitle: zones[zoneKey].titolo, id: item.id, nome: item.nome, prezzo: Number(item.prezzo), qty: nextQty };
       saveCart();
       render();
     }
 
     function render() {
       const app = document.getElementById("app");
+      const tr = t();
 
       if (view === "info") {
         const mapsQuery = encodeURIComponent(infoData.mapsQuery || DEFAULT_INFO.mapsQuery);
+        const tagline = (lang === "en" && infoData.tagline_en) ? infoData.tagline_en : (lang === "en" ? tr.tagline : infoData.tagline);
+        const desc = (lang === "en" && infoData.descrizione_en) ? infoData.descrizione_en : (lang === "en" ? tr.desc : infoData.descrizione);
+        const hoursTitle = (lang === "en" && infoData.orariTitolo_en) ? infoData.orariTitolo_en : (lang === "en" ? tr.hoursTitle : infoData.orariTitolo);
         const hoursPillsHtml = (infoData.orari || [])
           .map(r => `<span class="hours-pill"><strong>${r.giorni || ""}:</strong> ${r.fascia || ""}</span>`)
           .join("");
@@ -1480,63 +1542,47 @@
           <div class="card info-box">
             <div class="info-hero">
               <div class="logo-wrap">
-                <img
-                  src="${LOGO_URL}"
-                  alt="Logo albero Masseria Francesca"
-                  onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+                <img src="${LOGO_URL}" alt="Masseria Francesca" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
                 <span class="logo-fallback" style="display:none;">MF</span>
               </div>
-              <p class="info-tagline">${infoData.tagline}</p>
-              <div class="info-story">
-                <p>${infoData.descrizione}</p>
-              </div>
+              <p class="info-tagline">${tagline}</p>
+              <div class="info-story"><p>${desc}</p></div>
             </div>
-
             <div class="hours-card">
-              <div class="hours-title">${infoData.orariTitolo}</div>
+              <div class="hours-title">${hoursTitle}</div>
               <div class="hours-list">${hoursPillsHtml}</div>
             </div>
-
             <div class="phone-card">
               <div class="phone-meta">
-                <div class="phone-label">Prenotazioni &amp; Informazioni</div>
+                <div class="phone-label">${tr.bookingLabel}</div>
                 <a class="phone-number" href="${infoData.telefonoHref}" onclick="trackMenuEvent('outbound_click',{target:'phone'})">${infoData.telefonoDisplay}</a>
               </div>
               <div class="phone-actions">
-                <a class="phone-call-btn" href="${infoData.telefonoHref}" onclick="trackMenuEvent('outbound_click',{target:'phone'})">Chiama ora</a>
+                <a class="phone-call-btn" href="${infoData.telefonoHref}" onclick="trackMenuEvent('outbound_click',{target:'phone'})">${tr.callNow}</a>
                 <a class="phone-wa-btn" href="${infoData.whatsappUrl}" onclick="trackMenuEvent('outbound_click',{target:'whatsapp'})" target="_blank" rel="noopener">WhatsApp</a>
               </div>
             </div>
-
             <div class="social-links">
               <a class="social-btn" href="${infoData.instagramUrl}" onclick="trackMenuEvent('outbound_click',{target:'instagram'})" target="_blank" rel="noopener">Instagram</a>
               <a class="social-btn" href="${infoData.facebookUrl}" onclick="trackMenuEvent('outbound_click',{target:'facebook'})" target="_blank" rel="noopener">Facebook</a>
             </div>
             <div class="review-cta-wrap">
-              <a class="social-btn primary" href="${infoData.googleReviewsUrl}" onclick="trackMenuEvent('outbound_click',{target:'google_review'})" target="_blank" rel="noopener">Lascia una recensione</a>
+              <a class="social-btn primary" href="${infoData.googleReviewsUrl}" onclick="trackMenuEvent('outbound_click',{target:'google_review'})" target="_blank" rel="noopener">${tr.reviewBtn}</a>
             </div>
-
             <div class="location-card">
               <div class="location-head">
                 <div>
-                  <span class="location-badge">Dove siamo</span>
+                  <span class="location-badge">${tr.whereBadge}</span>
                   <div class="location-address">${infoData.indirizzo}</div>
                 </div>
-                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=${mapsQuery}" target="_blank" rel="noopener">
-                  Indicazioni Maps
-                </a>
+                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=${mapsQuery}" target="_blank" rel="noopener">${tr.directionsBtn}</a>
               </div>
               <div class="map-frame">
-                <iframe
-                  loading="lazy"
-                  referrerpolicy="no-referrer-when-downgrade"
-                  src="https://maps.google.com/maps?q=${mapsQuery}&t=&z=16&ie=UTF8&iwloc=&output=embed"
-                  title="Masseria Francesca">
-                </iframe>
+                <iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=${mapsQuery}&t=&z=16&ie=UTF8&iwloc=&output=embed" title="Masseria Francesca"></iframe>
               </div>
               <div class="map-caption">
-                <span>Contrada Cigliano, 137/A — 74012 Crispiano (TA)</span>
-                <a href="https://www.google.com/maps/search/?api=1&query=${mapsQuery}" target="_blank" rel="noopener">Apri in Google Maps →</a>
+                <span>${infoData.indirizzo}</span>
+                <a href="https://www.google.com/maps/search/?api=1&query=${mapsQuery}" target="_blank" rel="noopener">${tr.openMaps}</a>
               </div>
             </div>
           </div>`;
@@ -1548,20 +1594,20 @@
         const total = rows.reduce((s, r) => s + r.prezzo * r.qty, 0);
         app.innerHTML = `
           <div class="card waiter-box">
-            <h2>Riepilogo</h2>
+            <h2>${tr.summaryTitle}</h2>
             ${rows.length === 0
               ? `<div class="empty-order">
-                   <p class="muted">Nessun piatto selezionato al momento.</p>
-                   <button class="btn-gold" onclick="setView('menu')">Vai al menù</button>
+                   <p class="muted">${tr.emptyOrder}</p>
+                   <button class="btn-gold" onclick="setView('menu')">${tr.goMenu}</button>
                  </div>`
               : rows.map(r => `
                 <div class="waiter-row">
-                  <div><strong>${r.qty}×</strong> ${r.nome}</div>
+                  <div><strong>${r.qty}×</strong> ${getCartItemName(r)}</div>
                   <strong>${formatEur(r.prezzo * r.qty)}</strong>
                 </div>`).join("")}
             ${rows.length > 0 ? `
-              <p style="margin-top:16px;font-size:20px;"><strong>Totale stimato: ${formatEur(total)}</strong></p>
-              <button class="btn-outline" onclick="cart={};saveCart();render();">Svuota ordine</button>
+              <p style="margin-top:16px;font-size:20px;"><strong>${tr.barTotal}: ${formatEur(total)}</strong></p>
+              <button class="btn-outline" onclick="cart={};saveCart();render();">${tr.clearOrder}</button>
             ` : ""}
           </div>`;
         return;
@@ -1569,18 +1615,18 @@
 
       const zoneButtons = SOURCES
         .filter(s => zones[s.key]?.attiva)
-        .map(s => `<button class="zone-btn ${activeZone === s.key ? "active" : ""}" onclick="trackMenuEvent('select_zone',{zone:'${s.key}'});activeZone='${s.key}';activeSectionIndex=0;render();centerActiveSectionTab(false);">${zones[s.key].titolo}</button>`)
+        .map(s => `<button class="zone-btn ${activeZone === s.key ? "active" : ""}" onclick="trackMenuEvent('select_zone',{zone:'${s.key}'});activeZone='${s.key}';activeSectionIndex=0;render();centerActiveSectionTab(false);">${getZoneTitle(s.key)}</button>`)
         .join("");
 
       const currentZone = zones[activeZone];
       if (!currentZone || !currentZone.attiva) {
-        app.innerHTML = `<div class="card"><div class="notice">Nessuna sezione attiva al momento.</div></div>`;
+        app.innerHTML = `<div class="card"><div class="notice">${tr.noActiveZone}</div></div>`;
         return;
       }
 
       const sections = buildZoneSections(activeZone);
       if (!sections.length) {
-        app.innerHTML = `<div class="card"><div class="notice">Nessuna sezione disponibile al momento.</div></div>`;
+        app.innerHTML = `<div class="card"><div class="notice">${tr.noSections}</div></div>`;
         return;
       }
 
@@ -1588,21 +1634,16 @@
       const sec = sections[activeSectionIndex];
       const fixedIdx = sections.findIndex(s => isTastingMenuSection(s.nome));
       const isFixedMenuPage = isTastingMenuSection(sec.nome);
-      const sectionTitle = formatTastingSectionTitle(sec.nome);
+      const sectionTitle = getSectionTitle(sec);
       const rawDishes = sec.piatti || [];
       const dishes = rawDishes.filter(p => matchesDietFilters(p, sec.nome));
 
       const pagerHtml = `
-        <div class="section-pager" role="navigation" aria-label="Pagine del menù">
+        <div class="section-pager" role="navigation" aria-label="Menu sections">
           ${sections.map((s, idx) => {
             const isFixed = isTastingMenuSection(s.nome);
-            const label = formatTastingSectionTitle(s.nome);
             return `
-              <button
-                type="button"
-                class="sec-page-btn ${isFixed ? "fixed-tab" : ""} ${idx === activeSectionIndex ? "active" : ""}"
-                onclick="openSectionPage(${idx})"
-              >${label}</button>
+              <button type="button" class="sec-page-btn ${isFixed ? "fixed-tab" : ""} ${idx === activeSectionIndex ? "active" : ""}" onclick="openSectionPage(${idx})">${getSectionTitle(s)}</button>
             `;
           }).join("")}
         </div>`;
@@ -1611,10 +1652,10 @@
         ? `
           <div class="fixed-spotlight">
             <div>
-              <strong>Menù Degustazione di mare e terra</strong>
-              <span>Percorsi completi con bevande incluse</span>
+              <strong>${tr.spotlightTitle}</strong>
+              <span>${tr.spotlightSub}</span>
             </div>
-            <button type="button" class="fixed-spotlight-btn" onclick="openSectionPage(${fixedIdx})">Scopri i menù</button>
+            <button type="button" class="fixed-spotlight-btn" onclick="openSectionPage(${fixedIdx})">${tr.spotlightBtn}</button>
           </div>`
         : "";
 
@@ -1624,6 +1665,8 @@
         const qty = cart[k]?.qty || 0;
         const isOff = p.disponibile === false;
         const allergensText = formatAllergens(p, sec.nome);
+        const dishName = getDishName(p);
+        const dishDesc = getDishDesc(p);
         const qtyControl = `
           <div class="qty">
             <button onclick='changeQty("${activeZone}", ${JSON.stringify(p).replace(/'/g, "&#39;")}, -1)' ${isOff ? "disabled" : ""}>−</button>
@@ -1632,27 +1675,26 @@
           </div>`;
 
         if (isFixedMenuPage) {
-          const courses = parseFixedMenuCourses(p.descrizione);
+          const courses = parseFixedMenuCourses(dishDesc);
           const highlightedLabels = getFixedMenuAltLabels(p.nome);
           return `
             <div class="item fixed-menu-card ${isOff ? "off" : ""}">
               <div class="fixed-menu-top">
-                <div class="fixed-menu-title">${formatTastingCardTitle(p.nome)}${isOff ? '<span class="badge-off">Esaurito</span>' : ""}</div>
+                <div class="fixed-menu-title">${formatTastingCardTitle(p.nome)}${isOff ? `<span class="badge-off">${tr.soldOut}</span>` : ""}</div>
               </div>
               <div class="course-flow">
                 ${courses.map(c => {
-                  const hasAlt = /(?:in\s+alternativa|oppure)/i.test(c.content || "");
+                  const hasAlt = /(?:in\s+alternativa|oppure|alternative|or)/i.test(c.content || "");
                   const isHighlighted = hasAlt && highlightedLabels.has(c.label);
                   return `
                     <div class="course-row">
                       <div class="course-label">${c.label}</div>
                       <div class="course-text">${renderCourseContent(c.content, isHighlighted)}</div>
-                    </div>
-                  `;
+                    </div>`;
                 }).join("")}
               </div>
               <div class="fixed-menu-footer">
-                <div class="allergens" style="margin-top:0;"><strong>Allergeni:</strong> ${allergensText}</div>
+                <div class="allergens" style="margin-top:0;"><strong>${tr.allergensLabel}</strong> ${allergensText}</div>
                 <div class="controls">
                   <div class="price">${formatEur(p.prezzo)}</div>
                   ${qtyControl}
@@ -1661,19 +1703,18 @@
             </div>`;
         }
 
-        const subsecHeader = (p.subsezione && p.subsezione !== lastSubsec)
-          ? `<div class="subsec-header">${p.subsezione}</div>`
-          : "";
-        if (p.subsezione) lastSubsec = p.subsezione;
+        const subsec = getSubsecName(p);
+        const subsecHeader = (subsec && subsec !== lastSubsec) ? `<div class="subsec-header">${subsec}</div>` : "";
+        if (subsec) lastSubsec = subsec;
 
         return `
           ${subsecHeader}
           <div class="item ${isOff ? "off" : ""}">
-            ${p.foto ? `<img src="${p.foto}" alt="${p.nome}">` : ""}
+            ${p.foto ? `<img src="${p.foto}" alt="${dishName}">` : ""}
             <div class="meta">
-              <div class="dish-name">${p.nome}${isOff ? '<span class="badge-off">Esaurito</span>' : ""}</div>
-              ${p.descrizione ? `<div class="desc">${p.descrizione}</div>` : ""}
-              ${allergensText ? `<div class="allergens"><strong>Allergeni:</strong> ${allergensText}</div>` : ""}
+              <div class="dish-name">${dishName}${isOff ? `<span class="badge-off">${tr.soldOut}</span>` : ""}</div>
+              ${dishDesc ? `<div class="desc">${dishDesc}</div>` : ""}
+              ${allergensText ? `<div class="allergens"><strong>${tr.allergensLabel}</strong> ${allergensText}</div>` : ""}
             </div>
             <div class="controls">
               <div class="price">${formatEur(p.prezzo)}</div>
@@ -1682,30 +1723,31 @@
           </div>`;
       }).join("");
 
+      const noticeText = getZoneNotice(activeZone, currentZone);
       app.innerHTML = `
         <div class="zone-tabs">${zoneButtons}</div>
-        <p class="menu-summary">Servizio: 2,00 €</p>
+        <p class="menu-summary">${tr.serviceFee}</p>
         ${pagerHtml}
         ${spotlightHtml}
-        <div class="diet-filter-box" role="region" aria-label="Filtro intolleranze">
+        <div class="diet-filter-box" role="region" aria-label="Dietary filters">
           <div class="diet-filter-chips">
-            <button type="button" class="diet-chip ${activeDietFilters.size === 0 ? "active" : ""}" onclick="clearDietFilters()">Tutti</button>
-            <button type="button" class="diet-chip ${activeDietFilters.has("gluten_free") ? "active" : ""}" onclick="toggleDietFilter('gluten_free')">Senza glutine</button>
-            <button type="button" class="diet-chip ${activeDietFilters.has("lactose_free") ? "active" : ""}" onclick="toggleDietFilter('lactose_free')">Senza lattosio/latte</button>
+            <button type="button" class="diet-chip ${activeDietFilters.size === 0 ? "active" : ""}" onclick="clearDietFilters()">${tr.allFilter}</button>
+            <button type="button" class="diet-chip ${activeDietFilters.has("gluten_free") ? "active" : ""}" onclick="toggleDietFilter('gluten_free')">${tr.glutenFree}</button>
+            <button type="button" class="diet-chip ${activeDietFilters.has("lactose_free") ? "active" : ""}" onclick="toggleDietFilter('lactose_free')">${tr.lactoseFree}</button>
           </div>
-          <div class="diet-filter-note">${dishes.length}/${rawDishes.length} voci · Verificare sempre con il personale</div>
+          <div class="diet-filter-note">${tr.filterNote(dishes.length, rawDishes.length)}</div>
         </div>
-        ${currentZone.avviso ? `<div class="notice">${currentZone.avviso}</div>` : ""}
+        ${noticeText ? `<div class="notice">${noticeText}</div>` : ""}
         <section class="card page-card">
           <div class="page-header">
             <h3 class="sec-title">${sectionTitle}</h3>
           </div>
-          ${dishesHtml || `<div class="diet-empty-notice">Nessuna voce compatibile con il filtro selezionato in questa sezione.</div>`}
+          ${dishesHtml || `<div class="diet-empty-notice">${tr.emptyFilter}</div>`}
         </section>`;
     }
 
     init();
   </script>
-    <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8401a002554f4987a626b36f6cf6203e"}'></script><!-- End Cloudflare Web Analytics -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8401a002554f4987a626b36f6cf6203e"}'></script>
 </body>
 </html>
