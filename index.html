@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Masseria Francesca — Menù Digitale</title>
   <meta name="description" content="Menù degustazione, piatti alla carta e informazioni a Crispiano (TA).">
-  <link rel="icon" href="./logo-albero.png?v=58">
+  <link rel="icon" href="./logo-albero.png?v=59">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Masseria Francesca — Menù Digitale">
   <meta property="og:description" content="Menù degustazione, piatti alla carta e informazioni a Crispiano (TA).">
-  <meta property="og:image" content="https://masseriafrancesca.github.io/MasseriaFrancescaMenu/logo-albero.png?v=58">
+  <meta property="og:image" content="https://masseriafrancesca.github.io/MasseriaFrancescaMenu/logo-albero.png?v=59">
   <meta property="og:url" content="https://masseriafrancesca.github.io/MasseriaFrancescaMenu/">
   <style>
     :root {
@@ -888,7 +888,7 @@
   </div>
 
   <script>
-    const VERSION = "58";
+    const VERSION = "59";
     const LOGO_URL = `./logo-albero.png?v=${VERSION}`;
     const MENU_FISSI_FILE = "./data/menu-fissi.json";
     const INFO_FILE = "./data/info.json";
@@ -1464,6 +1464,7 @@
             ...(fixedMenusData?.attiva && Array.isArray(fixedMenusData.sezioni) ? fixedMenusData.sezioni : []),
             ...filtered
           ];
+      if (z.ignoraExtraLegacy) return base;
       return splitWineSection(applyMenuCustomizations(base));
     }
 
