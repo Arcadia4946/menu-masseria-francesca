@@ -18,7 +18,7 @@
             "Pesce",
             "Molluschi",
             "Latte e derivati",
-            "Possibili crostacei"
+            "Crostacei"
           ]
         },
         {
@@ -31,7 +31,8 @@
           "allergeni": [
             "Glutine",
             "Latte e derivati",
-            "Possibili uova e solfiti"
+            "Uova",
+            "Solfiti"
           ]
         }
       ]
@@ -85,7 +86,8 @@
           "disponibile": true,
           "allergeni": [
             "Glutine",
-            "Possibili latte e solfiti"
+            "Latte e derivati",
+            "Solfiti"
           ]
         },
         {
@@ -98,7 +100,9 @@
             "Crostacei",
             "Pesce",
             "Molluschi",
-            "Possibili latte, sedano e solfiti"
+            "Latte e derivati",
+            "Sedano",
+            "Solfiti"
           ]
         },
         {
@@ -130,7 +134,7 @@
             "Glutine",
             "Crostacei",
             "Molluschi",
-            "Possibili uova"
+            "Uova"
           ]
         },
         {
@@ -152,7 +156,7 @@
           "disponibile": true,
           "foto": "",
           "allergeni": [
-            "Da verificare in base a marinature e condimenti"
+            "Solfiti"
           ]
         },
         {
@@ -164,7 +168,7 @@
           "allergeni": [
             "Glutine",
             "Uova",
-            "Possibili latte e derivati"
+            "Latte e derivati"
           ]
         },
         {
@@ -199,9 +203,7 @@
           "prezzo": 5.0,
           "disponibile": true,
           "foto": "",
-          "allergeni": [
-            "Nessun allergene evidente dagli ingredienti indicati"
-          ]
+          "allergeni": []
         },
         {
           "id": "con-2",
@@ -210,9 +212,7 @@
           "prezzo": 4.0,
           "disponibile": true,
           "foto": "",
-          "allergeni": [
-            "Nessun allergene evidente dagli ingredienti indicati"
-          ]
+          "allergeni": []
         },
         {
           "id": "patatine-fritte-std",
@@ -220,9 +220,7 @@
           "descrizione": "Dorate e croccanti",
           "prezzo": 5.0,
           "disponibile": true,
-          "allergeni": [
-            "Nessun allergene evidente dagli ingredienti indicati"
-          ]
+          "allergeni": []
         },
         {
           "id": "polpette-della-nonna-al-sugo",
@@ -231,7 +229,9 @@
           "prezzo": 10.0,
           "disponibile": true,
           "allergeni": [
-            "Da verificare: possibili glutine, uova, latte e derivati"
+            "Glutine",
+            "Uova",
+            "Latte e derivati"
           ]
         },
         {
@@ -241,7 +241,9 @@
           "prezzo": 10.0,
           "disponibile": true,
           "allergeni": [
-            "Da verificare: possibili glutine, uova, latte e derivati"
+            "Glutine",
+            "Uova",
+            "Latte e derivati"
           ]
         }
       ]
@@ -257,7 +259,9 @@
           "disponibile": true,
           "foto": "",
           "allergeni": [
-            "Da verificare in base alla ricetta"
+            "Glutine",
+            "Uova",
+            "Latte e derivati"
           ]
         },
         {
@@ -266,9 +270,7 @@
           "descrizione": "Selezione di frutta fresca di stagione",
           "prezzo": 6.0,
           "disponibile": true,
-          "allergeni": [
-            "Nessun allergene evidente dalla descrizione"
-          ]
+          "allergeni": []
         }
       ]
     },
