@@ -9,7 +9,7 @@
           "id": "menu-di-mare",
           "nome": "Menù di Mare",
           "prezzo": 45,
-          "descrizione": "Antipasto: degustazione di antipasti di mare della tradizione tarantina con polpo alla griglia su letto di purea di patate e tagliatella di seppia con julienne di finocchio al ghiaccio. Primo: paccheri alla pescatora (senza cozze) e pomodorini freschi. Secondo: frittura di calamari e gamberi con insalatina fresca di stagione (In alternativa: filetto di orata in crosta di zucchine). Dolce: selezione di dolci artigianali della casa. Bevande incluse: acqua, vino bianco della casa (1 bottiglia ogni 3 persone), bibite e caffè.",
+          "descrizione": "Antipasto: degustazione di antipasti di mare della tradizione tarantina con polpo alla griglia su letto di purea di patate e tagliatella di seppia con julienne di finocchio al ghiaccio. Primo: paccheri alla pescatora e pomodorini freschi — Senza cozze. Secondo: frittura di calamari e gamberi con insalatina fresca di stagione (In alternativa: filetto di orata in crosta di zucchine). Dolce: selezione di dolci artigianali della casa. Bevande incluse: acqua, vino bianco della casa (1 bottiglia ogni 3 persone), bibite e caffè.",
           "allergeni": [
             "Molluschi",
             "Crostacei",
@@ -25,7 +25,7 @@
           "id": "menu-di-terra",
           "nome": "Menù di Terra",
           "prezzo": 35,
-          "descrizione": "Antipasto: tagliere misto con salumi locali, ricotta vaccina, burratina murgese, focaccia pugliese e fagottino con crema di patate. Primo: ravioli ripieni di ricotta con sugo rustico di pomodoro della masseria e basilico fresco (In alternativa: lasagne al forno). Secondo: polpette della nonna al sugo (In alternativa: polpette con cipolla). Dolce: selezione di dolci artigianali della casa. Bevande incluse: acqua, vino della casa (1 bottiglia ogni 3 persone), bibite e caffè.",
+          "descrizione": "Antipasto: tagliere misto con salumi locali, ricotta vaccina, burratina murgese, focaccia pugliese e fagottino con crema di patate. Primo: ravioli ripieni di ricotta con sugo rustico di pomodoro della masseria e basilico fresco (In alternativa: lasagna al forno della masseria). Secondo: polpette della nonna al sugo (In alternativa: polpette con cipolla). Dolce: selezione di dolci artigianali della casa. Bevande incluse: acqua, vino della casa (1 bottiglia ogni 3 persone), bibite e caffè.",
           "allergeni": [
             "Glutine",
             "Latte",
