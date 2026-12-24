@@ -1,3 +1,9 @@
+
+
+index
+
+Esporta
+
 <!doctype html>
 <html lang="it">
 <head>
@@ -5,11 +11,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Masseria Francesca — Menù Digitale</title>
   <meta name="description" content="Menù degustazione, piatti alla carta e informazioni a Crispiano (TA).">
-  <link rel="icon" href="./logo-albero.png?v=68">
+  <link rel="icon" href="./logo-albero.png?v=69">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Masseria Francesca — Menù Digitale">
   <meta property="og:description" content="Menù degustazione, piatti alla carta e informazioni a Crispiano (TA).">
-  <meta property="og:image" content="https://masseriafrancesca.github.io/MasseriaFrancescaMenu/logo-albero.png?v=68">
+  <meta property="og:image" content="https://masseriafrancesca.github.io/MasseriaFrancescaMenu/logo-albero.png?v=69">
   <meta property="og:url" content="https://masseriafrancesca.github.io/MasseriaFrancescaMenu/">
   <style>
     :root {
@@ -40,7 +46,7 @@
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       background: radial-gradient(circle at top, #f8f5ee 0%, var(--bg) 65%);
       color: var(--ink);
-      padding-bottom: calc(32px + env(safe-area-inset-bottom));
+      padding-bottom: calc(96px + env(safe-area-inset-bottom));
       user-select: none;
       -webkit-user-select: none;
       -webkit-touch-callout: none;
@@ -221,17 +227,32 @@
       box-shadow: 0 4px 10px rgba(39, 56, 46, .16);
     }
     .diet-filter-box {
-      display: flex;
-      flex-wrap: wrap;
+      position: sticky;
+      top: calc(var(--header-h) + var(--nav-h) + var(--pager-h));
+      z-index: 24;
+      display: grid;
+      grid-template-columns: 1fr auto;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: #fff;
-      border: 1px solid var(--line, #e2dacb);
-      border-radius: 14px;
-      padding: 10px 14px;
-      margin: 10px 0 12px;
-      box-shadow: 0 2px 8px rgba(0,0,0,.04);
+      gap: 10px 14px;
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
+      background: var(--paper);
+      border-top: 1px solid var(--line, #e2dacb);
+      border-bottom: 1px solid var(--line, #e2dacb);
+      border-left: 0;
+      border-right: 0;
+      border-radius: 0;
+      padding: 10px max(14px, calc(50% - 396px));
+      margin-top: -6px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 12px rgba(29, 36, 32, .08);
+    }
+    @media (max-width: 600px) {
+      .diet-filter-box {
+        grid-template-columns: 1fr;
+        padding: 10px 14px;
+      }
     }
     .diet-filter-chips {
       display: flex;
@@ -770,7 +791,7 @@
       font-size: 18px;
     }
     .empty-order { text-align: center; padding: 12px 4px 4px; }
-    .total-bar { display: none; }
+    body.view-info .total-bar { display: none; }
     body.view-info { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
     .total-bar {
       position: fixed;
@@ -859,20 +880,22 @@
   </header>
 
   <nav>
-    <button id="tab-info" class="active" onclick="setView('info')">Info</button>
-    <button id="tab-menu" onclick="setView('menu')">Menù</button>
+    <button id="tab-info" onclick="setView('info')">Info</button>
+    <button id="tab-menu" class="active" onclick="setView('menu')">Menù</button>
+    <button id="tab-ordine" onclick="setView('ordine')">Ordine (<span id="cart-count">0</span>)</button>
   </nav>
 
   <main id="app">
     <div class="card"><div class="notice">Caricamento in corso…</div></div>
   </main>
 
-      <button id="bar-summary-btn" class="btn-gold" onclick="setView('ordine')">Vedi riepilogo</button>
-    </div>
-  </div>
+  <div class="total-bar">
+    <div class="total-bar-inner">
+      <div>
+        
 
   <script>
-    const VERSION = "68";
+    const VERSION = "69";
     const LOGO_URL = `./logo-albero.png?v=${VERSION}`;
     const MENU_FISSI_FILE = "./data/menu-fissi.json";
     const INFO_FILE = "./data/info.json";
@@ -892,7 +915,7 @@
         serviceFee: "Servizio: 2,00 €",
         allFilter: "Tutti",
         glutenFree: "Senza glutine",
-        lactoseFree: "Senza lattosio/latte",
+        lactoseFree: "Senza lattosio",
         filterNote: (shown, total) => `${shown}/${total} voci · Verificare sempre con il personale`,
         emptyFilter: "Nessuna voce compatibile con il filtro selezionato in questa sezione.",
         noActiveZone: "Nessuna sezione attiva al momento.",
@@ -1033,6 +1056,12 @@
       document.getElementById("crest-label").textContent = tr.crest;
       document.getElementById("tab-info").firstChild.textContent = tr.tabInfo;
       document.getElementById("tab-menu").firstChild.textContent = tr.tabMenu;
+      const ordBtn = document.getElementById("tab-ordine");
+      const countEl = document.getElementById("cart-count");
+      const currentCount = countEl ? countEl.textContent : "0";
+      ordBtn.innerHTML = `${tr.tabOrder} (<span id="cart-count">${currentCount}</span>)`;
+      document.getElementById("bar-total-label").textContent = tr.barTotal;
+      document.getElementById("bar-summary-btn").textContent = tr.barSummary;
     }
 
     function getZoneTitle(zoneKey) {
@@ -1149,7 +1178,7 @@
 
     let activeSectionIndex = 0;
     let pagerAnimId = 0;
-    let view = "menu";
+    let view = "info";
     let cart = (() => {
       try {
         return JSON.parse(localStorage.getItem("mf_cart_v1") || "{}");
@@ -1313,7 +1342,9 @@
       const rows = Object.values(cart || {});
       const totalQty = rows.reduce((acc, row) => acc + (Number(row.qty) || 0), 0);
       const totalEur = rows.reduce((acc, row) => acc + (Number(row.prezzo) || 0) * (Number(row.qty) || 0), 0);
-
+      const countEl = document.getElementById("cart-count");
+      if (countEl) countEl.textContent = totalQty;
+      document.getElementById("bar-total").textContent = formatEur(totalEur);
     }
 
     function cleanInactiveCartItems() {
@@ -1391,6 +1422,10 @@
       } finally {
         updateTotals();
         document.body.classList.toggle("view-info", view === "info");
+        ["info", "menu"].forEach(v => {
+          const btn = document.getElementById("tab-" + v);
+          if (btn) btn.classList.toggle("active", v === view);
+        });
         render();
         syncStickyHeights();
       }
@@ -1437,7 +1472,7 @@
       trackMenuEvent("view_tab", { tab: next });
       view = next;
       document.body.classList.toggle("view-info", next === "info");
-      ["info", "menu"].forEach(v => document.getElementById("tab-" + v).classList.toggle("active", v === next));
+      ["info", "menu", "ordine"].forEach(v => document.getElementById("tab-" + v).classList.toggle("active", v === next));
       render();
       syncStickyHeights();
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1574,6 +1609,29 @@
         return;
       }
 
+      if (view === "ordine") {
+        const rows = Object.values(cart);
+        const total = rows.reduce((s, r) => s + r.prezzo * r.qty, 0);
+        app.innerHTML = `
+          <div class="card waiter-box">
+            <h2>${tr.summaryTitle}</h2>
+            ${rows.length === 0
+              ? `<div class="empty-order">
+                   <p class="muted">${tr.emptyOrder}</p>
+                   <button class="btn-gold" onclick="setView('menu')">${tr.goMenu}</button>
+                 </div>`
+              : rows.map(r => `
+                <div class="waiter-row">
+                  <div><strong>${r.qty}×</strong> ${getCartItemName(r)}</div>
+                  <strong>${formatEur(r.prezzo * r.qty)}</strong>
+                </div>`).join("")}
+            ${rows.length > 0 ? `
+              <p style="margin-top:16px;font-size:20px;"><strong>${tr.barTotal}: ${formatEur(total)}</strong></p>
+              <button class="btn-outline" onclick="cart={};saveCart();render();">${tr.clearOrder}</button>
+            ` : ""}
+          </div>`;
+        return;
+      }
 
       const zoneButtons = SOURCES
         .filter(s => zones[s.key]?.attiva)
@@ -1629,6 +1687,12 @@
         const allergensText = formatAllergens(p, sec.nome);
         const dishName = getDishName(p);
         const dishDesc = getDishDesc(p);
+        const qtyControl = `
+          <div class="qty">
+            <button onclick='changeQty("${activeZone}", ${JSON.stringify(p).replace(/'/g, "&#39;")}, -1)' ${isOff ? "disabled" : ""}>−</button>
+            <span>${qty}</span>
+            <button onclick='changeQty("${activeZone}", ${JSON.stringify(p).replace(/'/g, "&#39;")}, 1)' ${isOff ? "disabled" : ""}>+</button>
+          </div>`;
 
         if (isFixedMenuPage) {
           const courses = parseFixedMenuCourses(dishDesc);
@@ -1653,6 +1717,7 @@
                 <div class="allergens" style="margin-top:0;"><strong>${tr.allergensLabel}</strong> ${allergensText}</div>
                 <div class="controls">
                   <div class="price">${formatEur(p.prezzo)}</div>
+                  ${qtyControl}
                 </div>
               </div>
             </div>`;
@@ -1673,12 +1738,15 @@
             </div>
             <div class="controls">
               <div class="price">${formatEur(p.prezzo)}</div>
+              ${qtyControl}
             </div>
           </div>`;
       }).join("");
 
       const noticeText = getZoneNotice(activeZone, currentZone);
       app.innerHTML = `
+        <div class="zone-tabs">${zoneButtons}</div>
+        <p class="menu-summary">${tr.serviceFee}</p>
         ${pagerHtml}
         ${spotlightHtml}
         <div class="diet-filter-box" role="region" aria-label="Dietary filters">
