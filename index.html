@@ -1,9 +1,3 @@
-
-
-index-v78
-
-Esporta
-
 <!doctype html>
 <html lang="it">
 <head>
@@ -11,11 +5,11 @@ Esporta
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Masseria Francesca — Menù Digitale</title>
   <meta name="description" content="Menù degustazione, piatti alla carta e informazioni a Crispiano (TA).">
-  <link rel="icon" href="./logo-albero.png?v=78">
+  <link rel="icon" href="./logo-albero.png?v=80">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Masseria Francesca — Menù Digitale">
   <meta property="og:description" content="Menù degustazione, piatti alla carta e informazioni a Crispiano (TA).">
-  <meta property="og:image" content="https://masseriafrancesca.github.io/MasseriaFrancescaMenu/logo-albero.png?v=78">
+  <meta property="og:image" content="https://masseriafrancesca.github.io/MasseriaFrancescaMenu/logo-albero.png?v=80">
   <meta property="og:url" content="https://masseriafrancesca.github.io/MasseriaFrancescaMenu/">
   <style>
     :root {
@@ -282,7 +276,7 @@ Esporta
       color: #4b5563;
       font-size: 14px;
     }
-.card {
+    .card {
       background: var(--card);
       border: 1px solid var(--line);
       border-radius: 16px;
@@ -744,7 +738,7 @@ Esporta
       text-decoration: none;
       white-space: nowrap;
     }
-body.view-info { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
+    body.view-info { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
     .muted { color: var(--muted); font-size: 14px; }
     @media (max-width: 600px) {
       .lang-toggle { top: 10px; right: 10px; }
@@ -801,9 +795,8 @@ body.view-info { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
     <div class="card"><div class="notice">Caricamento in corso…</div></div>
   </main>
 
-
   <script>
-    const VERSION = "78";
+    const VERSION = "80";
     const LOGO_URL = `./logo-albero.png?v=${VERSION}`;
     const MENU_FISSI_FILE = "./data/menu-fissi.json";
     const INFO_FILE = "./data/info.json";
@@ -824,13 +817,10 @@ body.view-info { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
         allFilter: "Tutti",
         glutenFree: "Senza glutine",
         lactoseFree: "Senza lattosio",
-        filterNote: (shown, total) => `${shown}/${total} voci · Verificare sempre con il personale`,
+        filterNote: () => "Verificare sempre con il personale",
         emptyFilter: "Nessuna voce compatibile con il filtro selezionato in questa sezione.",
         noActiveZone: "Nessuna sezione attiva al momento.",
         noSections: "Nessuna sezione disponibile al momento.",
-        spotlightTitle: "Menù Degustazione di mare e terra",
-        spotlightSub: "Percorsi completi con bevande incluse",
-        spotlightBtn: "Scopri i menù",
         tastingSection: "Menù Degustazione",
         seaMenu: "Menù di mare",
         landMenu: "Menù di terra",
@@ -868,13 +858,10 @@ body.view-info { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
         allFilter: "All",
         glutenFree: "Gluten-free",
         lactoseFree: "Lactose-free",
-        filterNote: (shown, total) => `${shown}/${total} items · Always confirm with staff`,
+        filterNote: () => "Always confirm with staff",
         emptyFilter: "No items match the selected filter in this section.",
         noActiveZone: "No active section at the moment.",
         noSections: "No sections available at the moment.",
-        spotlightTitle: "Seafood & Land Tasting Menus",
-        spotlightSub: "Complete courses with beverages included",
-        spotlightBtn: "Explore menus",
         tastingSection: "Tasting Menus",
         seaMenu: "Seafood menu",
         landMenu: "Land menu",
@@ -1269,7 +1256,7 @@ body.view-info { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
       } catch (err) {
         console.error("Errore init:", err);
       } finally {
-          document.body.classList.toggle("view-info", view === "info");
+        document.body.classList.toggle("view-info", view === "info");
         ["info", "menu"].forEach(v => {
           const btn = document.getElementById("tab-" + v);
           if (btn) btn.classList.toggle("active", v === view);
@@ -1297,8 +1284,7 @@ body.view-info { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
       const stickyTop =
         (document.querySelector("header")?.getBoundingClientRect().height || 0) +
         (document.querySelector("nav")?.getBoundingClientRect().height || 0) +
-        (document.querySelector(".section-pager")?.getBoundingClientRect().height || 0) +
-        (document.querySelector(".diet-filter-box")?.getBoundingClientRect().height || 0);
+        (document.querySelector(".section-pager")?.getBoundingClientRect().height || 0);
       let activeIdx = -1;
       headers.forEach((h, i) => { if (h.getBoundingClientRect().top <= stickyTop + 2) activeIdx = i; });
       headers.forEach((h, i) => h.classList.toggle("is-stuck", i === activeIdx));
@@ -1454,12 +1440,6 @@ body.view-info { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
         return;
       }
 
-
-      const zoneButtons = SOURCES
-        .filter(s => zones[s.key]?.attiva)
-        .map(s => `<button class="zone-btn ${activeZone === s.key ? "active" : ""}" onclick="trackMenuEvent('select_zone',{zone:'${s.key}'});activeZone='${s.key}';activeSectionIndex=0;render();centerActiveSectionTab(false);">${getZoneTitle(s.key)}</button>`)
-        .join("");
-
       const currentZone = zones[activeZone];
       if (!currentZone || !currentZone.attiva) {
         const msg = !hasAnyZoneData
@@ -1477,7 +1457,6 @@ body.view-info { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
 
       if (activeSectionIndex >= sections.length) activeSectionIndex = 0;
       const sec = sections[activeSectionIndex];
-      const fixedIdx = sections.findIndex(s => isTastingMenuSection(s.nome));
       const isFixedMenuPage = isTastingMenuSection(sec.nome);
       const sectionTitle = getSectionTitle(sec);
       const rawDishes = sec.piatti || [];
@@ -1492,7 +1471,18 @@ body.view-info { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
             `;
           }).join("")}
         </div>`;
-let lastSubsec = "";
+
+      const filterHtml = `
+        <div class="diet-filter-box" role="region" aria-label="Dietary filters">
+          <div class="diet-filter-chips">
+            <button type="button" class="diet-chip ${activeDietFilters.size === 0 ? "active" : ""}" onclick="clearDietFilters()">${tr.allFilter}</button>
+            <button type="button" class="diet-chip ${activeDietFilters.has("gluten_free") ? "active" : ""}" onclick="toggleDietFilter('gluten_free')">${tr.glutenFree}</button>
+            <button type="button" class="diet-chip ${activeDietFilters.has("lactose_free") ? "active" : ""}" onclick="toggleDietFilter('lactose_free')">${tr.lactoseFree}</button>
+          </div>
+          <div class="diet-filter-note">${tr.filterNote()}</div>
+        </div>`;
+
+      let lastSubsec = "";
       const dishesHtml = dishes.map(p => {
         const isOff = p.disponibile === false;
         const allergensText = formatAllergens(p, sec.nome);
@@ -1549,14 +1539,7 @@ let lastSubsec = "";
       const noticeText = getZoneNotice(activeZone, currentZone);
       app.innerHTML = `
         ${pagerHtml}
-        <div class="diet-filter-box" role="region" aria-label="Dietary filters">
-          <div class="diet-filter-chips">
-            <button type="button" class="diet-chip ${activeDietFilters.size === 0 ? "active" : ""}" onclick="clearDietFilters()">${tr.allFilter}</button>
-            <button type="button" class="diet-chip ${activeDietFilters.has("gluten_free") ? "active" : ""}" onclick="toggleDietFilter('gluten_free')">${tr.glutenFree}</button>
-            <button type="button" class="diet-chip ${activeDietFilters.has("lactose_free") ? "active" : ""}" onclick="toggleDietFilter('lactose_free')">${tr.lactoseFree}</button>
-          </div>
-          <div class="diet-filter-note">${tr.filterNote(dishes.length, rawDishes.length)}</div>
-        </div>
+        ${filterHtml}
         ${noticeText ? `<div class="notice">${noticeText}</div>` : ""}
         <section class="card page-card">
           <div class="page-header">
