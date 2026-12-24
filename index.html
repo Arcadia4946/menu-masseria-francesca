@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Masseria Francesca — Menù Digitale</title>
   <meta name="description" content="Menù degustazione, piatti alla carta e informazioni a Crispiano (TA).">
-  <link rel="icon" href="./logo-albero.png?v=85">
+  <link rel="icon" href="./logo-albero.png?v=86">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Masseria Francesca — Menù Digitale">
   <meta property="og:description" content="Menù degustazione, piatti alla carta e informazioni a Crispiano (TA).">
-  <meta property="og:image" content="https://masseriafrancesca.github.io/MasseriaFrancescaMenu/logo-albero.png?v=85">
+  <meta property="og:image" content="https://masseriafrancesca.github.io/MasseriaFrancescaMenu/logo-albero.png?v=86">
   <meta property="og:url" content="https://masseriafrancesca.github.io/MasseriaFrancescaMenu/">
   <style>
     :root {
@@ -811,7 +811,7 @@
   </main>
 
   <script>
-    const VERSION = "85";
+    const VERSION = "86";
     const LOGO_URL = `./logo-albero.png?v=${VERSION}`;
     const MENU_FISSI_FILE = "./data/menu-fissi.json";
     const INFO_FILE = "./data/info.json";
@@ -1308,17 +1308,52 @@
     window.addEventListener("scroll", updateActiveSubsecHeader, { passive: true });
     window.addEventListener("resize", syncStickyHeights);
 
+    const MENU_META = {
+      venue: "masseria_francesca",
+      location: "crispiano_ta"
+    };
+
+    function getEntryParams() {
+      const sp = new URLSearchParams(window.location.search);
+      return {
+        qr_table: sp.get("table") || sp.get("tavolo") || "",
+        entry_zone: sp.get("area") || sp.get("zone") || ""
+      };
+    }
+
     function trackMenuEvent(name, params = {}) {
       try {
         if (typeof window.gtag === "function") {
-          window.gtag("event", name, {
+          const payload = {
+            ...MENU_META,
+            menu_version: VERSION,
+            ...getEntryParams(),
             menu_url: window.location.origin + window.location.pathname,
             lang,
+            zone: activeZone,
+            view_mode: view,
             ...params
-          });
+          };
+          window.gtag("event", name, payload);
         }
       } catch {}
     }
+
+    let menuOpenedAt = Date.now();
+    let zeroFilterTrackedKey = "";
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden") {
+        const seconds = Math.round((Date.now() - menuOpenedAt) / 1000);
+        if (seconds >= 3) {
+          trackMenuEvent("menu_session_time", {
+            seconds,
+            transport_type: "beacon"
+          });
+        }
+      } else {
+        menuOpenedAt = Date.now();
+      }
+    });
 
     function setView(next) {
       trackMenuEvent("view_tab", { tab: next });
@@ -1476,6 +1511,17 @@
       const sectionTitle = getSectionTitle(sec);
       const rawDishes = sec.piatti || [];
       const dishes = rawDishes.filter(p => matchesDietFilters(p, sec.nome));
+      if (activeDietFilters.size > 0 && dishes.length === 0) {
+        const filterKey = `${activeZone}|${activeSectionIndex}|${Array.from(activeDietFilters).sort().join(",")}|${lang}`;
+        if (zeroFilterTrackedKey !== filterKey) {
+          zeroFilterTrackedKey = filterKey;
+          trackMenuEvent("filter_zero_results", {
+            section_index: activeSectionIndex,
+            section_name: sectionTitle,
+            filters: Array.from(activeDietFilters).sort().join(",")
+          });
+        }
+      }
 
       const pagerHtml = `
         <div class="section-pager" role="navigation" aria-label="Menu sections">
