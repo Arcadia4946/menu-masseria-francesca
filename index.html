@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Masseria Francesca — Menù Digitale</title>
   <meta name="description" content="Menù degustazione, piatti alla carta e informazioni a Crispiano (TA).">
-  <link rel="icon" href="./logo-albero.png?v=89">
+  <link rel="icon" href="./logo-albero.png?v=85">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Masseria Francesca — Menù Digitale">
   <meta property="og:description" content="Menù degustazione, piatti alla carta e informazioni a Crispiano (TA).">
-  <meta property="og:image" content="https://masseriafrancesca.github.io/MasseriaFrancescaMenu/logo-albero.png?v=89">
+  <meta property="og:image" content="https://masseriafrancesca.github.io/MasseriaFrancescaMenu/logo-albero.png?v=85">
   <meta property="og:url" content="https://masseriafrancesca.github.io/MasseriaFrancescaMenu/">
   <style>
     :root {
@@ -136,30 +136,6 @@
       color: #fff;
       border-color: var(--forest);
       box-shadow: 0 4px 12px rgba(39, 56, 46, .18);
-    }
-    .zone-bar {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-    .zone-tab {
-      border: 1px solid var(--gold);
-      background: var(--card);
-      color: var(--forest);
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 13.5px;
-      cursor: pointer;
-      transition: background-color .15s ease, color .15s ease, border-color .15s ease;
-    }
-    .zone-tab.active {
-      background: var(--gold);
-      color: #fff;
-      border-color: var(--gold);
-      box-shadow: 0 4px 12px rgba(154, 119, 73, .22);
     }
     main {
       max-width: 820px;
@@ -835,7 +811,7 @@
   </main>
 
   <script>
-    const VERSION = "89";
+    const VERSION = "85";
     const LOGO_URL = `./logo-albero.png?v=${VERSION}`;
     const MENU_FISSI_FILE = "./data/menu-fissi.json";
     const INFO_FILE = "./data/info.json";
@@ -1392,17 +1368,6 @@
       htmlEl.style.scrollBehavior = prev;
     }
 
-    function switchZone(zoneKey) {
-      if (zones[zoneKey] && zones[zoneKey].attiva === false) return;
-      activeZone = zoneKey;
-      activeSectionIndex = 0;
-      trackMenuEvent("switch_zone", { zone: zoneKey });
-      render();
-      syncStickyHeights();
-      const pager = document.querySelector(".section-pager");
-      if (pager) pager.scrollLeft = 0;
-    }
-
     function openSectionPage(index) {
       const pager = document.querySelector(".section-pager");
       const prevScrollLeft = pager ? pager.scrollLeft : 0;
@@ -1490,30 +1455,12 @@
         return;
       }
 
-      const allMacroSources = SOURCES.filter(s => !zones[s.key] || zones[s.key].attiva !== false);
-      const zoneBarFallback = `
-        <div class="zone-bar" role="tablist" aria-label="Macro aree">
-          ${allMacroSources.map(s => `
-            <button type="button" role="tab" aria-selected="${s.key === activeZone}" class="zone-tab ${s.key === activeZone ? "active" : ""}" onclick="switchZone('${s.key}')">${getZoneTitle(s.key)}</button>
-          `).join("")}
-        </div>`;
-
-      const filterHtml = `
-        <div class="diet-filter-box" role="region" aria-label="Dietary filters">
-          <div class="diet-filter-chips">
-            <button type="button" class="diet-chip ${activeDietFilters.size === 0 ? "active" : ""}" onclick="clearDietFilters()">${tr.allFilter}</button>
-            <button type="button" class="diet-chip ${activeDietFilters.has("gluten_free") ? "active" : ""}" onclick="toggleDietFilter('gluten_free')">${tr.glutenFree}</button>
-            <button type="button" class="diet-chip ${activeDietFilters.has("lactose_free") ? "active" : ""}" onclick="toggleDietFilter('lactose_free')">${tr.lactoseFree}</button>
-          </div>
-          <div class="diet-filter-note">${tr.filterNote()}</div>
-        </div>`;
-
       const currentZone = zones[activeZone];
-      if (!currentZone || currentZone.attiva === false) {
+      if (!currentZone || !currentZone.attiva) {
         const msg = !hasAnyZoneData
           ? (lang === "en" ? "Unable to load menu data right now. Please try again later." : "Impossibile caricare i dati del menù al momento. Riprova più tardi.")
           : tr.noActiveZone;
-        app.innerHTML = `${zoneBarFallback}<div class="card"><div class="notice">${msg}</div></div>`;
+        app.innerHTML = `<div class="card"><div class="notice">${msg}</div></div>`;
         return;
       }
 
@@ -1530,13 +1477,6 @@
       const rawDishes = sec.piatti || [];
       const dishes = rawDishes.filter(p => matchesDietFilters(p, sec.nome));
 
-      const zoneBarHtml = `
-        <div class="zone-bar" role="tablist" aria-label="Macro aree">
-          ${allMacroSources.map(s => `
-            <button type="button" role="tab" aria-selected="${s.key === activeZone}" class="zone-tab ${s.key === activeZone ? "active" : ""}" onclick="switchZone('${s.key}')">${getZoneTitle(s.key)}</button>
-          `).join("")}
-        </div>`;
-
       const pagerHtml = `
         <div class="section-pager" role="navigation" aria-label="Menu sections">
           ${sections.map((s, idx) => {
@@ -1545,6 +1485,16 @@
               <button type="button" class="sec-page-btn ${isFixed ? "fixed-tab" : ""} ${idx === activeSectionIndex ? "active" : ""}" onclick="openSectionPage(${idx})">${getSectionTitle(s)}</button>
             `;
           }).join("")}
+        </div>`;
+
+      const filterHtml = `
+        <div class="diet-filter-box" role="region" aria-label="Dietary filters">
+          <div class="diet-filter-chips">
+            <button type="button" class="diet-chip ${activeDietFilters.size === 0 ? "active" : ""}" onclick="clearDietFilters()">${tr.allFilter}</button>
+            <button type="button" class="diet-chip ${activeDietFilters.has("gluten_free") ? "active" : ""}" onclick="toggleDietFilter('gluten_free')">${tr.glutenFree}</button>
+            <button type="button" class="diet-chip ${activeDietFilters.has("lactose_free") ? "active" : ""}" onclick="toggleDietFilter('lactose_free')">${tr.lactoseFree}</button>
+          </div>
+          <div class="diet-filter-note">${tr.filterNote()}</div>
         </div>`;
 
       let lastSubsec = "";
@@ -1603,7 +1553,6 @@
 
       const noticeText = getZoneNotice(activeZone, currentZone);
       app.innerHTML = `
-        ${zoneBarHtml}
         ${pagerHtml}
         ${filterHtml}
         ${noticeText ? `<div class="notice">${noticeText}</div>` : ""}
