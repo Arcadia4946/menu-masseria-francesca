@@ -1051,12 +1051,6 @@ body.view-info { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
       }
       return currentZone?.avviso || "";
     }
-        }
-        const trItem = translationsEn?.items?.[row.id];
-        if (trItem?.nome) return trItem.nome;
-      }
-      return row.nome;
-    }
 
     function toggleDietFilter(key) {
       if (activeDietFilters.has(key)) activeDietFilters.delete(key);
@@ -1247,14 +1241,6 @@ body.view-info { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
         };
       });
     }
-        const z = zones[row.zoneKey];
-        if (!z || !z.attiva) {
-          delete cart[id];
-          changed = true;
-        }
-      }
-      if (changed) saveCart();
-    }
 
     function buildZoneSections(zoneKey) {
       const z = zones[zoneKey];
@@ -1423,11 +1409,6 @@ body.view-info { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
       if (nextPager) nextPager.scrollLeft = prevScrollLeft;
       centerActiveSectionTab(true);
       requestAnimationFrame(() => scrollToSectionTop());
-    }
-      if (nextQty <= 0) delete cart[key];
-      else cart[key] = { zoneKey, zoneTitle: zones[zoneKey].titolo, id: item.id, nome: item.nome, prezzo: Number(item.prezzo), qty: nextQty };
-      saveCart();
-      render();
     }
 
     function render() {
