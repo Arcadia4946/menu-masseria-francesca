@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Masseria Francesca — Menù Digitale</title>
   <meta name="description" content="Menù degustazione, piatti alla carta e informazioni a Crispiano (TA).">
-  <link rel="icon" href="./logo-albero.png?v=80">
+  <link rel="icon" href="./logo-albero.png?v=82">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Masseria Francesca — Menù Digitale">
   <meta property="og:description" content="Menù degustazione, piatti alla carta e informazioni a Crispiano (TA).">
-  <meta property="og:image" content="https://masseriafrancesca.github.io/MasseriaFrancescaMenu/logo-albero.png?v=80">
+  <meta property="og:image" content="https://masseriafrancesca.github.io/MasseriaFrancescaMenu/logo-albero.png?v=82">
   <meta property="og:url" content="https://masseriafrancesca.github.io/MasseriaFrancescaMenu/">
   <style>
     :root {
@@ -269,6 +269,19 @@
     .diet-filter-note {
       font-size: 12px;
       color: #6b7280;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .diet-service-fee {
+      font-weight: 700;
+      color: var(--forest, #27382e);
+      background: #fbf4e4;
+      border: 1px solid var(--gold-soft, #e6dac4);
+      border-radius: 999px;
+      padding: 2px 9px;
+      white-space: nowrap;
     }
     .diet-empty-notice {
       padding: 18px;
@@ -796,7 +809,7 @@
   </main>
 
   <script>
-    const VERSION = "80";
+    const VERSION = "82";
     const LOGO_URL = `./logo-albero.png?v=${VERSION}`;
     const MENU_FISSI_FILE = "./data/menu-fissi.json";
     const INFO_FILE = "./data/info.json";
@@ -1479,7 +1492,7 @@
             <button type="button" class="diet-chip ${activeDietFilters.has("gluten_free") ? "active" : ""}" onclick="toggleDietFilter('gluten_free')">${tr.glutenFree}</button>
             <button type="button" class="diet-chip ${activeDietFilters.has("lactose_free") ? "active" : ""}" onclick="toggleDietFilter('lactose_free')">${tr.lactoseFree}</button>
           </div>
-          <div class="diet-filter-note">${tr.filterNote()}</div>
+          <div class="diet-filter-note"><span>${tr.filterNote()}</span>${activeZone !== "piscina" ? `<span class="diet-service-fee">${tr.serviceFee}</span>` : ""}</div>
         </div>`;
 
       let lastSubsec = "";
