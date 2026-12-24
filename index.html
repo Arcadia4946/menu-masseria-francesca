@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Masseria Francesca — Menù Digitale</title>
   <meta name="description" content="Menù degustazione, piatti alla carta e informazioni a Crispiano (TA).">
-  <link rel="icon" href="./logo-albero.png?v=86">
+  <link rel="icon" href="./logo-albero.png?v=87">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Masseria Francesca — Menù Digitale">
   <meta property="og:description" content="Menù degustazione, piatti alla carta e informazioni a Crispiano (TA).">
-  <meta property="og:image" content="https://masseriafrancesca.github.io/MasseriaFrancescaMenu/logo-albero.png?v=86">
+  <meta property="og:image" content="https://masseriafrancesca.github.io/MasseriaFrancescaMenu/logo-albero.png?v=87">
   <meta property="og:url" content="https://masseriafrancesca.github.io/MasseriaFrancescaMenu/">
   <style>
     :root {
@@ -835,7 +835,7 @@
   </main>
 
   <script>
-    const VERSION = "86";
+    const VERSION = "87";
     const LOGO_URL = `./logo-albero.png?v=${VERSION}`;
     const MENU_FISSI_FILE = "./data/menu-fissi.json";
     const INFO_FILE = "./data/info.json";
@@ -1393,7 +1393,7 @@
     }
 
     function switchZone(zoneKey) {
-      if (!zones[zoneKey] || zones[zoneKey].attiva === false) return;
+      if (zones[zoneKey] && zones[zoneKey].attiva === false) return;
       activeZone = zoneKey;
       activeSectionIndex = 0;
       trackMenuEvent("switch_zone", { zone: zoneKey });
@@ -1490,13 +1490,23 @@
         return;
       }
 
-      const activeSourcesFallback = SOURCES.filter(s => zones[s.key] && zones[s.key].attiva !== false);
-      const zoneBarFallback = activeSourcesFallback.length > 1 ? `
+      const allMacroSources = SOURCES.filter(s => !zones[s.key] || zones[s.key].attiva !== false);
+      const zoneBarFallback = `
         <div class="zone-bar" role="tablist" aria-label="Macro aree">
-          ${activeSourcesFallback.map(s => `
+          ${allMacroSources.map(s => `
             <button type="button" role="tab" aria-selected="${s.key === activeZone}" class="zone-tab ${s.key === activeZone ? "active" : ""}" onclick="switchZone('${s.key}')">${getZoneTitle(s.key)}</button>
           `).join("")}
-        </div>` : "";
+        </div>`;
+
+      const filterHtml = `
+        <div class="diet-filter-box" role="region" aria-label="Dietary filters">
+          <div class="diet-filter-chips">
+            <button type="button" class="diet-chip ${activeDietFilters.size === 0 ? "active" : ""}" onclick="clearDietFilters()">${tr.allFilter}</button>
+            <button type="button" class="diet-chip ${activeDietFilters.has("gluten_free") ? "active" : ""}" onclick="toggleDietFilter('gluten_free')">${tr.glutenFree}</button>
+            <button type="button" class="diet-chip ${activeDietFilters.has("lactose_free") ? "active" : ""}" onclick="toggleDietFilter('lactose_free')">${tr.lactoseFree}</button>
+          </div>
+          <div class="diet-filter-note">${tr.filterNote()}</div>
+        </div>`;
 
       const currentZone = zones[activeZone];
       if (!currentZone || currentZone.attiva === false) {
@@ -1520,13 +1530,12 @@
       const rawDishes = sec.piatti || [];
       const dishes = rawDishes.filter(p => matchesDietFilters(p, sec.nome));
 
-      const activeSources = SOURCES.filter(s => zones[s.key] && zones[s.key].attiva !== false);
-      const zoneBarHtml = activeSources.length > 1 ? `
+      const zoneBarHtml = `
         <div class="zone-bar" role="tablist" aria-label="Macro aree">
-          ${activeSources.map(s => `
+          ${allMacroSources.map(s => `
             <button type="button" role="tab" aria-selected="${s.key === activeZone}" class="zone-tab ${s.key === activeZone ? "active" : ""}" onclick="switchZone('${s.key}')">${getZoneTitle(s.key)}</button>
           `).join("")}
-        </div>` : "";
+        </div>`;
 
       const pagerHtml = `
         <div class="section-pager" role="navigation" aria-label="Menu sections">
@@ -1538,15 +1547,6 @@
           }).join("")}
         </div>`;
 
-      const filterHtml = `
-        <div class="diet-filter-box" role="region" aria-label="Dietary filters">
-          <div class="diet-filter-chips">
-            <button type="button" class="diet-chip ${activeDietFilters.size === 0 ? "active" : ""}" onclick="clearDietFilters()">${tr.allFilter}</button>
-            <button type="button" class="diet-chip ${activeDietFilters.has("gluten_free") ? "active" : ""}" onclick="toggleDietFilter('gluten_free')">${tr.glutenFree}</button>
-            <button type="button" class="diet-chip ${activeDietFilters.has("lactose_free") ? "active" : ""}" onclick="toggleDietFilter('lactose_free')">${tr.lactoseFree}</button>
-          </div>
-          <div class="diet-filter-note">${tr.filterNote()}</div>
-        </div>`;
 
       let lastSubsec = "";
       const dishesHtml = dishes.map(p => {
@@ -1613,6 +1613,7 @@
             <h3 class="sec-title">${sectionTitle}</h3>
             ${activeZone !== "piscina" ? `<span class="service-badge">${tr.serviceFee}</span>` : ""}
           </div>
+          ${filterHtml}
           ${dishesHtml || `<div class="diet-empty-notice">${tr.emptyFilter}</div>`}
         </section>`;
     }
