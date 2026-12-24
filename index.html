@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Masseria Francesca — Menù Digitale</title>
   <meta name="description" content="Menù degustazione, piatti alla carta e informazioni a Crispiano (TA).">
-  <link rel="icon" href="./logo-albero.png?v=67">
+  <link rel="icon" href="./logo-albero.png?v=68">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Masseria Francesca — Menù Digitale">
   <meta property="og:description" content="Menù degustazione, piatti alla carta e informazioni a Crispiano (TA).">
-  <meta property="og:image" content="https://masseriafrancesca.github.io/MasseriaFrancescaMenu/logo-albero.png?v=67">
+  <meta property="og:image" content="https://masseriafrancesca.github.io/MasseriaFrancescaMenu/logo-albero.png?v=68">
   <meta property="og:url" content="https://masseriafrancesca.github.io/MasseriaFrancescaMenu/">
   <style>
     :root {
@@ -872,7 +872,7 @@
   </div>
 
   <script>
-    const VERSION = "67";
+    const VERSION = "68";
     const LOGO_URL = `./logo-albero.png?v=${VERSION}`;
     const MENU_FISSI_FILE = "./data/menu-fissi.json";
     const INFO_FILE = "./data/info.json";
@@ -1313,6 +1313,7 @@
       const rows = Object.values(cart || {});
       const totalQty = rows.reduce((acc, row) => acc + (Number(row.qty) || 0), 0);
       const totalEur = rows.reduce((acc, row) => acc + (Number(row.prezzo) || 0) * (Number(row.qty) || 0), 0);
+
     }
 
     function cleanInactiveCartItems() {
