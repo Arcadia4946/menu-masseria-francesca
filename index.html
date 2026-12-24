@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Masseria Francesca — Menù Digitale</title>
   <meta name="description" content="Menù degustazione, piatti alla carta e informazioni a Crispiano (TA).">
-  <link rel="icon" href="./logo-albero.png?v=87">
+  <link rel="icon" href="./logo-albero.png?v=88">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Masseria Francesca — Menù Digitale">
   <meta property="og:description" content="Menù degustazione, piatti alla carta e informazioni a Crispiano (TA).">
-  <meta property="og:image" content="https://masseriafrancesca.github.io/MasseriaFrancescaMenu/logo-albero.png?v=87">
+  <meta property="og:image" content="https://masseriafrancesca.github.io/MasseriaFrancescaMenu/logo-albero.png?v=88">
   <meta property="og:url" content="https://masseriafrancesca.github.io/MasseriaFrancescaMenu/">
   <style>
     :root {
@@ -835,7 +835,7 @@
   </main>
 
   <script>
-    const VERSION = "87";
+    const VERSION = "88";
     const LOGO_URL = `./logo-albero.png?v=${VERSION}`;
     const MENU_FISSI_FILE = "./data/menu-fissi.json";
     const INFO_FILE = "./data/info.json";
@@ -1613,7 +1613,6 @@
             <h3 class="sec-title">${sectionTitle}</h3>
             ${activeZone !== "piscina" ? `<span class="service-badge">${tr.serviceFee}</span>` : ""}
           </div>
-          ${filterHtml}
           ${dishesHtml || `<div class="diet-empty-notice">${tr.emptyFilter}</div>`}
         </section>`;
     }
