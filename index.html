@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Masseria Francesca — Menù Digitale</title>
   <meta name="description" content="Menù degustazione, piatti alla carta e informazioni a Crispiano (TA).">
-  <link rel="icon" href="./logo-albero.png?v=75">
+  <link rel="icon" href="./logo-albero.png?v=76">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Masseria Francesca — Menù Digitale">
   <meta property="og:description" content="Menù degustazione, piatti alla carta e informazioni a Crispiano (TA).">
-  <meta property="og:image" content="https://masseriafrancesca.github.io/MasseriaFrancescaMenu/logo-albero.png?v=75">
+  <meta property="og:image" content="https://masseriafrancesca.github.io/MasseriaFrancescaMenu/logo-albero.png?v=76">
   <meta property="og:url" content="https://masseriafrancesca.github.io/MasseriaFrancescaMenu/">
   <style>
     :root {
@@ -832,7 +832,7 @@ body.view-info { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
 
 
   <script>
-    const VERSION = "75";
+    const VERSION = "76";
     const LOGO_URL = `./logo-albero.png?v=${VERSION}`;
     const MENU_FISSI_FILE = "./data/menu-fissi.json";
     const INFO_FILE = "./data/info.json";
@@ -969,6 +969,7 @@ body.view-info { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
     let zones = {};
     let activeZone = "ristorante";
     const activeDietFilters = new Set();
+    let tastingSpotlightShown = false;
 
     function t() { return UI_TEXT[lang] || UI_TEXT.it; }
 
@@ -1522,7 +1523,9 @@ body.view-info { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
           }).join("")}
         </div>`;
 
-      const spotlightHtml = (!isFixedMenuPage && fixedIdx !== -1)
+      const showSpotlight = (!isFixedMenuPage && fixedIdx !== -1 && !tastingSpotlightShown);
+      if (showSpotlight) tastingSpotlightShown = true;
+      const spotlightHtml = showSpotlight
         ? `
           <div class="fixed-spotlight">
             <div>
