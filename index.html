@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Masseria Francesca — Menù Digitale</title>
   <meta name="description" content="Menù degustazione, piatti alla carta e informazioni a Crispiano (TA).">
-  <link rel="icon" href="./logo-albero.png?v=70">
+  <link rel="icon" href="./logo-albero.png?v=71">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Masseria Francesca — Menù Digitale">
   <meta property="og:description" content="Menù degustazione, piatti alla carta e informazioni a Crispiano (TA).">
-  <meta property="og:image" content="https://masseriafrancesca.github.io/MasseriaFrancescaMenu/logo-albero.png?v=70">
+  <meta property="og:image" content="https://masseriafrancesca.github.io/MasseriaFrancescaMenu/logo-albero.png?v=71">
   <meta property="og:url" content="https://masseriafrancesca.github.io/MasseriaFrancescaMenu/">
   <style>
     :root {
@@ -27,6 +27,7 @@
       --danger-ink: #8a352a;
       --nav-h: 56px;
       --pager-h: 58px;
+      --filter-h: 54px;
     }
     * { box-sizing: border-box; }
     html {
@@ -177,9 +178,7 @@
       display: flex;
       gap: 8px;
       overflow-x: auto;
-      width: 100vw;
-      margin-left: calc(50% - 50vw);
-      margin-right: calc(50% - 50vw);
+      width: 100%;
       padding: 10px max(14px, calc(50% - 396px));
       margin-bottom: 16px;
       background: var(--paper);
@@ -228,9 +227,7 @@
       grid-template-columns: 1fr auto;
       align-items: center;
       gap: 10px 14px;
-      width: 100vw;
-      margin-left: calc(50% - 50vw);
-      margin-right: calc(50% - 50vw);
+      width: 100%;
       background: var(--paper);
       border-top: 1px solid var(--line, #e2dacb);
       border-bottom: 1px solid var(--line, #e2dacb);
@@ -344,7 +341,7 @@
     }
     .subsec-header {
       position: sticky;
-      top: calc(var(--header-h) + var(--nav-h) + var(--pager-h));
+      top: calc(var(--header-h) + var(--nav-h) + var(--pager-h) + var(--filter-h));
       z-index: 20;
       margin: 22px 0 6px;
       padding: 9px 14px;
@@ -775,36 +772,7 @@
       text-decoration: none;
       white-space: nowrap;
     }
-    .waiter-box h2, .info-box h2 { margin: 0 0 10px; font-family: Georgia, "Times New Roman", serif; color: var(--forest); }
-    .waiter-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px 0;
-      border-bottom: 1px dashed var(--line);
-      font-size: 18px;
-    }
-    .empty-order { text-align: center; padding: 12px 4px 4px; }
 body.view-info { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
-.btn-gold {
-      background: var(--gold);
-      color: #fff;
-      border: 0;
-      padding: 10px 16px;
-      border-radius: 999px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .btn-outline {
-      background: transparent;
-      color: var(--forest);
-      border: 1px solid var(--forest);
-      padding: 10px 16px;
-      border-radius: 999px;
-      font-weight: 700;
-      cursor: pointer;
-      margin-top: 14px;
-    }
     .muted { color: var(--muted); font-size: 14px; }
     @media (max-width: 600px) {
       .lang-toggle { top: 10px; right: 10px; }
@@ -863,7 +831,7 @@ body.view-info { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
 
 
   <script>
-    const VERSION = "70";
+    const VERSION = "71";
     const LOGO_URL = `./logo-albero.png?v=${VERSION}`;
     const MENU_FISSI_FILE = "./data/menu-fissi.json";
     const INFO_FILE = "./data/info.json";
@@ -927,7 +895,7 @@ body.view-info { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
         serviceFee: "Cover charge: €2.00",
         allFilter: "All",
         glutenFree: "Gluten-free",
-        lactoseFree: "Lactose/dairy-free",
+        lactoseFree: "Lactose-free",
         filterNote: (shown, total) => `${shown}/${total} items · Always confirm with staff`,
         emptyFilter: "No items match the selected filter in this section.",
         noActiveZone: "No active section at the moment.",
@@ -1011,7 +979,6 @@ body.view-info { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
         trackMenuEvent("switch_language", { lang });
       }
       applyStaticLang();
-      updateTotals();
       render();
       syncStickyHeights();
     }
@@ -1019,6 +986,8 @@ body.view-info { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
     function applyStaticLang() {
       const tr = t();
       document.title = tr.title;
+      const descMeta = document.querySelector('meta[name="description"]');
+      if (descMeta) descMeta.setAttribute("content", tr.description);
       document.getElementById("lang-it")?.classList.toggle("active", lang === "it");
       document.getElementById("lang-en")?.classList.toggle("active", lang === "en");
       document.getElementById("crest-label").textContent = tr.crest;
@@ -1082,15 +1051,6 @@ body.view-info { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
       }
       return currentZone?.avviso || "";
     }
-
-    function getCartItemName(row) {
-      if (lang === "en") {
-        const zItems = zones?.[row.zoneKey]?.sezioni;
-        if (Array.isArray(zItems)) {
-          for (const sec of zItems) {
-            const found = (sec.piatti || []).find(p => p.id === row.id);
-            if (found) return getDishName(found);
-          }
         }
         const trItem = translationsEn?.items?.[row.id];
         if (trItem?.nome) return trItem.nome;
@@ -1141,13 +1101,6 @@ body.view-info { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
     let activeSectionIndex = 0;
     let pagerAnimId = 0;
     let view = "menu";
-    let cart = (() => {
-      try {
-        return JSON.parse(localStorage.getItem("mf_cart_v1") || "{}");
-      } catch {
-        return {};
-      }
-    })();
 
     document.addEventListener("contextmenu", e => e.preventDefault());
     document.addEventListener("dragstart", e => e.preventDefault());
@@ -1294,27 +1247,6 @@ body.view-info { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
         };
       });
     }
-
-    function saveCart() {
-      try { localStorage.setItem("mf_cart_v1", JSON.stringify(cart)); } catch {}
-      updateTotals();
-    }
-
-    function updateTotals() {
-      const rows = Object.values(cart || {});
-      const totalQty = rows.reduce((acc, row) => acc + (Number(row.qty) || 0), 0);
-      const totalEur = rows.reduce((acc, row) => acc + (Number(row.prezzo) || 0) * (Number(row.qty) || 0), 0);
-
-    }
-
-    function cleanInactiveCartItems() {
-      let changed = false;
-      for (const [id, row] of Object.entries(cart || {})) {
-        if (!row || row.zoneKey === "coperto") {
-          delete cart[id];
-          changed = true;
-          continue;
-        }
         const z = zones[row.zoneKey];
         if (!z || !z.attiva) {
           delete cart[id];
@@ -1376,12 +1308,10 @@ body.view-info { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
         zoneResults.forEach(r => { if (r && r.data) zones[r.key] = r.data; });
         const firstActive = SOURCES.find(s => zones[s.key]?.attiva);
         if (firstActive) activeZone = firstActive.key;
-        cleanInactiveCartItems();
       } catch (err) {
         console.error("Errore init:", err);
       } finally {
-        updateTotals();
-        document.body.classList.toggle("view-info", view === "info");
+          document.body.classList.toggle("view-info", view === "info");
         ["info", "menu"].forEach(v => {
           const btn = document.getElementById("tab-" + v);
           if (btn) btn.classList.toggle("active", v === view);
@@ -1395,9 +1325,11 @@ body.view-info { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
       const headerEl = document.querySelector("header");
       const navEl = document.querySelector("nav");
       const pagerEl = document.querySelector(".section-pager");
+      const filterEl = document.querySelector(".diet-filter-box");
       if (headerEl) document.documentElement.style.setProperty("--header-h", headerEl.getBoundingClientRect().height + "px");
       if (navEl) document.documentElement.style.setProperty("--nav-h", navEl.getBoundingClientRect().height + "px");
       if (pagerEl) document.documentElement.style.setProperty("--pager-h", pagerEl.getBoundingClientRect().height + "px");
+      if (filterEl) document.documentElement.style.setProperty("--filter-h", filterEl.getBoundingClientRect().height + "px");
       updateActiveSubsecHeader();
     }
 
@@ -1407,7 +1339,8 @@ body.view-info { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
       const stickyTop =
         (document.querySelector("header")?.getBoundingClientRect().height || 0) +
         (document.querySelector("nav")?.getBoundingClientRect().height || 0) +
-        (document.querySelector(".section-pager")?.getBoundingClientRect().height || 0);
+        (document.querySelector(".section-pager")?.getBoundingClientRect().height || 0) +
+        (document.querySelector(".diet-filter-box")?.getBoundingClientRect().height || 0);
       let activeIdx = -1;
       headers.forEach((h, i) => { if (h.getBoundingClientRect().top <= stickyTop + 2) activeIdx = i; });
       headers.forEach((h, i) => h.classList.toggle("is-stuck", i === activeIdx));
@@ -1491,14 +1424,6 @@ body.view-info { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
       centerActiveSectionTab(true);
       requestAnimationFrame(() => scrollToSectionTop());
     }
-
-    function changeQty(zoneKey, item, delta) {
-      if (!zones[zoneKey]?.attiva || item.disponibile === false) return;
-      const key = `${zoneKey}:${item.id}`;
-      const nextQty = (cart[key]?.qty || 0) + delta;
-      if (delta > 0) {
-        trackMenuEvent("add_to_order", { zone: zoneKey, item_id: item.id, item_name: item.nome, price: Number(item.prezzo) || 0 });
-      }
       if (nextQty <= 0) delete cart[key];
       else cart[key] = { zoneKey, zoneTitle: zones[zoneKey].titolo, id: item.id, nome: item.nome, prezzo: Number(item.prezzo), qty: nextQty };
       saveCart();
@@ -1508,6 +1433,7 @@ body.view-info { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
     function render() {
       const app = document.getElementById("app");
       const tr = t();
+      const hasAnyZoneData = Object.keys(zones).length > 0;
 
       if (view === "info") {
         const mapsQuery = encodeURIComponent(infoData.mapsQuery || DEFAULT_INFO.mapsQuery);
@@ -1577,7 +1503,10 @@ body.view-info { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
 
       const currentZone = zones[activeZone];
       if (!currentZone || !currentZone.attiva) {
-        app.innerHTML = `<div class="card"><div class="notice">${tr.noActiveZone}</div></div>`;
+        const msg = !hasAnyZoneData
+          ? (lang === "en" ? "Unable to load menu data right now. Please try again later." : "Impossibile caricare i dati del menù al momento. Riprova più tardi.")
+          : tr.noActiveZone;
+        app.innerHTML = `<div class="card"><div class="notice">${msg}</div></div>`;
         return;
       }
 
@@ -1618,8 +1547,6 @@ body.view-info { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
 
       let lastSubsec = "";
       const dishesHtml = dishes.map(p => {
-        const k = `${activeZone}:${p.id}`;
-        const qty = cart[k]?.qty || 0;
         const isOff = p.disponibile === false;
         const allergensText = formatAllergens(p, sec.nome);
         const dishName = getDishName(p);
