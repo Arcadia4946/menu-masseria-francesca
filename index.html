@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Masseria Francesca — Menù Digitale</title>
   <meta name="description" content="Menù degustazione, piatti alla carta e informazioni a Crispiano (TA).">
-  <link rel="icon" href="./logo-albero.png?v=64">
+  <link rel="icon" href="./logo-albero.png?v=67">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Masseria Francesca — Menù Digitale">
   <meta property="og:description" content="Menù degustazione, piatti alla carta e informazioni a Crispiano (TA).">
-  <meta property="og:image" content="https://masseriafrancesca.github.io/MasseriaFrancescaMenu/logo-albero.png?v=64">
+  <meta property="og:image" content="https://masseriafrancesca.github.io/MasseriaFrancescaMenu/logo-albero.png?v=67">
   <meta property="og:url" content="https://masseriafrancesca.github.io/MasseriaFrancescaMenu/">
   <style>
     :root {
@@ -859,18 +859,20 @@
   </header>
 
   <nav>
-    <button id="tab-info" onclick="setView('info')">Info</button>
-    <button id="tab-menu" class="active" onclick="setView('menu')">Menù</button>
+    <button id="tab-info" class="active" onclick="setView('info')">Info</button>
+    <button id="tab-menu" onclick="setView('menu')">Menù</button>
   </nav>
 
   <main id="app">
     <div class="card"><div class="notice">Caricamento in corso…</div></div>
   </main>
 
-
+      <button id="bar-summary-btn" class="btn-gold" onclick="setView('ordine')">Vedi riepilogo</button>
+    </div>
+  </div>
 
   <script>
-    const VERSION = "64";
+    const VERSION = "67";
     const LOGO_URL = `./logo-albero.png?v=${VERSION}`;
     const MENU_FISSI_FILE = "./data/menu-fissi.json";
     const INFO_FILE = "./data/info.json";
@@ -1031,7 +1033,6 @@
       document.getElementById("crest-label").textContent = tr.crest;
       document.getElementById("tab-info").firstChild.textContent = tr.tabInfo;
       document.getElementById("tab-menu").firstChild.textContent = tr.tabMenu;
-
     }
 
     function getZoneTitle(zoneKey) {
@@ -1312,9 +1313,6 @@
       const rows = Object.values(cart || {});
       const totalQty = rows.reduce((acc, row) => acc + (Number(row.qty) || 0), 0);
       const totalEur = rows.reduce((acc, row) => acc + (Number(row.prezzo) || 0) * (Number(row.qty) || 0), 0);
-      const countEl = document.getElementById("cart-count");
-      if (countEl) countEl.textContent = totalQty;
-      document.getElementById("bar-total").textContent = formatEur(totalEur);
     }
 
     function cleanInactiveCartItems() {
@@ -1576,7 +1574,6 @@
       }
 
 
-
       const zoneButtons = SOURCES
         .filter(s => zones[s.key]?.attiva)
         .map(s => `<button class="zone-btn ${activeZone === s.key ? "active" : ""}" onclick="trackMenuEvent('select_zone',{zone:'${s.key}'});activeZone='${s.key}';activeSectionIndex=0;render();centerActiveSectionTab(false);">${getZoneTitle(s.key)}</button>`)
@@ -1632,7 +1629,6 @@
         const dishName = getDishName(p);
         const dishDesc = getDishDesc(p);
 
-
         if (isFixedMenuPage) {
           const courses = parseFixedMenuCourses(dishDesc);
           const highlightedLabels = getFixedMenuAltLabels(p.nome);
@@ -1682,7 +1678,6 @@
 
       const noticeText = getZoneNotice(activeZone, currentZone);
       app.innerHTML = `
-        <div class="zone-tabs">${zoneButtons}</div>
         ${pagerHtml}
         ${spotlightHtml}
         <div class="diet-filter-box" role="region" aria-label="Dietary filters">
