@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Masseria Francesca — Menù Digitale</title>
   <meta name="description" content="Menù degustazione, piatti alla carta e informazioni a Crispiano (TA).">
-  <link rel="icon" href="./logo-albero.png?v=82">
+  <link rel="icon" href="./logo-albero.png?v=84">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Masseria Francesca — Menù Digitale">
   <meta property="og:description" content="Menù degustazione, piatti alla carta e informazioni a Crispiano (TA).">
-  <meta property="og:image" content="https://masseriafrancesca.github.io/MasseriaFrancescaMenu/logo-albero.png?v=82">
+  <meta property="og:image" content="https://masseriafrancesca.github.io/MasseriaFrancescaMenu/logo-albero.png?v=84">
   <meta property="og:url" content="https://masseriafrancesca.github.io/MasseriaFrancescaMenu/">
   <style>
     :root {
@@ -274,15 +274,6 @@
       flex-wrap: wrap;
       gap: 8px;
     }
-    .diet-service-fee {
-      font-weight: 700;
-      color: var(--forest, #27382e);
-      background: #fbf4e4;
-      border: 1px solid var(--gold-soft, #e6dac4);
-      border-radius: 999px;
-      padding: 2px 9px;
-      white-space: nowrap;
-    }
     .diet-empty-notice {
       padding: 18px;
       text-align: center;
@@ -310,6 +301,17 @@
       padding-bottom: 12px;
       margin-bottom: 12px;
       border-bottom: 1px solid var(--line);
+    }
+    .service-badge {
+      flex-shrink: 0;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--forest);
+      background: #fbf4e4;
+      border: 1px solid var(--gold-soft);
+      border-radius: 999px;
+      padding: 5px 12px;
+      white-space: nowrap;
     }
     .sec-title {
       margin: 0;
@@ -809,7 +811,7 @@
   </main>
 
   <script>
-    const VERSION = "82";
+    const VERSION = "84";
     const LOGO_URL = `./logo-albero.png?v=${VERSION}`;
     const MENU_FISSI_FILE = "./data/menu-fissi.json";
     const INFO_FILE = "./data/info.json";
@@ -1492,7 +1494,7 @@
             <button type="button" class="diet-chip ${activeDietFilters.has("gluten_free") ? "active" : ""}" onclick="toggleDietFilter('gluten_free')">${tr.glutenFree}</button>
             <button type="button" class="diet-chip ${activeDietFilters.has("lactose_free") ? "active" : ""}" onclick="toggleDietFilter('lactose_free')">${tr.lactoseFree}</button>
           </div>
-          <div class="diet-filter-note"><span>${tr.filterNote()}</span>${activeZone !== "piscina" ? `<span class="diet-service-fee">${tr.serviceFee}</span>` : ""}</div>
+          <div class="diet-filter-note">${tr.filterNote()}</div>
         </div>`;
 
       let lastSubsec = "";
@@ -1557,6 +1559,7 @@
         <section class="card page-card">
           <div class="page-header">
             <h3 class="sec-title">${sectionTitle}</h3>
+            ${activeZone !== "piscina" ? `<span class="service-badge">${tr.serviceFee}</span>` : ""}
           </div>
           ${dishesHtml || `<div class="diet-empty-notice">${tr.emptyFilter}</div>`}
         </section>`;
