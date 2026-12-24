@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Masseria Francesca — Menù Digitale</title>
   <meta name="description" content="Menù degustazione, piatti alla carta e informazioni a Crispiano (TA).">
-  <link rel="icon" href="./logo-albero.png?v=73">
+  <link rel="icon" href="./logo-albero.png?v=74">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Masseria Francesca — Menù Digitale">
   <meta property="og:description" content="Menù degustazione, piatti alla carta e informazioni a Crispiano (TA).">
-  <meta property="og:image" content="https://masseriafrancesca.github.io/MasseriaFrancescaMenu/logo-albero.png?v=73">
+  <meta property="og:image" content="https://masseriafrancesca.github.io/MasseriaFrancescaMenu/logo-albero.png?v=74">
   <meta property="og:url" content="https://masseriafrancesca.github.io/MasseriaFrancescaMenu/">
   <style>
     :root {
@@ -32,7 +32,7 @@
     * { box-sizing: border-box; }
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: calc(var(--header-h) + var(--nav-h) + var(--pager-h) + 16px);
+      scroll-padding-top: calc(var(--header-h) + var(--nav-h) + var(--pager-h) + 24px);
       overflow-x: clip;
     }
     body {
@@ -254,7 +254,6 @@
         padding: 10px 14px;
       }
     }
-}
     .diet-filter-chips {
       display: flex;
       flex-wrap: wrap;
@@ -331,7 +330,7 @@
     .page-card {
       border-top: 4px solid var(--gold);
       overflow: visible;
-      scroll-margin-top: calc(var(--header-h) + var(--nav-h) + var(--pager-h) + 16px);
+      scroll-margin-top: calc(var(--header-h) + var(--nav-h) + var(--pager-h) + 24px);
     }
     .page-header {
       display: flex;
@@ -841,7 +840,7 @@ body.view-info { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
 
 
   <script>
-    const VERSION = "73";
+    const VERSION = "74";
     const LOGO_URL = `./logo-albero.png?v=${VERSION}`;
     const MENU_FISSI_FILE = "./data/menu-fissi.json";
     const INFO_FILE = "./data/info.json";
@@ -1412,19 +1411,20 @@ body.view-info { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
     }
 
     function scrollToSectionTop() {
-      const cardEl = document.querySelector(".page-card");
-      if (!cardEl) return;
-      const headerH = document.querySelector("header")?.getBoundingClientRect().height || 0;
-      const navH = document.querySelector("nav")?.getBoundingClientRect().height || 56;
-      const pagerH = document.querySelector(".section-pager")?.getBoundingClientRect().height || 58;
-      const filterEl = document.querySelector(".diet-filter-box");
-      const filterH = filterEl ? filterEl.getBoundingClientRect().height : 0;
-      const offset = headerH + navH + pagerH + filterH + 16;
-      const targetY = Math.max(0, window.scrollY + cardEl.getBoundingClientRect().top - offset);
+      const targetEl = document.querySelector(".page-header") || document.querySelector(".page-card");
+      if (!targetEl) return;
       const htmlEl = document.documentElement;
       const prev = htmlEl.style.scrollBehavior;
       htmlEl.style.scrollBehavior = "auto";
-      window.scrollTo({ top: targetY, behavior: "auto" });
+      for (let i = 0; i < 2; i++) {
+        const headerH = document.querySelector("header")?.getBoundingClientRect().height || 0;
+        const navH = document.querySelector("nav")?.getBoundingClientRect().height || 56;
+        const pagerH = document.querySelector(".section-pager")?.getBoundingClientRect().height || 58;
+        const offset = headerH + navH + pagerH + 22;
+        const rect = targetEl.getBoundingClientRect();
+        const targetY = Math.max(0, window.scrollY + rect.top - offset);
+        window.scrollTo({ top: targetY, behavior: "auto" });
+      }
       htmlEl.style.scrollBehavior = prev;
     }
 
@@ -1444,7 +1444,10 @@ body.view-info { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
       const nextPager = document.querySelector(".section-pager");
       if (nextPager) nextPager.scrollLeft = prevScrollLeft;
       centerActiveSectionTab(true);
-      requestAnimationFrame(() => scrollToSectionTop());
+      requestAnimationFrame(() => {
+        scrollToSectionTop();
+        requestAnimationFrame(() => scrollToSectionTop());
+      });
     }
 
     function render() {
