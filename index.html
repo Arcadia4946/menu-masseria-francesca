@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Masseria Francesca — Menù Digitale</title>
   <meta name="description" content="Menù degustazione, piatti alla carta e informazioni a Crispiano (TA).">
-  <link rel="icon" href="./logo-albero.png?v=74">
+  <link rel="icon" href="./logo-albero.png?v=75">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Masseria Francesca — Menù Digitale">
   <meta property="og:description" content="Menù degustazione, piatti alla carta e informazioni a Crispiano (TA).">
-  <meta property="og:image" content="https://masseriafrancesca.github.io/MasseriaFrancescaMenu/logo-albero.png?v=74">
+  <meta property="og:image" content="https://masseriafrancesca.github.io/MasseriaFrancescaMenu/logo-albero.png?v=75">
   <meta property="og:url" content="https://masseriafrancesca.github.io/MasseriaFrancescaMenu/">
   <style>
     :root {
@@ -222,31 +222,22 @@
       border-color: var(--forest);
       box-shadow: 0 4px 10px rgba(39, 56, 46, .16);
     }
-        .diet-filter-box {
-      position: fixed;
-      top: calc(var(--header-h) + var(--nav-h) + var(--pager-h));
-      left: 0;
-      right: 0;
-      z-index: 24;
+    .diet-filter-box {
+      position: static;
+      z-index: 1;
       display: grid;
       grid-template-columns: 1fr auto;
       align-items: center;
       gap: 10px 14px;
-      width: 100vw;
+      width: 100%;
       background: var(--paper);
-      border-top: 1px solid var(--line, #e2dacb);
-      border-bottom: 1px solid var(--line, #e2dacb);
-      border-left: 0;
-      border-right: 0;
-      border-radius: 0;
-      padding: 10px max(14px, calc(50% - 396px));
-      box-shadow: 0 4px 12px rgba(29, 36, 32, .08);
+      border: 1px solid var(--line, #e2dacb);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-top: 0;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(29, 36, 32, .05);
       opacity: 1;
-      transition: opacity .45s ease;
-    }
-    .diet-filter-box.is-faded {
-      opacity: 0;
-      pointer-events: none;
     }
     @media (max-width: 600px) {
       .diet-filter-box {
@@ -254,6 +245,7 @@
         padding: 10px 14px;
       }
     }
+}
     .diet-filter-chips {
       display: flex;
       flex-wrap: wrap;
@@ -840,7 +832,7 @@ body.view-info { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
 
 
   <script>
-    const VERSION = "74";
+    const VERSION = "75";
     const LOGO_URL = `./logo-albero.png?v=${VERSION}`;
     const MENU_FISSI_FILE = "./data/menu-fissi.json";
     const INFO_FILE = "./data/info.json";
@@ -977,27 +969,6 @@ body.view-info { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
     let zones = {};
     let activeZone = "ristorante";
     const activeDietFilters = new Set();
-    let dietFilterOverlayDone = false;
-    let dietFilterFadeTimer = null;
-
-    function fadeOutDietFilterNow() {
-      dietFilterOverlayDone = true;
-      if (dietFilterFadeTimer) {
-        clearTimeout(dietFilterFadeTimer);
-        dietFilterFadeTimer = null;
-      }
-      const box = document.querySelector(".diet-filter-box");
-      if (box) box.classList.add("is-faded");
-      document.documentElement.style.setProperty("--filter-h", "0px");
-    }
-
-    function scheduleDietFilterFade(delayMs = 2000) {
-      if (dietFilterOverlayDone) return;
-      if (dietFilterFadeTimer) clearTimeout(dietFilterFadeTimer);
-      dietFilterFadeTimer = setTimeout(() => {
-        fadeOutDietFilterNow();
-      }, delayMs);
-    }
 
     function t() { return UI_TEXT[lang] || UI_TEXT.it; }
 
@@ -1089,7 +1060,6 @@ body.view-info { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
         trackMenuEvent("filter_allergen", { filters: Array.from(activeDietFilters).join(",") || "all", lang });
       }
       render();
-      fadeOutDietFilterNow();
     }
 
     function clearDietFilters() {
@@ -1098,7 +1068,6 @@ body.view-info { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
         trackMenuEvent("filter_allergen", { filters: "all", lang });
       }
       render();
-      fadeOutDietFilterNow();
     }
 
     function getAllergenHay(item, sectionName) {
@@ -1336,7 +1305,6 @@ body.view-info { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
         });
         render();
         syncStickyHeights();
-        scheduleDietFilterFade(2000);
       }
     }
 
@@ -1348,7 +1316,7 @@ body.view-info { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
       if (headerEl) document.documentElement.style.setProperty("--header-h", headerEl.getBoundingClientRect().height + "px");
       if (navEl) document.documentElement.style.setProperty("--nav-h", navEl.getBoundingClientRect().height + "px");
       if (pagerEl) document.documentElement.style.setProperty("--pager-h", pagerEl.getBoundingClientRect().height + "px");
-      if (filterEl) document.documentElement.style.setProperty("--filter-h", dietFilterOverlayDone ? "0px" : (filterEl.getBoundingClientRect().height + "px"));
+      if (filterEl) document.documentElement.style.setProperty("--filter-h", "0px");
       updateActiveSubsecHeader();
     }
 
@@ -1623,7 +1591,7 @@ body.view-info { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
       app.innerHTML = `
         ${pagerHtml}
         ${spotlightHtml}
-        <div class="diet-filter-box ${dietFilterOverlayDone ? "is-faded" : ""}" role="region" aria-label="Dietary filters">
+        <div class="diet-filter-box" role="region" aria-label="Dietary filters">
           <div class="diet-filter-chips">
             <button type="button" class="diet-chip ${activeDietFilters.size === 0 ? "active" : ""}" onclick="clearDietFilters()">${tr.allFilter}</button>
             <button type="button" class="diet-chip ${activeDietFilters.has("gluten_free") ? "active" : ""}" onclick="toggleDietFilter('gluten_free')">${tr.glutenFree}</button>
