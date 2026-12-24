@@ -1,3 +1,9 @@
+
+
+index-v78
+
+Esporta
+
 <!doctype html>
 <html lang="it">
 <head>
@@ -5,11 +11,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Masseria Francesca — Menù Digitale</title>
   <meta name="description" content="Menù degustazione, piatti alla carta e informazioni a Crispiano (TA).">
-  <link rel="icon" href="./logo-albero.png?v=76">
+  <link rel="icon" href="./logo-albero.png?v=78">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Masseria Francesca — Menù Digitale">
   <meta property="og:description" content="Menù degustazione, piatti alla carta e informazioni a Crispiano (TA).">
-  <meta property="og:image" content="https://masseriafrancesca.github.io/MasseriaFrancescaMenu/logo-albero.png?v=76">
+  <meta property="og:image" content="https://masseriafrancesca.github.io/MasseriaFrancescaMenu/logo-albero.png?v=78">
   <meta property="og:url" content="https://masseriafrancesca.github.io/MasseriaFrancescaMenu/">
   <style>
     :root {
@@ -245,7 +251,6 @@
         padding: 10px 14px;
       }
     }
-}
     .diet-filter-chips {
       display: flex;
       flex-wrap: wrap;
@@ -277,41 +282,7 @@
       color: #4b5563;
       font-size: 14px;
     }
-    .fixed-spotlight {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      background: linear-gradient(135deg, #fbf4e4 0%, #f4e8ce 100%);
-      border: 1px solid var(--gold);
-      border-radius: 14px;
-      padding: 12px 16px;
-      margin-bottom: 16px;
-    }
-    .fixed-spotlight strong {
-      display: block;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 16px;
-      color: var(--forest);
-    }
-    .fixed-spotlight span {
-      display: block;
-      margin-top: 2px;
-      font-size: 13.5px;
-      color: #5d4a30;
-    }
-    .fixed-spotlight-btn {
-      background: var(--gold);
-      color: #fff;
-      border: 0;
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 13.5px;
-      cursor: pointer;
-    }
-    .card {
+.card {
       background: var(--card);
       border: 1px solid var(--line);
       border-radius: 16px;
@@ -832,7 +803,7 @@ body.view-info { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
 
 
   <script>
-    const VERSION = "76";
+    const VERSION = "78";
     const LOGO_URL = `./logo-albero.png?v=${VERSION}`;
     const MENU_FISSI_FILE = "./data/menu-fissi.json";
     const INFO_FILE = "./data/info.json";
@@ -969,7 +940,6 @@ body.view-info { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
     let zones = {};
     let activeZone = "ristorante";
     const activeDietFilters = new Set();
-    let tastingSpotlightShown = false;
 
     function t() { return UI_TEXT[lang] || UI_TEXT.it; }
 
@@ -1522,21 +1492,7 @@ body.view-info { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
             `;
           }).join("")}
         </div>`;
-
-      const showSpotlight = (!isFixedMenuPage && fixedIdx !== -1 && !tastingSpotlightShown);
-      if (showSpotlight) tastingSpotlightShown = true;
-      const spotlightHtml = showSpotlight
-        ? `
-          <div class="fixed-spotlight">
-            <div>
-              <strong>${tr.spotlightTitle}</strong>
-              <span>${tr.spotlightSub}</span>
-            </div>
-            <button type="button" class="fixed-spotlight-btn" onclick="openSectionPage(${fixedIdx})">${tr.spotlightBtn}</button>
-          </div>`
-        : "";
-
-      let lastSubsec = "";
+let lastSubsec = "";
       const dishesHtml = dishes.map(p => {
         const isOff = p.disponibile === false;
         const allergensText = formatAllergens(p, sec.nome);
@@ -1593,7 +1549,6 @@ body.view-info { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
       const noticeText = getZoneNotice(activeZone, currentZone);
       app.innerHTML = `
         ${pagerHtml}
-        ${spotlightHtml}
         <div class="diet-filter-box" role="region" aria-label="Dietary filters">
           <div class="diet-filter-chips">
             <button type="button" class="diet-chip ${activeDietFilters.size === 0 ? "active" : ""}" onclick="clearDietFilters()">${tr.allFilter}</button>
